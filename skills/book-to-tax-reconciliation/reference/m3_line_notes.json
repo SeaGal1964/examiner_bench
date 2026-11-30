@@ -1,0 +1,15 @@
+{
+  "_note": "Schedule M-3 line references and review notes. Line numbers follow the current Form 1120 Schedule M-3 layout as understood by the author: SME to confirm against the form revision for the tax year. 'check' entries are tests the skill runs.",
+  "II-13": {"name": "Interest income", "note": "Permanent differences usually tax-exempt interest (IRC 103); Form 8916-A detail.", "authority": "IRC 103"},
+  "II-17": {"name": "Cost of goods sold", "note": "Temporary differences often UNICAP (IRC 263A) or inventory method; Form 8916-A detail.", "authority": "IRC 263A; IRC 471"},
+  "II-20": {"name": "Unearned/deferred revenue", "note": "Advance payments: deferral limits under IRC 451(c).", "authority": "IRC 451(c)"},
+  "II-29": {"name": "Other items with no differences", "note": "Should carry only items whose book and tax amounts are the same."},
+  "III-1": {"name": "U.S. current income tax expense", "check": "perm_equals_minus_book", "authority": "IRC 275"},
+  "III-2": {"name": "U.S. deferred income tax expense", "check": "perm_equals_minus_book", "authority": "IRC 275"},
+  "III-11": {"name": "Meals and entertainment", "check": "perm_equals_half_book", "note": "Business meals generally 50% deductible; entertainment generally not deductible.", "authority": "IRC 274(a), 274(n)"},
+  "III-12": {"name": "Fines and penalties", "check": "perm_equals_minus_book", "note": "Generally not deductible.", "authority": "IRC 162(f)"},
+  "III-31": {"name": "Depreciation", "note": "Large temporary differences: bonus depreciation, IRC 179, recovery periods, placed-in-service dates.", "authority": "IRC 167, 168, 179"},
+  "III-32": {"name": "Bad debt expense", "note": "Tax deduction generally limited to specific charge-offs; book reserve additions reverse.", "authority": "IRC 166"},
+  "III-33": {"name": "Corporate owned life insurance premiums", "check": "perm_equals_minus_book", "note": "Premiums where the corporation is a beneficiary are not deductible.", "authority": "IRC 264(a)(1)"},
+  "III-37": {"name": "Other expense/deduction items with differences", "note": "Read the detail; accrued compensation timing (IRC 404(a)(5), 404(a)(11)) and other accruals (IRC 461(h)).", "authority": "IRC 404; IRC 461(h)"}
+}

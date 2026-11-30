@@ -1,0 +1,404 @@
+{
+  "case_id": "EB-1120-S01",
+  "case": {
+    "org": "SBSE",
+    "exam_type": "FIELD",
+    "opened_date": "2026-10-19",
+    "assigned_to": "Revenue Agent (synthetic)",
+    "tax_periods": [
+      "202312"
+    ],
+    "classification_issues": [
+      {
+        "form": "1120",
+        "line": "26",
+        "label": "Other deductions"
+      },
+      {
+        "form": "SCH_L",
+        "line": "7",
+        "label": "Loans to shareholders"
+      }
+    ]
+  },
+  "taxpayer": {
+    "name": "Harbor Lane Millwork Inc.",
+    "tin_token": "TK710001",
+    "entity_type": "C_CORP",
+    "city": "Everett",
+    "state": "WA",
+    "business": "Architectural millwork manufacturing",
+    "representative": "CPA firm (synthetic)"
+  },
+  "return": {
+    "form": "1120",
+    "tax_period": "202312",
+    "lines": [
+      {
+        "form": "1120",
+        "line": "1a",
+        "sub_id": "",
+        "desc": "Gross receipts or sales",
+        "amount": 3850000
+      },
+      {
+        "form": "1120",
+        "line": "2",
+        "sub_id": "",
+        "desc": "Cost of goods sold",
+        "amount": 2310000
+      },
+      {
+        "form": "1120",
+        "line": "3",
+        "sub_id": "",
+        "desc": "Gross profit",
+        "amount": 1540000
+      },
+      {
+        "form": "1120",
+        "line": "12",
+        "sub_id": "",
+        "desc": "Compensation of officers",
+        "amount": 220000
+      },
+      {
+        "form": "1120",
+        "line": "13",
+        "sub_id": "",
+        "desc": "Salaries and wages",
+        "amount": 410000
+      },
+      {
+        "form": "1120",
+        "line": "16",
+        "sub_id": "",
+        "desc": "Rents",
+        "amount": 96000
+      },
+      {
+        "form": "1120",
+        "line": "17",
+        "sub_id": "",
+        "desc": "Taxes and licenses",
+        "amount": 58000
+      },
+      {
+        "form": "1120",
+        "line": "18",
+        "sub_id": "",
+        "desc": "Interest",
+        "amount": 34000
+      },
+      {
+        "form": "1120",
+        "line": "20",
+        "sub_id": "",
+        "desc": "Depreciation",
+        "amount": 88000
+      },
+      {
+        "form": "1120",
+        "line": "22",
+        "sub_id": "",
+        "desc": "Advertising",
+        "amount": 21000
+      },
+      {
+        "form": "1120",
+        "line": "26",
+        "sub_id": "",
+        "desc": "Other deductions",
+        "amount": 352000
+      },
+      {
+        "form": "1120",
+        "line": "27",
+        "sub_id": "",
+        "desc": "Total deductions",
+        "amount": 1279000
+      },
+      {
+        "form": "1120",
+        "line": "28",
+        "sub_id": "",
+        "desc": "Taxable income before NOL and special deductions",
+        "amount": 261000
+      },
+      {
+        "form": "1120",
+        "line": "30",
+        "sub_id": "",
+        "desc": "Taxable income",
+        "amount": 261000
+      },
+      {
+        "form": "1120",
+        "line": "31",
+        "sub_id": "",
+        "desc": "Total tax",
+        "amount": 54810
+      },
+      {
+        "form": "SCH_L",
+        "line": "1",
+        "sub_id": "BOY",
+        "desc": "Cash - beginning",
+        "amount": 180000
+      },
+      {
+        "form": "SCH_L",
+        "line": "1",
+        "sub_id": "EOY",
+        "desc": "Cash - end",
+        "amount": 33990
+      },
+      {
+        "form": "SCH_L",
+        "line": "2a",
+        "sub_id": "BOY",
+        "desc": "Trade notes and accounts receivable - beginning",
+        "amount": 420000
+      },
+      {
+        "form": "SCH_L",
+        "line": "2a",
+        "sub_id": "EOY",
+        "desc": "Trade notes and accounts receivable - end",
+        "amount": 455000
+      },
+      {
+        "form": "SCH_L",
+        "line": "3",
+        "sub_id": "BOY",
+        "desc": "Inventories - beginning",
+        "amount": 610000
+      },
+      {
+        "form": "SCH_L",
+        "line": "3",
+        "sub_id": "EOY",
+        "desc": "Inventories - end",
+        "amount": 640000
+      },
+      {
+        "form": "SCH_L",
+        "line": "7",
+        "sub_id": "BOY",
+        "desc": "Loans to shareholders - beginning",
+        "amount": 40000
+      },
+      {
+        "form": "SCH_L",
+        "line": "7",
+        "sub_id": "EOY",
+        "desc": "Loans to shareholders - end",
+        "amount": 125000
+      },
+      {
+        "form": "SCH_L",
+        "line": "10a",
+        "sub_id": "BOY",
+        "desc": "Buildings and other depreciable assets (net) - beginning",
+        "amount": 980000
+      },
+      {
+        "form": "SCH_L",
+        "line": "10a",
+        "sub_id": "EOY",
+        "desc": "Buildings and other depreciable assets (net) - end",
+        "amount": 1060000
+      },
+      {
+        "form": "SCH_L",
+        "line": "14",
+        "sub_id": "BOY",
+        "desc": "Other assets - beginning",
+        "amount": 50000
+      },
+      {
+        "form": "SCH_L",
+        "line": "14",
+        "sub_id": "EOY",
+        "desc": "Other assets - end",
+        "amount": 50000
+      },
+      {
+        "form": "SCH_L",
+        "line": "16",
+        "sub_id": "BOY",
+        "desc": "Accounts payable - beginning",
+        "amount": 310000
+      },
+      {
+        "form": "SCH_L",
+        "line": "16",
+        "sub_id": "EOY",
+        "desc": "Accounts payable - end",
+        "amount": 330000
+      },
+      {
+        "form": "SCH_L",
+        "line": "18",
+        "sub_id": "BOY",
+        "desc": "Other current liabilities - beginning",
+        "amount": 90000
+      },
+      {
+        "form": "SCH_L",
+        "line": "18",
+        "sub_id": "EOY",
+        "desc": "Other current liabilities - end",
+        "amount": 95000
+      },
+      {
+        "form": "SCH_L",
+        "line": "20",
+        "sub_id": "BOY",
+        "desc": "Loans from banks and others - beginning",
+        "amount": 600000
+      },
+      {
+        "form": "SCH_L",
+        "line": "20",
+        "sub_id": "EOY",
+        "desc": "Loans from banks and others - end",
+        "amount": 560000
+      },
+      {
+        "form": "SCH_L",
+        "line": "22b",
+        "sub_id": "BOY",
+        "desc": "Capital stock - common - beginning",
+        "amount": 50000
+      },
+      {
+        "form": "SCH_L",
+        "line": "22b",
+        "sub_id": "EOY",
+        "desc": "Capital stock - common - end",
+        "amount": 50000
+      },
+      {
+        "form": "SCH_L",
+        "line": "25",
+        "sub_id": "BOY",
+        "desc": "Retained earnings - unappropriated - beginning",
+        "amount": 1230000
+      },
+      {
+        "form": "SCH_L",
+        "line": "25",
+        "sub_id": "EOY",
+        "desc": "Retained earnings - unappropriated - end",
+        "amount": 1328990
+      },
+      {
+        "form": "SCH_M-1",
+        "line": "1",
+        "sub_id": "",
+        "desc": "Net income (loss) per books",
+        "amount": 218990
+      },
+      {
+        "form": "SCH_M-1",
+        "line": "2",
+        "sub_id": "",
+        "desc": "Federal income tax per books",
+        "amount": 54810
+      },
+      {
+        "form": "SCH_M-1",
+        "line": "5",
+        "sub_id": "",
+        "desc": "Expenses recorded on books not deducted (meals 6,400; penalties 2,000)",
+        "amount": 8400
+      },
+      {
+        "form": "SCH_M-1",
+        "line": "7",
+        "sub_id": "",
+        "desc": "Income recorded on books not included (tax-exempt interest)",
+        "amount": 3200
+      },
+      {
+        "form": "SCH_M-1",
+        "line": "8",
+        "sub_id": "",
+        "desc": "Deductions not charged against book income (depreciation)",
+        "amount": 18000
+      },
+      {
+        "form": "SCH_M-1",
+        "line": "10",
+        "sub_id": "",
+        "desc": "Income (line 28, page 1)",
+        "amount": 261000
+      },
+      {
+        "form": "SCH_M-2",
+        "line": "1",
+        "sub_id": "",
+        "desc": "Balance at beginning of year",
+        "amount": 1230000
+      },
+      {
+        "form": "SCH_M-2",
+        "line": "2",
+        "sub_id": "",
+        "desc": "Net income (loss) per books",
+        "amount": 218990
+      },
+      {
+        "form": "SCH_M-2",
+        "line": "5a",
+        "sub_id": "",
+        "desc": "Distributions - cash",
+        "amount": 120000
+      },
+      {
+        "form": "SCH_M-2",
+        "line": "8",
+        "sub_id": "",
+        "desc": "Balance at end of year",
+        "amount": 1328990
+      }
+    ]
+  },
+  "owners": [
+    {
+      "name": "Dale M. Corrigan",
+      "tin_token": "TK710101",
+      "pct": 100,
+      "title": "President"
+    }
+  ],
+  "information_returns": [
+    {
+      "form": "1099-INT",
+      "payer": "Snohomish Municipal Fund",
+      "box": "8",
+      "amount": 3200,
+      "note": "tax-exempt interest"
+    }
+  ],
+  "statute": {
+    "ased": "2027-03-15"
+  },
+  "prior_audits": [],
+  "related_returns": [
+    {
+      "tin_token": "TK710101",
+      "form": "1040",
+      "relationship": "100% shareholder, officer",
+      "name": "Dale M. Corrigan"
+    }
+  ],
+  "gate_7602e": null,
+  "uploads": [
+    {
+      "kind": "TRIAL_BALANCE",
+      "path": "uploads/trial_balance_2023.csv"
+    }
+  ]
+}

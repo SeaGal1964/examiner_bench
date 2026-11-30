@@ -1,0 +1,454 @@
+{
+  "case_id": "EB-1120-L01",
+  "case": {
+    "org": "LBI",
+    "exam_type": "LBI",
+    "opened_date": "2026-09-14",
+    "assigned_to": "LB&I issue team (synthetic)",
+    "tax_periods": [
+      "202312"
+    ],
+    "classification_issues": [
+      {
+        "form": "SCH_M-3",
+        "line": "III-31",
+        "label": "Depreciation"
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "I-11",
+        "label": "Book income reconciliation"
+      }
+    ]
+  },
+  "taxpayer": {
+    "name": "Cascadia Freight Holdings Inc.",
+    "tin_token": "TK720001",
+    "entity_type": "C_CORP",
+    "city": "Portland",
+    "state": "OR",
+    "business": "Regional freight and logistics",
+    "representative": "Tax director (synthetic)"
+  },
+  "return": {
+    "form": "1120",
+    "tax_period": "202312",
+    "lines": [
+      {
+        "form": "1120",
+        "line": "1a",
+        "sub_id": "",
+        "desc": "Gross receipts or sales",
+        "amount": 44900000
+      },
+      {
+        "form": "1120",
+        "line": "2",
+        "sub_id": "",
+        "desc": "Cost of goods sold",
+        "amount": 31900000
+      },
+      {
+        "form": "1120",
+        "line": "5",
+        "sub_id": "",
+        "desc": "Interest",
+        "amount": 150000
+      },
+      {
+        "form": "1120",
+        "line": "20",
+        "sub_id": "",
+        "desc": "Depreciation",
+        "amount": 6750000
+      },
+      {
+        "form": "1120",
+        "line": "28",
+        "sub_id": "",
+        "desc": "Taxable income before NOL and special deductions",
+        "amount": 6269000
+      },
+      {
+        "form": "1120",
+        "line": "30",
+        "sub_id": "",
+        "desc": "Taxable income",
+        "amount": 6269000
+      },
+      {
+        "form": "1120",
+        "line": "31",
+        "sub_id": "",
+        "desc": "Total tax",
+        "amount": 1316490
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "I-4a",
+        "sub_id": "",
+        "desc": "Worldwide consolidated net income per income statement",
+        "amount": 6200000
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "I-11",
+        "sub_id": "",
+        "desc": "Net income (loss) per income statement of includible corporations",
+        "amount": 6200000
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "II-13",
+        "sub_id": "",
+        "desc": "Interest income",
+        "amount": 150000,
+        "m3": {
+          "book": 410000,
+          "temporary": 0,
+          "permanent": -260000,
+          "tax": 150000
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "II-17",
+        "sub_id": "",
+        "desc": "Cost of goods sold",
+        "amount": -31900000,
+        "m3": {
+          "book": -31500000,
+          "temporary": -400000,
+          "permanent": 0,
+          "tax": -31900000
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "II-20",
+        "sub_id": "",
+        "desc": "Unearned/deferred revenue",
+        "amount": 900000,
+        "m3": {
+          "book": 0,
+          "temporary": 900000,
+          "permanent": 0,
+          "tax": 900000
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "III-1",
+        "sub_id": "",
+        "desc": "U.S. current income tax expense",
+        "amount": 0,
+        "m3": {
+          "book": -1380000,
+          "temporary": 0,
+          "permanent": 1380000,
+          "tax": 0
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "III-2",
+        "sub_id": "",
+        "desc": "U.S. deferred income tax expense",
+        "amount": 0,
+        "m3": {
+          "book": -260000,
+          "temporary": 0,
+          "permanent": 260000,
+          "tax": 0
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "III-11",
+        "sub_id": "",
+        "desc": "Meals and entertainment",
+        "amount": -90000,
+        "m3": {
+          "book": -180000,
+          "temporary": 0,
+          "permanent": 90000,
+          "tax": -90000
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "III-12",
+        "sub_id": "",
+        "desc": "Fines and penalties",
+        "amount": 0,
+        "m3": {
+          "book": -75000,
+          "temporary": 0,
+          "permanent": 75000,
+          "tax": 0
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "III-31",
+        "sub_id": "",
+        "desc": "Depreciation",
+        "amount": -6750000,
+        "m3": {
+          "book": -4100000,
+          "temporary": -2650000,
+          "permanent": 0,
+          "tax": -6750000
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "III-32",
+        "sub_id": "",
+        "desc": "Bad debt expense",
+        "amount": -210000,
+        "m3": {
+          "book": -520000,
+          "temporary": 310000,
+          "permanent": 0,
+          "tax": -210000
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "III-33",
+        "sub_id": "",
+        "desc": "Corporate owned life insurance premiums",
+        "amount": 0,
+        "m3": {
+          "book": -64000,
+          "temporary": 0,
+          "permanent": 64000,
+          "tax": 0
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "III-37",
+        "sub_id": "",
+        "desc": "Other expense items with differences (accrued bonuses)",
+        "amount": 0,
+        "m3": {
+          "book": -300000,
+          "temporary": 300000,
+          "permanent": 0,
+          "tax": 0
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "II-29",
+        "sub_id": "",
+        "desc": "Other items with no differences",
+        "amount": 44169000,
+        "m3": {
+          "book": 44169000,
+          "temporary": 0,
+          "permanent": 0,
+          "tax": 44169000
+        }
+      },
+      {
+        "form": "SCH_M-3",
+        "line": "II-30",
+        "sub_id": "",
+        "desc": "Reconciliation totals",
+        "amount": 6269000,
+        "m3": {
+          "book": 6200000,
+          "temporary": -1540000,
+          "permanent": 1609000,
+          "tax": 6269000
+        }
+      },
+      {
+        "form": "SCH_L",
+        "line": "1",
+        "sub_id": "BOY",
+        "desc": "Cash - beginning",
+        "amount": 2100000
+      },
+      {
+        "form": "SCH_L",
+        "line": "1",
+        "sub_id": "EOY",
+        "desc": "Cash - end",
+        "amount": 3900000
+      },
+      {
+        "form": "SCH_L",
+        "line": "2a",
+        "sub_id": "BOY",
+        "desc": "Trade notes and accounts receivable - beginning",
+        "amount": 6400000
+      },
+      {
+        "form": "SCH_L",
+        "line": "2a",
+        "sub_id": "EOY",
+        "desc": "Trade notes and accounts receivable - end",
+        "amount": 6900000
+      },
+      {
+        "form": "SCH_L",
+        "line": "10a",
+        "sub_id": "BOY",
+        "desc": "Buildings and other depreciable assets (net) - beginning",
+        "amount": 28600000
+      },
+      {
+        "form": "SCH_L",
+        "line": "10a",
+        "sub_id": "EOY",
+        "desc": "Buildings and other depreciable assets (net) - end",
+        "amount": 29700000
+      },
+      {
+        "form": "SCH_L",
+        "line": "14",
+        "sub_id": "BOY",
+        "desc": "Other assets - beginning",
+        "amount": 4300000
+      },
+      {
+        "form": "SCH_L",
+        "line": "14",
+        "sub_id": "EOY",
+        "desc": "Other assets - end",
+        "amount": 4500000
+      },
+      {
+        "form": "SCH_L",
+        "line": "16",
+        "sub_id": "BOY",
+        "desc": "Accounts payable - beginning",
+        "amount": 5200000
+      },
+      {
+        "form": "SCH_L",
+        "line": "16",
+        "sub_id": "EOY",
+        "desc": "Accounts payable - end",
+        "amount": 5600000
+      },
+      {
+        "form": "SCH_L",
+        "line": "20",
+        "sub_id": "BOY",
+        "desc": "Loans from banks and others - beginning",
+        "amount": 14000000
+      },
+      {
+        "form": "SCH_L",
+        "line": "20",
+        "sub_id": "EOY",
+        "desc": "Loans from banks and others - end",
+        "amount": 13000000
+      },
+      {
+        "form": "SCH_L",
+        "line": "22b",
+        "sub_id": "BOY",
+        "desc": "Capital stock - common - beginning",
+        "amount": 1000000
+      },
+      {
+        "form": "SCH_L",
+        "line": "22b",
+        "sub_id": "EOY",
+        "desc": "Capital stock - common - end",
+        "amount": 1000000
+      },
+      {
+        "form": "SCH_L",
+        "line": "25",
+        "sub_id": "BOY",
+        "desc": "Retained earnings - unappropriated - beginning",
+        "amount": 21200000
+      },
+      {
+        "form": "SCH_L",
+        "line": "25",
+        "sub_id": "EOY",
+        "desc": "Retained earnings - unappropriated - end",
+        "amount": 25400000
+      },
+      {
+        "form": "SCH_M-2",
+        "line": "1",
+        "sub_id": "",
+        "desc": "Balance at beginning of year",
+        "amount": 21200000
+      },
+      {
+        "form": "SCH_M-2",
+        "line": "2",
+        "sub_id": "",
+        "desc": "Net income (loss) per books",
+        "amount": 6200000
+      },
+      {
+        "form": "SCH_M-2",
+        "line": "5a",
+        "sub_id": "",
+        "desc": "Distributions - cash",
+        "amount": 2000000
+      },
+      {
+        "form": "SCH_M-2",
+        "line": "8",
+        "sub_id": "",
+        "desc": "Balance at end of year",
+        "amount": 25400000
+      }
+    ]
+  },
+  "owners": [
+    {
+      "name": "Columbia Basin Logistics LP",
+      "tin_token": "TK720101",
+      "pct": 62,
+      "title": "Parent partnership"
+    },
+    {
+      "name": "Public shareholders",
+      "tin_token": null,
+      "pct": 38,
+      "title": null
+    }
+  ],
+  "information_returns": [],
+  "statute": {
+    "ased": "2028-06-30",
+    "extended": true
+  },
+  "prior_audits": [
+    {
+      "tax_period": "202012",
+      "result": "NO_CHANGE",
+      "issues": [
+        "Depreciation"
+      ]
+    }
+  ],
+  "related_returns": [
+    {
+      "tin_token": "TK720101",
+      "form": "1065",
+      "relationship": "62% owner",
+      "name": "Columbia Basin Logistics LP"
+    }
+  ],
+  "gate_7602e": null,
+  "uploads": [
+    {
+      "kind": "TRIAL_BALANCE",
+      "path": "uploads/trial_balance_2023.csv"
+    }
+  ]
+}

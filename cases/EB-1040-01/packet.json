@@ -1,0 +1,243 @@
+{
+  "case_id": "EB-1040-01",
+  "case": {
+    "org": "SBSE",
+    "exam_type": "FIELD",
+    "opened_date": "2026-11-02",
+    "assigned_to": "Revenue Agent (synthetic)",
+    "tax_periods": [
+      "202312"
+    ],
+    "classification_issues": [
+      {
+        "form": "SCH_C",
+        "line": "1",
+        "label": "Gross receipts"
+      },
+      {
+        "form": "SCH_C",
+        "line": "27a",
+        "label": "Other expenses"
+      }
+    ]
+  },
+  "taxpayer": {
+    "name": "Rowan T. Kessler",
+    "tin_token": "TK700001",
+    "entity_type": "INDIVIDUAL",
+    "filing_status": "HOH",
+    "household_size": 3,
+    "city": "Tacoma",
+    "state": "WA",
+    "business": "Mobile auto detailing",
+    "representative": null
+  },
+  "return": {
+    "form": "1040",
+    "tax_period": "202312",
+    "lines": [
+      {
+        "form": "1040",
+        "line": "2b",
+        "sub_id": "",
+        "desc": "Taxable interest",
+        "amount": 140
+      },
+      {
+        "form": "1040",
+        "line": "8",
+        "sub_id": "",
+        "desc": "Additional income from Schedule 1",
+        "amount": 40400
+      },
+      {
+        "form": "1040",
+        "line": "10",
+        "sub_id": "",
+        "desc": "Adjustments to income from Schedule 1",
+        "amount": 2854
+      },
+      {
+        "form": "1040",
+        "line": "11",
+        "sub_id": "",
+        "desc": "Adjusted gross income",
+        "amount": 37686
+      },
+      {
+        "form": "1040",
+        "line": "26",
+        "sub_id": "",
+        "desc": "Estimated tax payments",
+        "amount": 1200
+      },
+      {
+        "form": "SCH_1",
+        "line": "3",
+        "sub_id": "",
+        "desc": "Business income (Schedule C)",
+        "amount": 40400
+      },
+      {
+        "form": "SCH_1",
+        "line": "15",
+        "sub_id": "",
+        "desc": "Deductible part of self-employment tax",
+        "amount": 2854
+      },
+      {
+        "form": "SCH_B",
+        "line": "1",
+        "sub_id": "PUGET_HARBOR",
+        "desc": "Interest - Puget Harbor Credit Union",
+        "amount": 140
+      },
+      {
+        "form": "SCH_C",
+        "line": "1",
+        "sub_id": "KESSLER_DETAIL",
+        "desc": "Gross receipts",
+        "amount": 72400
+      },
+      {
+        "form": "SCH_C",
+        "line": "9",
+        "sub_id": "KESSLER_DETAIL",
+        "desc": "Car and truck expenses",
+        "amount": 6800
+      },
+      {
+        "form": "SCH_C",
+        "line": "13",
+        "sub_id": "KESSLER_DETAIL",
+        "desc": "Depreciation",
+        "amount": 3200
+      },
+      {
+        "form": "SCH_C",
+        "line": "15",
+        "sub_id": "KESSLER_DETAIL",
+        "desc": "Insurance",
+        "amount": 2100
+      },
+      {
+        "form": "SCH_C",
+        "line": "22",
+        "sub_id": "KESSLER_DETAIL",
+        "desc": "Supplies",
+        "amount": 14600
+      },
+      {
+        "form": "SCH_C",
+        "line": "25",
+        "sub_id": "KESSLER_DETAIL",
+        "desc": "Utilities",
+        "amount": 1800
+      },
+      {
+        "form": "SCH_C",
+        "line": "27a",
+        "sub_id": "KESSLER_DETAIL",
+        "desc": "Other expenses",
+        "amount": 3500
+      },
+      {
+        "form": "SCH_C",
+        "line": "28",
+        "sub_id": "KESSLER_DETAIL",
+        "desc": "Total expenses",
+        "amount": 32000
+      },
+      {
+        "form": "SCH_C",
+        "line": "31",
+        "sub_id": "KESSLER_DETAIL",
+        "desc": "Net profit",
+        "amount": 40400
+      },
+      {
+        "form": "SCH_SE",
+        "line": "12",
+        "sub_id": "",
+        "desc": "Self-employment tax",
+        "amount": 5708
+      }
+    ]
+  },
+  "information_returns": [
+    {
+      "form": "1099-K",
+      "payer": "SwiftPay Processing LLC",
+      "box": "1a",
+      "amount": 61900
+    },
+    {
+      "form": "1099-NEC",
+      "payer": "Narrows Motor Group",
+      "box": "1",
+      "amount": 9000
+    },
+    {
+      "form": "1099-INT",
+      "payer": "Puget Harbor Credit Union",
+      "box": "1",
+      "amount": 140
+    },
+    {
+      "form": "1098",
+      "payer": "Evergreen Home Loans",
+      "box": "1",
+      "amount": 11200
+    }
+  ],
+  "statute": {
+    "ased": "2027-04-15"
+  },
+  "prior_audits": [],
+  "related_returns": [],
+  "accounts_known": [
+    {
+      "bank": "Puget Harbor Credit Union",
+      "type": "CHECKING",
+      "last4": "4417",
+      "source": "1099-INT / statement"
+    },
+    {
+      "bank": "Puget Harbor Credit Union",
+      "type": "SAVINGS",
+      "last4": "8820",
+      "source": "1099-INT"
+    }
+  ],
+  "interview": {
+    "date": "2026-11-18",
+    "cash_on_hand_begin": 300,
+    "cash_on_hand_end": 300,
+    "business_expenses_paid_in_cash": 1200,
+    "personal_expenses_paid_in_cash": 3600,
+    "asset_purchases": [
+      {
+        "description": "Used cargo van for the business, paid in cash and cashier's check",
+        "amount": 6000
+      }
+    ],
+    "nontaxable_sources": [],
+    "statements": [
+      "Most customers pay by card through SwiftPay; some pay cash.",
+      "Deposits cash receipts to checking about weekly."
+    ]
+  },
+  "gate_7602e": null,
+  "uploads": [
+    {
+      "kind": "BANK_STATEMENT",
+      "path": "uploads/checking_4417_2023.csv",
+      "account": "CHECKING-4417"
+    },
+    {
+      "kind": "BANK_STATEMENT",
+      "path": "uploads/savings_8820_2023.pdf",
+      "account": "SAVINGS-8820"
+    }
+  ]
+}

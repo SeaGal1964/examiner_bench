@@ -1,0 +1,386 @@
+{
+  "skill": "book-to-tax-reconciliation",
+  "case_id": "EB-1120-L01",
+  "org": "LBI",
+  "form": "1120",
+  "tax_period": "202312",
+  "citations": [
+    "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)",
+    "IRM 4.10.2.3.2 (balance sheet analysis)"
+  ],
+  "status": "COMPLETE",
+  "summary": "Trial-balance net income does not equal Schedule M-3 Part I line 11",
+  "findings": [
+    {
+      "code": "BOOK_INCOME_NOT_TIED",
+      "severity": "HIGH",
+      "title": "Trial-balance net income does not equal Schedule M-3 Part I line 11",
+      "detail": "Trial balance 6,050,000; Part I line 11 6,200,000; difference 150,000. Income-statement accounts not mapped to any M-3 line: 6700 Legal settlement accrual 150,000 (together -150,000).",
+      "amount": 150000,
+      "citation": "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)"
+    },
+    {
+      "code": "LARGE_BOOK_TAX_DIFFERENCE",
+      "severity": "MEDIUM",
+      "title": "Large book-tax difference: M-3 III-31 Depreciation (-2,650,000)",
+      "detail": "Temporary -2,650,000; permanent 0. Large temporary differences: bonus depreciation, IRC 179, recovery periods, placed-in-service dates.",
+      "amount": -2650000,
+      "citation": "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)"
+    },
+    {
+      "code": "LARGE_BOOK_TAX_DIFFERENCE",
+      "severity": "MEDIUM",
+      "title": "Large book-tax difference: M-3 II-20 Unearned/deferred revenue (+900,000)",
+      "detail": "Temporary 900,000; permanent 0. Advance payments: deferral limits under IRC 451(c).",
+      "amount": 900000,
+      "citation": "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)"
+    },
+    {
+      "code": "LARGE_BOOK_TAX_DIFFERENCE",
+      "severity": "MEDIUM",
+      "title": "Large book-tax difference: M-3 II-17 Cost of goods sold (-400,000)",
+      "detail": "Temporary -400,000; permanent 0. Temporary differences often UNICAP (IRC 263A) or inventory method; Form 8916-A detail.",
+      "amount": -400000,
+      "citation": "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)"
+    }
+  ],
+  "workpaper": {
+    "schedule": "M-3",
+    "tb_net_income": 6050000,
+    "part_i_line_11": 6200000,
+    "m3_rows": [
+      {
+        "line": "II-13",
+        "desc": "Interest income",
+        "book": 410000,
+        "temporary": 0,
+        "permanent": -260000,
+        "tax": 150000,
+        "difference": -260000,
+        "authority": "IRC 103",
+        "tests": []
+      },
+      {
+        "line": "II-17",
+        "desc": "Cost of goods sold",
+        "book": -31500000,
+        "temporary": -400000,
+        "permanent": 0,
+        "tax": -31900000,
+        "difference": -400000,
+        "authority": "IRC 263A; IRC 471",
+        "tests": []
+      },
+      {
+        "line": "II-20",
+        "desc": "Unearned/deferred revenue",
+        "book": 0,
+        "temporary": 900000,
+        "permanent": 0,
+        "tax": 900000,
+        "difference": 900000,
+        "authority": "IRC 451(c)",
+        "tests": []
+      },
+      {
+        "line": "III-1",
+        "desc": "U.S. current income tax expense",
+        "book": -1380000,
+        "temporary": 0,
+        "permanent": 1380000,
+        "tax": 0,
+        "difference": 1380000,
+        "authority": "IRC 275",
+        "tests": [
+          "PASS"
+        ]
+      },
+      {
+        "line": "III-2",
+        "desc": "U.S. deferred income tax expense",
+        "book": -260000,
+        "temporary": 0,
+        "permanent": 260000,
+        "tax": 0,
+        "difference": 260000,
+        "authority": "IRC 275",
+        "tests": [
+          "PASS"
+        ]
+      },
+      {
+        "line": "III-11",
+        "desc": "Meals and entertainment",
+        "book": -180000,
+        "temporary": 0,
+        "permanent": 90000,
+        "tax": -90000,
+        "difference": 90000,
+        "authority": "IRC 274(a), 274(n)",
+        "tests": [
+          "PASS"
+        ]
+      },
+      {
+        "line": "III-12",
+        "desc": "Fines and penalties",
+        "book": -75000,
+        "temporary": 0,
+        "permanent": 75000,
+        "tax": 0,
+        "difference": 75000,
+        "authority": "IRC 162(f)",
+        "tests": [
+          "PASS"
+        ]
+      },
+      {
+        "line": "III-31",
+        "desc": "Depreciation",
+        "book": -4100000,
+        "temporary": -2650000,
+        "permanent": 0,
+        "tax": -6750000,
+        "difference": -2650000,
+        "authority": "IRC 167, 168, 179",
+        "tests": []
+      },
+      {
+        "line": "III-32",
+        "desc": "Bad debt expense",
+        "book": -520000,
+        "temporary": 310000,
+        "permanent": 0,
+        "tax": -210000,
+        "difference": 310000,
+        "authority": "IRC 166",
+        "tests": []
+      },
+      {
+        "line": "III-33",
+        "desc": "Corporate owned life insurance premiums",
+        "book": -64000,
+        "temporary": 0,
+        "permanent": 64000,
+        "tax": 0,
+        "difference": 64000,
+        "authority": "IRC 264(a)(1)",
+        "tests": [
+          "PASS"
+        ]
+      },
+      {
+        "line": "III-37",
+        "desc": "Other expense items with differences (accrued bonuses)",
+        "book": -300000,
+        "temporary": 300000,
+        "permanent": 0,
+        "tax": 0,
+        "difference": 300000,
+        "authority": "IRC 404; IRC 461(h)",
+        "tests": []
+      },
+      {
+        "line": "II-29",
+        "desc": "Other items with no differences",
+        "book": 44169000,
+        "temporary": 0,
+        "permanent": 0,
+        "tax": 44169000,
+        "difference": 0,
+        "authority": null,
+        "tests": []
+      }
+    ],
+    "part_ii_line_30": {
+      "book": 6200000,
+      "temporary": -1540000,
+      "permanent": 1609000,
+      "tax": 6269000
+    },
+    "account_comparison": [
+      {
+        "m3_line": "II-29",
+        "trial_balance": 44169000,
+        "m3_book": 44169000,
+        "difference": 0,
+        "accounts": [
+          "4000 Freight revenue",
+          "6000 Operating expenses"
+        ]
+      },
+      {
+        "m3_line": "II-13",
+        "trial_balance": 410000,
+        "m3_book": 410000,
+        "difference": 0,
+        "accounts": [
+          "4100 Interest income"
+        ]
+      },
+      {
+        "m3_line": "II-17",
+        "trial_balance": -31500000,
+        "m3_book": -31500000,
+        "difference": 0,
+        "accounts": [
+          "5000 Cost of services"
+        ]
+      },
+      {
+        "m3_line": "III-31",
+        "trial_balance": -4100000,
+        "m3_book": -4100000,
+        "difference": 0,
+        "accounts": [
+          "6100 Depreciation"
+        ]
+      },
+      {
+        "m3_line": "III-32",
+        "trial_balance": -520000,
+        "m3_book": -520000,
+        "difference": 0,
+        "accounts": [
+          "6200 Bad debt expense"
+        ]
+      },
+      {
+        "m3_line": "III-11",
+        "trial_balance": -180000,
+        "m3_book": -180000,
+        "difference": 0,
+        "accounts": [
+          "6300 Meals and entertainment"
+        ]
+      },
+      {
+        "m3_line": "III-12",
+        "trial_balance": -75000,
+        "m3_book": -75000,
+        "difference": 0,
+        "accounts": [
+          "6400 Fines and penalties"
+        ]
+      },
+      {
+        "m3_line": "III-33",
+        "trial_balance": -64000,
+        "m3_book": -64000,
+        "difference": 0,
+        "accounts": [
+          "6500 COLI premiums"
+        ]
+      },
+      {
+        "m3_line": "III-37",
+        "trial_balance": -300000,
+        "m3_book": -300000,
+        "difference": 0,
+        "accounts": [
+          "6600 Accrued bonuses"
+        ]
+      },
+      {
+        "m3_line": "III-1",
+        "trial_balance": -1380000,
+        "m3_book": -1380000,
+        "difference": 0,
+        "accounts": [
+          "6900 Federal income tax - current"
+        ]
+      },
+      {
+        "m3_line": "III-2",
+        "trial_balance": -260000,
+        "m3_book": -260000,
+        "difference": 0,
+        "accounts": [
+          "6910 Federal income tax - deferred"
+        ]
+      }
+    ],
+    "largest_differences": [
+      {
+        "line": "III-31",
+        "desc": "Depreciation",
+        "temporary": -2650000,
+        "permanent": 0,
+        "authority": "IRC 167, 168, 179"
+      },
+      {
+        "line": "II-20",
+        "desc": "Unearned/deferred revenue",
+        "temporary": 900000,
+        "permanent": 0,
+        "authority": "IRC 451(c)"
+      },
+      {
+        "line": "II-17",
+        "desc": "Cost of goods sold",
+        "temporary": -400000,
+        "permanent": 0,
+        "authority": "IRC 263A; IRC 471"
+      },
+      {
+        "line": "III-32",
+        "desc": "Bad debt expense",
+        "temporary": 310000,
+        "permanent": 0,
+        "authority": "IRC 166"
+      },
+      {
+        "line": "III-37",
+        "desc": "Other expense items with differences (accrued bonuses)",
+        "temporary": 300000,
+        "permanent": 0,
+        "authority": "IRC 404; IRC 461(h)"
+      },
+      {
+        "line": "II-13",
+        "desc": "Interest income",
+        "temporary": 0,
+        "permanent": -260000,
+        "authority": "IRC 103"
+      }
+    ]
+  },
+  "items_to_confirm": [
+    "Schedule M-3 line references follow the author's reading of the current form; SME to confirm against the form revision.",
+    "Account-to-line mapping comes from the uploaded file's tax_line column; check unmapped and mis-mapped accounts."
+  ],
+  "idr_hints": [
+    {
+      "code": "BOOK_INCOME_NOT_TIED",
+      "item": "BOOK_INCOME_RECONCILIATION",
+      "detail": [
+        "Legal settlement accrual 150,000"
+      ],
+      "issue": "Reconciliation of financial statement net income to Schedule M-3 Part I"
+    },
+    {
+      "code": "LARGE_BOOK_TAX_DIFFERENCE",
+      "item": "M3_LINE_SUPPORT",
+      "detail": [
+        "depreciation (Schedule M-3 Part III line 31)"
+      ],
+      "issue": "Depreciation: the book-tax difference of 2,650,000 on Schedule M-3 Part III line 31 reduces taxable income (IRC 167, 168, 179)"
+    },
+    {
+      "code": "LARGE_BOOK_TAX_DIFFERENCE",
+      "item": "M3_LINE_SUPPORT",
+      "detail": [
+        "unearned/deferred revenue (Schedule M-3 Part II line 20)"
+      ],
+      "issue": "Unearned/deferred revenue: the book-tax difference of 900,000 on Schedule M-3 Part II line 20 increases taxable income (IRC 451(c))"
+    },
+    {
+      "code": "LARGE_BOOK_TAX_DIFFERENCE",
+      "item": "M3_LINE_SUPPORT",
+      "detail": [
+        "cost of goods sold (Schedule M-3 Part II line 17)"
+      ],
+      "issue": "Cost of goods sold: the book-tax difference of 400,000 on Schedule M-3 Part II line 17 reduces taxable income (IRC 263A; IRC 471)"
+    }
+  ]
+}

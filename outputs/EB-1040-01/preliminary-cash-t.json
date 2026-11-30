@@ -1,0 +1,104 @@
+{
+  "skill": "preliminary-cash-t",
+  "case_id": "EB-1040-01",
+  "org": "SBSE",
+  "form": "1040",
+  "tax_period": "202312",
+  "status": "COMPLETE",
+  "stage": "PRELIMINARY",
+  "summary": "Preliminary Cash T: applications exceed sources",
+  "findings": [
+    {
+      "code": "CASH_T_MATERIAL_IMBALANCE",
+      "severity": "HIGH",
+      "title": "Preliminary Cash T: applications exceed sources",
+      "detail": "Sources 72,540; applications 88,000; difference 15,460 (21% of sources).",
+      "amount": 15460,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    },
+    {
+      "code": "IRP_WITHIN_RECEIPTS",
+      "severity": "INFO",
+      "title": "Information returns are within reported gross receipts",
+      "detail": "Forms 1099-K/NEC/MISC total 70,900 against Schedule C line 1 of 72,400; 1,500 of receipts has no information return (cash, checks or unreported payers).",
+      "amount": 1500,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    }
+  ],
+  "workpaper": {
+    "view": "PRELIMINARY_T_ACCOUNT",
+    "sources": [
+      {
+        "category": "Interest and dividends",
+        "description": "Form 1040 lines 2b, 3b",
+        "amount": 140,
+        "basis": "RETURN",
+        "reference": "1040 2b, 3b"
+      },
+      {
+        "category": "Schedule C gross receipts",
+        "description": "All Schedule C businesses",
+        "amount": 72400,
+        "basis": "RETURN",
+        "reference": "SCH_C 1"
+      }
+    ],
+    "applications": [
+      {
+        "category": "Business expenses paid",
+        "description": "Schedule C total expenses less depreciation",
+        "amount": 28800,
+        "basis": "RETURN",
+        "reference": "SCH_C 28 less 13"
+      },
+      {
+        "category": "Estimated tax payments",
+        "description": "Form 1040 line 26",
+        "amount": 1200,
+        "basis": "RETURN",
+        "reference": "1040 26"
+      },
+      {
+        "category": "Personal living expenses",
+        "description": "Living-expense table, household of 3, West, 2023",
+        "amount": 58000,
+        "basis": "LIVING_EXPENSE_TABLE",
+        "reference": "reference/living_expense_table.csv (synthetic)"
+      }
+    ],
+    "total_sources": 72540,
+    "total_applications": 88000,
+    "difference": 15460,
+    "material": true,
+    "household_size": 3,
+    "region": "West"
+  },
+  "items_to_confirm": [
+    "Form 1098 shows mortgage interest of 11,200: housing is assumed to sit inside the living-expense figure; replace the table figure with actual expenses once known.",
+    "Cash on hand at the beginning and end of the year is not established; ask at the initial interview.",
+    "Living-expense figures are synthetic and only shaped like BLS data (SME to confirm before real use).",
+    "Materiality rule: applications exceed sources by at least $10,000 and 10% of sources (SME to confirm)."
+  ],
+  "idr_hints": [
+    {
+      "code": "CASH_T_MATERIAL_IMBALANCE",
+      "item": "BANK_STATEMENTS_ALL_ACCOUNTS"
+    },
+    {
+      "code": "CASH_T_MATERIAL_IMBALANCE",
+      "item": "LOAN_AND_ASSET_RECORDS"
+    },
+    {
+      "code": "SCHEDULE_C",
+      "item": "BOOKS_AND_RECORDS_SCH_C"
+    },
+    {
+      "code": "SCHEDULE_C",
+      "item": "RECEIPTS_RECORDS"
+    }
+  ],
+  "citations": [
+    "IRM 4.10.2.3 (in-depth pre-contact analysis)",
+    "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+  ]
+}

@@ -1,0 +1,718 @@
+{
+  "skill": "bank-deposits-analysis",
+  "case_id": "EB-1040-01",
+  "org": "SBSE",
+  "form": "1040",
+  "tax_period": "202312",
+  "citations": [
+    "IRM 4.10.4.2.3.7 (bank account analysis)",
+    "IRM 4.10.4.5.4.6 (bank deposits and cash expenditures computation)",
+    "IRC 7602(e); IRM 4.10.4.5.2.3 (document the reasonable indication before using a formal method)"
+  ],
+  "status": "COMPLETE",
+  "summary": "Bank account analysis: deposits exceed reported gross receipts",
+  "findings": [
+    {
+      "code": "DEPOSITS_EXCEED_RECEIPTS",
+      "severity": "HIGH",
+      "title": "Bank account analysis: deposits exceed reported gross receipts",
+      "detail": "Deposits less identified nontaxable items 95,200; gross receipts reported 72,400; difference 22,800.",
+      "amount": 22800,
+      "citation": "IRM 4.10.4.2.3.7 (bank account analysis)"
+    },
+    {
+      "code": "BDCE_DRAFT_GATE_NOT_DOCUMENTED",
+      "severity": "HIGH",
+      "title": "Bank deposits and cash expenditures: understatement 29,600 (draft gate not documented)",
+      "detail": "The formal method result may not be used until the 7602(e) reasonable indication is documented.",
+      "amount": 29600,
+      "citation": "IRM 4.10.4.5.4.6 (bank deposits and cash expenditures computation)"
+    }
+  ],
+  "workpaper": {
+    "files": [
+      {
+        "file": "uploads/checking_4417_2023.csv",
+        "account": "CHECKING-4417",
+        "transactions": 38
+      },
+      {
+        "file": "uploads/savings_8820_2023.pdf",
+        "account": "SAVINGS-8820",
+        "transactions": 8,
+        "beginning_balance": 2400.0,
+        "ending_balance": 9740.0,
+        "rolls_forward": true,
+        "computed_ending_balance": 9740.0
+      }
+    ],
+    "transactions": [
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-01-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 5200.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 2,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-01-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1300.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 3,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-02-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 4900.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 4,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-02-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1500.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 5,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-02-25",
+        "description": "TRANSFER TO SAVINGS x8820",
+        "direction": "WITHDRAWAL",
+        "amount": 2000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 6,
+        "class": "TRANSFER_OUT",
+        "treatment": null
+      },
+      {
+        "account": "SAVINGS-8820",
+        "date": "2023-02-25",
+        "description": "TRANSFER FROM CHECKING x4417",
+        "direction": "DEPOSIT",
+        "amount": 2000.0,
+        "source_file": "savings_8820_2023.pdf",
+        "source_line": "p1",
+        "class": "TRANSFER_IN",
+        "treatment": "NONTAXABLE",
+        "note": "Matched transfer from CHECKING-4417 on 2023-02-25"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-03-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 5600.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 7,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-03-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1400.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 8,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-03-15",
+        "description": "MOBILE CHECK DEPOSIT NARROWS MOTOR GROUP",
+        "direction": "DEPOSIT",
+        "amount": 3000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 9,
+        "class": "CHECK_DEPOSIT",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "SAVINGS-8820",
+        "date": "2023-03-18",
+        "description": "CASH DEPOSIT",
+        "direction": "DEPOSIT",
+        "amount": 1700.0,
+        "source_file": "savings_8820_2023.pdf",
+        "source_line": "p1",
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-03-20",
+        "description": "ATM WITHDRAWAL",
+        "direction": "WITHDRAWAL",
+        "amount": 1000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 10,
+        "class": "CASH_WITHDRAWAL",
+        "treatment": null
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-04-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 5100.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 11,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-04-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1600.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 12,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-04-21",
+        "description": "IRS TREAS 310 TAX REF",
+        "direction": "DEPOSIT",
+        "amount": 1150.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 13,
+        "class": "TAX_REFUND",
+        "treatment": "NONTAXABLE"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-05-02",
+        "description": "TRANSFER FROM SAVINGS x8820",
+        "direction": "DEPOSIT",
+        "amount": 4000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 14,
+        "class": "TRANSFER_IN",
+        "treatment": "NONTAXABLE",
+        "note": "Matched transfer from SAVINGS-8820 on 2023-05-02"
+      },
+      {
+        "account": "SAVINGS-8820",
+        "date": "2023-05-02",
+        "description": "TRANSFER TO CHECKING x4417",
+        "direction": "WITHDRAWAL",
+        "amount": 4000.0,
+        "source_file": "savings_8820_2023.pdf",
+        "source_line": "p1",
+        "class": "TRANSFER_OUT",
+        "treatment": null
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-05-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 5300.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 15,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-05-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1300.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 16,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-06-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 5800.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 17,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-06-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1500.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 18,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-06-20",
+        "description": "ATM WITHDRAWAL",
+        "direction": "WITHDRAWAL",
+        "amount": 1000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 19,
+        "class": "CASH_WITHDRAWAL",
+        "treatment": null
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-06-25",
+        "description": "TRANSFER TO SAVINGS x8820",
+        "direction": "WITHDRAWAL",
+        "amount": 2000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 20,
+        "class": "TRANSFER_OUT",
+        "treatment": null
+      },
+      {
+        "account": "SAVINGS-8820",
+        "date": "2023-06-25",
+        "description": "TRANSFER FROM CHECKING x4417",
+        "direction": "DEPOSIT",
+        "amount": 2000.0,
+        "source_file": "savings_8820_2023.pdf",
+        "source_line": "p1",
+        "class": "TRANSFER_IN",
+        "treatment": "NONTAXABLE",
+        "note": "Matched transfer from CHECKING-4417 on 2023-06-25"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-06-30",
+        "description": "EVERGREEN HOME LOANS PMT",
+        "direction": "WITHDRAWAL",
+        "amount": 2650.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 21,
+        "class": "OTHER_WITHDRAWAL",
+        "treatment": null
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-07-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 5400.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 22,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-07-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1450.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 23,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "SAVINGS-8820",
+        "date": "2023-07-14",
+        "description": "CASH DEPOSIT",
+        "direction": "DEPOSIT",
+        "amount": 1800.0,
+        "source_file": "savings_8820_2023.pdf",
+        "source_line": "p1",
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-07-15",
+        "description": "MOBILE CHECK DEPOSIT NARROWS MOTOR GROUP",
+        "direction": "DEPOSIT",
+        "amount": 3000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 24,
+        "class": "CHECK_DEPOSIT",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-08-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 5000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 25,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-08-09",
+        "description": "ZELLE FROM M KESSLER",
+        "direction": "DEPOSIT",
+        "amount": 2500.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 26,
+        "class": "PERSON_TO_PERSON",
+        "treatment": "CONFIRM"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-08-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1350.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 27,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-09-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 4800.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 28,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-09-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1400.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 29,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-09-20",
+        "description": "ATM WITHDRAWAL",
+        "direction": "WITHDRAWAL",
+        "amount": 1000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 30,
+        "class": "CASH_WITHDRAWAL",
+        "treatment": null
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-09-25",
+        "description": "TRANSFER TO SAVINGS x8820",
+        "direction": "WITHDRAWAL",
+        "amount": 2000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 31,
+        "class": "TRANSFER_OUT",
+        "treatment": null
+      },
+      {
+        "account": "SAVINGS-8820",
+        "date": "2023-09-25",
+        "description": "TRANSFER FROM CHECKING x4417",
+        "direction": "DEPOSIT",
+        "amount": 2000.0,
+        "source_file": "savings_8820_2023.pdf",
+        "source_line": "p1",
+        "class": "TRANSFER_IN",
+        "treatment": "NONTAXABLE",
+        "note": "Matched transfer from CHECKING-4417 on 2023-09-25"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-10-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 4600.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 32,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-10-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1300.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 33,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-10-15",
+        "description": "MOBILE CHECK DEPOSIT NARROWS MOTOR GROUP",
+        "direction": "DEPOSIT",
+        "amount": 3000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 34,
+        "class": "CHECK_DEPOSIT",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-11-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 4700.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 35,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "SAVINGS-8820",
+        "date": "2023-11-09",
+        "description": "CASH DEPOSIT",
+        "direction": "DEPOSIT",
+        "amount": 1700.0,
+        "source_file": "savings_8820_2023.pdf",
+        "source_line": "p1",
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-11-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1250.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 36,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-12-05",
+        "description": "SWIFTPAY DEPOSIT BATCH",
+        "direction": "DEPOSIT",
+        "amount": 5500.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 37,
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-12-12",
+        "description": "BRANCH DEPOSIT CASH",
+        "direction": "DEPOSIT",
+        "amount": 1250.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 38,
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "note": "Cash deposit: business receipt unless the taxpayer explains another source"
+      },
+      {
+        "account": "CHECKING-4417",
+        "date": "2023-12-20",
+        "description": "ATM WITHDRAWAL",
+        "direction": "WITHDRAWAL",
+        "amount": 1000.0,
+        "source_file": "checking_4417_2023.csv",
+        "source_line": 39,
+        "class": "CASH_WITHDRAWAL",
+        "treatment": null
+      },
+      {
+        "account": "SAVINGS-8820",
+        "date": "2023-12-31",
+        "description": "INTEREST PAID",
+        "direction": "DEPOSIT",
+        "amount": 140.0,
+        "source_file": "savings_8820_2023.pdf",
+        "source_line": "p1",
+        "class": "INTEREST",
+        "treatment": "NONBUSINESS_REPORTED_SEPARATELY"
+      }
+    ],
+    "deposits_by_class": [
+      {
+        "class": "CARD_PROCESSOR",
+        "treatment": "BUSINESS",
+        "amount": 61900
+      },
+      {
+        "class": "CASH_DEPOSIT",
+        "treatment": "BUSINESS_UNLESS_EXPLAINED",
+        "amount": 21800
+      },
+      {
+        "class": "TRANSFER_IN",
+        "treatment": "NONTAXABLE",
+        "amount": 10000
+      },
+      {
+        "class": "CHECK_DEPOSIT",
+        "treatment": "BUSINESS",
+        "amount": 9000
+      },
+      {
+        "class": "PERSON_TO_PERSON",
+        "treatment": "CONFIRM",
+        "amount": 2500
+      },
+      {
+        "class": "TAX_REFUND",
+        "treatment": "NONTAXABLE",
+        "amount": 1150
+      },
+      {
+        "class": "INTEREST",
+        "treatment": "NONBUSINESS_REPORTED_SEPARATELY",
+        "amount": 140
+      }
+    ],
+    "bank_account_analysis": {
+      "net_deposits": 95200,
+      "gross_receipts_reported": 72400,
+      "difference": 22800
+    },
+    "bdce": {
+      "status": "DRAFT_GATE_NOT_DOCUMENTED",
+      "gate": null,
+      "lines": [
+        {
+          "line": 1,
+          "label": "Total deposits, all accounts",
+          "amount": 106490
+        },
+        {
+          "line": 2,
+          "label": "Less nontaxable and nonbusiness deposits",
+          "amount": -11290
+        },
+        {
+          "line": 3,
+          "label": "Net deposits",
+          "amount": 95200
+        },
+        {
+          "line": 4,
+          "label": "Business expenses paid in cash",
+          "amount": 1200
+        },
+        {
+          "line": 5,
+          "label": "Capital items paid in cash",
+          "amount": 6000
+        },
+        {
+          "line": 6,
+          "label": "Personal expenses paid in cash",
+          "amount": 3600
+        },
+        {
+          "line": 7,
+          "label": "Cash accumulated during the year",
+          "amount": 0
+        },
+        {
+          "line": 8,
+          "label": "Less cash withdrawn from the accounts and used for lines 4-7",
+          "amount": -4000
+        },
+        {
+          "line": 9,
+          "label": "Change in accounts receivable",
+          "amount": 0
+        },
+        {
+          "line": 10,
+          "label": "Change in accounts payable",
+          "amount": 0
+        },
+        {
+          "line": 11,
+          "label": "Corrected gross receipts",
+          "amount": 102000
+        },
+        {
+          "line": 12,
+          "label": "Gross receipts reported",
+          "amount": 72400
+        },
+        {
+          "line": 13,
+          "label": "Understatement of gross receipts",
+          "amount": 29600
+        }
+      ]
+    }
+  },
+  "items_to_confirm": [
+    "2023-08-09 CHECKING-4417 ZELLE FROM M KESSLER 2,500.00: confirm the source (gift, loan, transfer or business). Treated as a business receipt until confirmed.",
+    "Deposit classifications are proposals from description patterns; review the transaction list."
+  ],
+  "idr_hints": [
+    {
+      "code": "DEPOSITS_EXCEED_RECEIPTS",
+      "item": "SOURCE_OF_DEPOSITS",
+      "detail": [
+        "2023-01-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,300.00",
+        "2023-02-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,500.00",
+        "2023-03-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,400.00",
+        "2023-03-18  SAVINGS-8820  CASH DEPOSIT  1,700.00",
+        "2023-04-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,600.00",
+        "2023-05-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,300.00",
+        "2023-06-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,500.00",
+        "2023-07-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,450.00",
+        "2023-07-14  SAVINGS-8820  CASH DEPOSIT  1,800.00",
+        "2023-08-09  CHECKING-4417  ZELLE FROM M KESSLER  2,500.00",
+        "2023-08-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,350.00",
+        "2023-09-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,400.00",
+        "2023-10-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,300.00",
+        "2023-11-09  SAVINGS-8820  CASH DEPOSIT  1,700.00",
+        "2023-11-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,250.00",
+        "2023-12-12  CHECKING-4417  BRANCH DEPOSIT CASH  1,250.00"
+      ]
+    }
+  ]
+}

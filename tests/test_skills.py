@@ -1,0 +1,125 @@
+"""Bench tests: python -m unittest discover -s tests -v   (stdlib only; PDF test needs pdfplumber)"""
+import json, shutil, sys, tempfile, unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "bench"))
+import run as bench  # noqa: E402
+
+CASES = ROOT / "cases"
+
+
+def tmp_case(case, edit):
+    d = Path(tempfile.mkdtemp()) / case
+    shutil.copytree(CASES / case, d)
+    p = json.loads((d / "packet.json").read_text())
+    edit(p)
+    (d / "packet.json").write_text(json.dumps(p))
+    return d
+
+
+class CashT(unittest.TestCase):
+    def setUp(self):
+        _, self.run = bench.load("preliminary-cash-t")
+
+    def test_1040_preliminary(self):
+        r = self.run(CASES / "EB-1040-01", "PRELIMINARY")
+        w = r["workpaper"]
+        self.assertEqual((w["total_sources"], w["total_applications"], w["material"]), (72540, 88000, True))
+        self.assertEqual(r["stage"], "PRELIMINARY")
+
+    def test_1040_reassessed_adds_interview_lines(self):
+        r = self.run(CASES / "EB-1040-01")
+        self.assertEqual(r["workpaper"]["total_applications"], 94000)
+        self.assertTrue(any(x["basis"] == "INTERVIEW" for x in r["workpaper"]["applications"]))
+
+    def test_1120_balance_sheet(self):
+        r = self.run(CASES / "EB-1120-S01", "PRELIMINARY")
+        self.assertEqual(r["workpaper"]["unexplained_change_in_cash"], 0)
+        self.assertIn("SHAREHOLDER_LOANS_INCREASED", [f["code"] for f in r["findings"]])
+
+
+class BankDeposits(unittest.TestCase):
+    def setUp(self):
+        self.mod, self.run = bench.load("bank-deposits-analysis")
+
+    def test_pdf_statement_rolls_forward(self):
+        from parse_statements import read_statement
+        tx, meta = read_statement(CASES / "EB-1040-01" / "uploads" / "savings_8820_2023.pdf", "SAVINGS-8820")
+        self.assertTrue(meta["rolls_forward"])
+        self.assertEqual(round(sum(t["amount"] for t in tx if t["direction"] == "DEPOSIT")), 11340)
+
+    def test_bdce_lines(self):
+        r = self.run(CASES / "EB-1040-01")
+        lines = {l["line"]: l["amount"] for l in r["workpaper"]["bdce"]["lines"]}
+        self.assertEqual((lines[1], lines[2], lines[11], lines[13]), (106490, -11290, 102000, 29600))
+        self.assertEqual(r["workpaper"]["bdce"]["status"], "DRAFT_GATE_NOT_DOCUMENTED")
+
+    def test_examiner_confirmation_and_gate(self):
+        def edit(p):
+            p["interview"]["deposit_confirmations"] = [{"match": "ZELLE FROM M KESSLER", "treatment": "NONTAXABLE", "reason": "gift"}]
+            p["gate_7602e"] = {"documented_date": "2026-11-20", "method": "BANK_DEPOSITS"}
+        r = self.run(tmp_case("EB-1040-01", edit))
+        lines = {l["line"]: l["amount"] for l in r["workpaper"]["bdce"]["lines"]}
+        self.assertEqual(lines[13], 27100)
+        self.assertEqual(r["workpaper"]["bdce"]["status"], "COMPUTED")
+
+    def test_no_statements(self):
+        self.assertEqual(self.run(CASES / "EB-1120-S01")["status"], "NEEDS_INPUT")
+
+
+class BookToTax(unittest.TestCase):
+    def setUp(self):
+        _, self.run = bench.load("book-to-tax-reconciliation")
+
+    def test_m1_life_insurance(self):
+        r = self.run(CASES / "EB-1120-S01")
+        f = {x["code"]: x for x in r["findings"]}
+        self.assertEqual(f["NONDEDUCTIBLE_NOT_ADDED_BACK"]["amount"], 7500)
+        self.assertIn("BOOK_INCOME_TIED", f)
+
+    def test_m3_book_income(self):
+        r = self.run(CASES / "EB-1120-L01")
+        f = {x["code"]: x for x in r["findings"]}
+        self.assertEqual(f["BOOK_INCOME_NOT_TIED"]["amount"], 150000)
+        meals = next(x for x in r["workpaper"]["m3_rows"] if x["line"] == "III-11")
+        self.assertEqual(meals["tests"], ["PASS"])
+
+
+class IDR(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        for c in ("EB-1040-01", "EB-1120-S01", "EB-1120-L01"):
+            bench.run_case(c, bench.ORDER, "2026-11-24")
+        cls.mod, build = bench.load("initial-idr-builder")
+        cls.build = staticmethod(build)
+
+    def out(self, case):
+        return json.loads((ROOT / "outputs" / case / "initial-idr-builder.json").read_text())
+
+    def test_sbse_single_focused_idr(self):
+        r = self.out("EB-1040-01")
+        self.assertEqual(len(r["workpaper"]["idrs"]), 1)
+        ids = [i["internal"]["item_id"] for i in r["workpaper"]["idrs"][0]["items"]]
+        self.assertNotIn("BANK_STATEMENTS_ALL_ACCOUNTS", ids)      # statements already uploaded
+        self.assertIn("SOURCE_OF_DEPOSITS", ids)
+        self.assertIn("STATUTE_UNDER_12_MONTHS", [f["code"] for f in r["findings"]])
+
+    def test_lbi_issue_focused(self):
+        idrs = self.out("EB-1120-L01")["workpaper"]["idrs"]
+        self.assertIsNone(idrs[0]["statement_of_issue"])
+        for i in idrs[1:]:
+            self.assertTrue(i["statement_of_issue"])
+            self.assertEqual(len(i["items"]), 1)
+        self.assertFalse(any("Acknowledg" in i["subject"] for i in idrs))
+
+    def test_org_switch(self):
+        d = tmp_case("EB-1120-S01", lambda p: p["case"].update({"org": "LBI", "exam_type": "LBI"}))
+        r = self.build(d, ROOT / "outputs" / "EB-1120-S01", "2026-11-24")
+        self.assertEqual(r["workpaper"]["route"]["initial_contact"], "Letter 2205-L (LB&I Initial Contact Letter)")
+        self.assertEqual(r["workpaper"]["idrs"][0]["kind"], "INITIAL_BASIC_BOOKS")
+        self.assertTrue(all(s["id"].startswith(("L", "C")) for s in r["workpaper"]["mandatory_steps"]))
+
+
+if __name__ == "__main__":
+    unittest.main()

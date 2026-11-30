@@ -1,0 +1,24 @@
+account,description,type,tax_line,balance
+4000,Freight revenue,REV,M3:II-29,-44000000
+4100,Interest income,REV,M3:II-13,-410000
+5000,Cost of services,EXP,M3:II-17,31500000
+6000,Operating expenses,EXP,M3:II-29,-169000
+6100,Depreciation,EXP,M3:III-31,4100000
+6200,Bad debt expense,EXP,M3:III-32,520000
+6300,Meals and entertainment,EXP,M3:III-11,180000
+6400,Fines and penalties,EXP,M3:III-12,75000
+6500,COLI premiums,EXP,M3:III-33,64000
+6600,Accrued bonuses,EXP,M3:III-37,300000
+6700,Legal settlement accrual,EXP,,150000
+6900,Federal income tax - current,EXP,M3:III-1,1380000
+6910,Federal income tax - deferred,EXP,M3:III-2,260000
+1000,Cash,ASSET,L:1,3900000
+2100,Accrued legal settlement,LIAB,,-150000
+1100,Receivables,ASSET,L:2a,6900000
+1500,Fixed assets net,ASSET,L:10a,29700000
+1600,Other assets,ASSET,L:14,4500000
+2000,Accounts payable,LIAB,L:16,-5600000
+2500,Term loans,LIAB,L:20,-13000000
+3000,Common stock,EQUITY,L:22b,-1000000
+3100,Retained earnings - beginning,EQUITY,L:25,-21200000
+3200,Dividends,EQUITY,M2:5a,2000000

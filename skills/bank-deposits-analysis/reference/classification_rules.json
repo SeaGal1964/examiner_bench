@@ -1,0 +1,19 @@
+{
+  "_note": "Patterns are case-insensitive regular expressions tried in order against the transaction description. First match wins. Every classification is a proposal: the examiner confirms or overrides it (packet interview.deposit_confirmations). Patterns are illustrative; extend per bank.",
+  "deposits": [
+    {"pattern": "TRANSFER FROM|XFER FROM|ONLINE TRANSFER FROM|FROM (SAVINGS|CHECKING)", "class": "TRANSFER_IN", "treatment": "NONTAXABLE_IF_MATCHED"},
+    {"pattern": "TREAS 310|TAX REF|IRS TREAS|STATE TAX REFUND", "class": "TAX_REFUND", "treatment": "NONTAXABLE"},
+    {"pattern": "INTEREST PAID|INTEREST CREDIT|DIVIDEND", "class": "INTEREST", "treatment": "NONBUSINESS_REPORTED_SEPARATELY"},
+    {"pattern": "LOAN PROCEEDS|LOAN ADVANCE|LINE OF CREDIT ADVANCE", "class": "LOAN_PROCEEDS", "treatment": "CONFIRM"},
+    {"pattern": "ZELLE|VENMO|CASH APP|PAYPAL TRANSFER", "class": "PERSON_TO_PERSON", "treatment": "CONFIRM"},
+    {"pattern": "SWIFTPAY|SQUARE|STRIPE|MERCHANT|CARD SETTLEMENT|DEPOSIT BATCH", "class": "CARD_PROCESSOR", "treatment": "BUSINESS"},
+    {"pattern": "CASH", "class": "CASH_DEPOSIT", "treatment": "BUSINESS_UNLESS_EXPLAINED"},
+    {"pattern": "CHECK DEPOSIT|MOBILE DEPOSIT|REMOTE DEPOSIT", "class": "CHECK_DEPOSIT", "treatment": "BUSINESS"},
+    {"pattern": ".*", "class": "OTHER_DEPOSIT", "treatment": "CONFIRM"}
+  ],
+  "withdrawals": [
+    {"pattern": "TRANSFER TO|XFER TO|ONLINE TRANSFER TO", "class": "TRANSFER_OUT"},
+    {"pattern": "ATM|CASH WITHDRAWAL|COUNTER WITHDRAWAL", "class": "CASH_WITHDRAWAL"},
+    {"pattern": ".*", "class": "OTHER_WITHDRAWAL"}
+  ]
+}

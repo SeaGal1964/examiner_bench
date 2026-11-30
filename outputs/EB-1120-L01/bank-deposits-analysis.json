@@ -1,0 +1,32 @@
+{
+  "skill": "bank-deposits-analysis",
+  "case_id": "EB-1120-L01",
+  "org": "LBI",
+  "form": "1120",
+  "tax_period": "202312",
+  "citations": [
+    "IRM 4.10.4.2.3.7 (bank account analysis)",
+    "IRM 4.10.4.5.4.6 (bank deposits and cash expenditures computation)",
+    "IRC 7602(e); IRM 4.10.4.5.2.3 (document the reasonable indication before using a formal method)"
+  ],
+  "status": "NEEDS_INPUT",
+  "summary": "No bank statements uploaded",
+  "findings": [
+    {
+      "code": "NO_BANK_STATEMENTS",
+      "severity": "INFO",
+      "title": "No bank statements uploaded",
+      "detail": "Upload statements for every account (business and personal) to run the analysis.",
+      "amount": null,
+      "citation": "IRM 4.10.4.2.3.7 (bank account analysis)"
+    }
+  ],
+  "workpaper": {},
+  "items_to_confirm": [],
+  "idr_hints": [
+    {
+      "code": "NO_BANK_STATEMENTS",
+      "item": "BANK_STATEMENTS_ALL_ACCOUNTS"
+    }
+  ]
+}

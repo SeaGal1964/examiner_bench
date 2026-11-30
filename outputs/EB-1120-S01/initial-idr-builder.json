@@ -1,0 +1,227 @@
+{
+  "skill": "initial-idr-builder",
+  "case_id": "EB-1120-S01",
+  "org": "SBSE",
+  "form": "1120",
+  "tax_period": "202312",
+  "status": "DRAFT",
+  "summary": "Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules",
+  "findings": [
+    {
+      "code": "STATUTE_UNDER_12_MONTHS",
+      "severity": "HIGH",
+      "title": "Less than 12 months on the statute",
+      "detail": "ASED 2027-03-15: 3 full months remaining as of 2026-11-24. Managerial approval is required before the examination starts.",
+      "amount": 3,
+      "citation": "IRM 4.10.2.2.1"
+    },
+    {
+      "code": "IDR_DRAFTED",
+      "severity": "INFO",
+      "title": "Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules",
+      "detail": "Examiner reviews, edits and approves before anything is issued.",
+      "amount": null,
+      "citation": "IRM 4.10.2.10.1"
+    }
+  ],
+  "workpaper": {
+    "route": {
+      "org": "SBSE",
+      "exam_type": "FIELD",
+      "initial_contact": "Letter 2205 or 2205-A (field initial contact)",
+      "confirmation": "Letter 3253 or 3254",
+      "enclosures": [
+        "Publication 1",
+        "Notice 609"
+      ],
+      "timing": "Send the detailed Form 4564 with the appointment confirmation letter: Letter 3253 (taxpayer) or Letter 3254 (representative).",
+      "summary": "Letter 2205 or 2205-A (field initial contact) by mail, with Publication 1 and Notice 609 to the taxpayer; representative on file: copy with Letter 937 (Publication 1 and Notice 609 go to the taxpayer, not the representative)",
+      "citations": [
+        "IRM 4.10.2.8.1",
+        "IRM 4.10.2.8.1.1",
+        "IRM 4.10.2.8.1.2",
+        "IRM 4.10.2.10.1(1)"
+      ]
+    },
+    "mandatory_steps": [
+      {
+        "id": "S1",
+        "step": "Initial screening: statute of limitations",
+        "rule": "Examiners protect the statute; less than 12 months remaining requires managerial approval before the exam starts.",
+        "status": "NEEDS_APPROVAL",
+        "evidence": "ASED 2027-03-15: 3 full months remaining as of 2026-11-24",
+        "citation": "IRM 4.10.2.2.1"
+      },
+      {
+        "id": "S2",
+        "step": "Initial screening: other IRS units, consecutive and repetitive audits",
+        "rule": "Check IDRS/CFOL for other units working the taxpayer (including AUR), Policy Statement 4-5, and repetitive audit rules.",
+        "status": "PARTLY_DONE",
+        "evidence": "No prior audits on file. Check IDRS/CFOL for other IRS units working the taxpayer.",
+        "citation": "IRM 4.10.2.2.4; IRM 4.10.2.2.5; IRM 4.10.2.13"
+      },
+      {
+        "id": "S3",
+        "step": "In-depth pre-contact analysis: large, unusual or questionable items",
+        "rule": "Start with the classification issues, then review the whole return and internal and external sources.",
+        "status": "DONE",
+        "evidence": "Classification issues: Form 1120 line 26 Other deductions; Schedule L line 7 Loans to shareholders",
+        "citation": "IRM 4.10.2.3; IRM 4.10.2.3.1"
+      },
+      {
+        "id": "S4",
+        "step": "Pre-contact minimum income probes",
+        "rule": "Individual business returns: preliminary T-account, IRP analysis, business ratios, internet searches. Corporations: balance sheet analysis, owners over 20%, ratio analysis, IRP review.",
+        "status": "DONE",
+        "evidence": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash (preliminary-cash-t)",
+        "citation": "IRM 4.10.2.3.2"
+      },
+      {
+        "id": "S5",
+        "step": "Required filing checks and comparative analysis",
+        "rule": "Verify prior, subsequent and known related returns are filed; complete and document a comparative analysis.",
+        "status": "TO_DO",
+        "evidence": "Verify prior, subsequent and related returns on IDRS/CFOL; not in the packet.",
+        "citation": "IRM 4.10.2.3.3; IRM 4.10.5.3.1"
+      },
+      {
+        "id": "S6",
+        "step": "Evaluate audit potential, including collectibility",
+        "rule": "Weigh LUQ items, probe results and filing checks against resources; document on Lead Sheet 100-02.",
+        "status": "EXAMINER",
+        "evidence": "",
+        "citation": "IRM 4.10.2.4; IRM 4.10.2.4.1"
+      },
+      {
+        "id": "S7",
+        "step": "Pre-contact planning: scope and related returns",
+        "rule": "Risk analysis; scope for current, prior and subsequent years; expand to related returns where warranted.",
+        "status": "DONE",
+        "evidence": "Related returns: Dale M. Corrigan Form 1040 (100% shareholder, officer)",
+        "citation": "IRM 4.10.2.7.1; IRM 4.10.2.7.1.2; IRM 4.10.2.7.1.5"
+      },
+      {
+        "id": "S8",
+        "step": "Initial contact by mail with an approved letter",
+        "rule": "All initial contacts by mail. Office: Letter 2202, 3572 or 3572-A. Field: Letter 2205 or 2205-A. Publication 1 and Notice 609 go with the letter, not to the representative; with a power of attorney, copy the representative with Letter 937.",
+        "status": "TO_DO",
+        "evidence": "Letter 2205 or 2205-A (field initial contact) by mail, with Publication 1 and Notice 609 to the taxpayer; representative on file: copy with Letter 937 (Publication 1 and Notice 609 go to the taxpayer, not the representative)",
+        "citation": "IRM 4.10.2.8; IRM 4.10.2.8.1; IRM 4.10.2.8.1.1; IRM 4.10.2.8.1.2"
+      },
+      {
+        "id": "S9",
+        "step": "Form 4564 timing",
+        "rule": "Office: a focused IDR tailored to the return goes with the initial contact letter. Field: a detailed Form 4564 goes with the appointment confirmation letter (Letter 3253 or 3254).",
+        "status": "INFO",
+        "evidence": "Send the detailed Form 4564 with the appointment confirmation letter: Letter 3253 (taxpayer) or Letter 3254 (representative).",
+        "citation": "IRM 4.10.2.8.1.1(2); IRM 4.10.2.8.1.2; IRM 4.10.2.10.1(1)"
+      },
+      {
+        "id": "S10",
+        "step": "Form 4564 content",
+        "rule": "Request only what is needed; identify the records, the activity and the period; list what to bring to the initial interview; include a submission date and a statement that more records may be requested; modify any pro forma list.",
+        "status": "APPLIED",
+        "evidence": "Applied by this builder to the draft below.",
+        "citation": "IRM 4.10.2.10.1"
+      },
+      {
+        "id": "C1",
+        "step": "Tax accrual and audit workpapers",
+        "rule": "Not requested by this builder; requests for audit, tax accrual or tax reconciliation workpapers follow their own policy.",
+        "status": "INFO",
+        "evidence": "",
+        "citation": "IRM 4.10.20"
+      }
+    ],
+    "idrs": [
+      {
+        "idr_no": 1,
+        "kind": "INITIAL_FOCUSED",
+        "subject": "Examination of Form 1120, tax year 2023 (202312)",
+        "statement_of_issue": null,
+        "items": [
+          {
+            "no": 1,
+            "text": "Books and records for tax year 2023 (202312): general ledger and chart of accounts, adjusting and closing entries, financial statements, depreciation schedules, and corporate minutes; the trial balance already provided need not be sent again.",
+            "internal": {
+              "item_id": "BOOKS_AND_RECORDS_CORP",
+              "reason": "Business return: books and records for the issues to be examined.",
+              "sources": [
+                "preliminary-cash-t:CORPORATION"
+              ],
+              "citation": "IRM 4.10.2.10.1(3)"
+            }
+          },
+          {
+            "no": 2,
+            "text": "Statements for every bank, credit union, brokerage and payment-app account, business and personal, open at any time during tax year 2023 (202312), for the month before through the month after the period (December 2022 through January 2024).",
+            "internal": {
+              "item_id": "BANK_STATEMENTS_ALL_ACCOUNTS",
+              "reason": "Bank account analysis is a minimum income probe for business returns; the IRM example asks for the month before and after the period.",
+              "sources": [
+                "bank-deposits-analysis:NO_BANK_STATEMENTS"
+              ],
+              "citation": "IRM 4.10.4.2.3.7; IRM 4.10.2.10.1(3) (example 2)"
+            }
+          },
+          {
+            "no": 3,
+            "text": "Documents supporting other deductions of $352,000 reported on Form 1120 line 26 for tax year 2023 (202312): an itemized list and the receipts, invoices or cancelled checks for the items on it.",
+            "internal": {
+              "item_id": "LUQ_LINE",
+              "reason": "Classification issue (large, unusual or questionable item).",
+              "sources": [
+                "packet:classification_issues"
+              ],
+              "citation": "IRM 4.10.2.3.1; IRM 4.10.2.10.1(3)"
+            }
+          },
+          {
+            "no": 4,
+            "text": "For amounts advanced to shareholders or officers during tax year 2023 (202312) (Loan receivable - D. Corrigan 125,000): notes or loan agreements, board minutes approving them, the repayment schedule, payments received, and interest charged.",
+            "internal": {
+              "item_id": "SHAREHOLDER_LOAN_DOCUMENTS",
+              "reason": "Schedule L loans to shareholders increased; bona fide debt or distribution.",
+              "sources": [
+                "preliminary-cash-t:SHAREHOLDER_LOANS_INCREASED",
+                "book-to-tax-reconciliation:RELATED_PARTY_BALANCE"
+              ],
+              "citation": "IRM 4.10.2.3.2 (balance sheet analysis)"
+            }
+          },
+          {
+            "no": 5,
+            "text": "For each life insurance policy whose premiums were expensed in tax year 2023 (202312) (Officer life insurance premiums 7,500): the policy, the owner and beneficiary designations, the insured person, and the premium notices.",
+            "internal": {
+              "item_id": "LIFE_INSURANCE_POLICIES",
+              "reason": "Premiums deducted with no M-1 add-back; deductibility depends on who the beneficiary is.",
+              "sources": [
+                "book-to-tax-reconciliation:NONDEDUCTIBLE_NOT_ADDED_BACK"
+              ],
+              "citation": "IRC 264(a)(1); IRM 4.10.3 (M-1 analysis)"
+            }
+          }
+        ],
+        "submission": "Please have these records available at the initial interview on [date].",
+        "standard_statement": "Additional records may be requested as the examination progresses."
+      }
+    ]
+  },
+  "items_to_confirm": [
+    "Every request is a draft: remove anything not needed to resolve the issues (IRM 4.10.2.10.1(2))."
+  ],
+  "idr_hints": [],
+  "citations": [
+    "IRM 4.10.2.10.1",
+    "IRM 4.10.2.2.1",
+    "IRM 4.10.2.2.4; IRM 4.10.2.2.5; IRM 4.10.2.13",
+    "IRM 4.10.2.3.2",
+    "IRM 4.10.2.3.3; IRM 4.10.5.3.1",
+    "IRM 4.10.2.3; IRM 4.10.2.3.1",
+    "IRM 4.10.2.4; IRM 4.10.2.4.1",
+    "IRM 4.10.2.7.1; IRM 4.10.2.7.1.2; IRM 4.10.2.7.1.5",
+    "IRM 4.10.2.8.1.1(2); IRM 4.10.2.8.1.2; IRM 4.10.2.10.1(1)",
+    "IRM 4.10.2.8; IRM 4.10.2.8.1; IRM 4.10.2.8.1.1; IRM 4.10.2.8.1.2",
+    "IRM 4.10.20"
+  ]
+}

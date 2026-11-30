@@ -1,0 +1,31 @@
+{
+  "skill": "book-to-tax-reconciliation",
+  "case_id": "EB-1040-01",
+  "org": "SBSE",
+  "form": "1040",
+  "tax_period": "202312",
+  "citations": [
+    "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)",
+    "IRM 4.10.2.3.2 (balance sheet analysis)"
+  ],
+  "status": "NEEDS_INPUT",
+  "summary": "No trial balance or general ledger uploaded",
+  "findings": [
+    {
+      "code": "NO_BOOKS_UPLOADED",
+      "severity": "INFO",
+      "title": "No trial balance or general ledger uploaded",
+      "detail": "Upload the books (trial balance or general ledger with a tax_line mapping) to run the reconciliation.",
+      "amount": null,
+      "citation": "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)"
+    }
+  ],
+  "workpaper": {},
+  "items_to_confirm": [],
+  "idr_hints": [
+    {
+      "code": "NO_BOOKS_UPLOADED",
+      "item": "GENERAL_LEDGER_SCH_C"
+    }
+  ]
+}

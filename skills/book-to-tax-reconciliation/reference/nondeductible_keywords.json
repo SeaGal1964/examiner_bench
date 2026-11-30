@@ -1,0 +1,12 @@
+{
+  "_note": "General-ledger account names that suggest an expense is wholly or partly nondeductible. A match is a question for the examiner, not a conclusion. Authorities are pointers for the SME to confirm.",
+  "rules": [
+    {"pattern": "life insurance", "share_nondeductible": 1.0, "label": "Officer or key-person life insurance premiums", "authority": "IRC 264(a)(1) (if the corporation is a beneficiary)", "idr_item": "LIFE_INSURANCE_POLICIES"},
+    {"pattern": "penalt|fine", "share_nondeductible": 1.0, "label": "Fines and penalties", "authority": "IRC 162(f)", "idr_item": null},
+    {"pattern": "meal", "share_nondeductible": 0.5, "label": "Business meals (50%)", "authority": "IRC 274(n)", "idr_item": null},
+    {"pattern": "entertain", "share_nondeductible": 1.0, "label": "Entertainment", "authority": "IRC 274(a)", "idr_item": null},
+    {"pattern": "political|lobby", "share_nondeductible": 1.0, "label": "Political and lobbying expenses", "authority": "IRC 162(e)", "idr_item": null},
+    {"pattern": "club dues|country club", "share_nondeductible": 1.0, "label": "Club dues", "authority": "IRC 274(a)(3)", "idr_item": null},
+    {"pattern": "federal income tax", "share_nondeductible": 1.0, "label": "Federal income tax", "authority": "IRC 275", "idr_item": null}
+  ]
+}

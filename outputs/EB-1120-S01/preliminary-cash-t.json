@@ -1,0 +1,135 @@
+{
+  "skill": "preliminary-cash-t",
+  "case_id": "EB-1120-S01",
+  "org": "SBSE",
+  "form": "1120",
+  "tax_period": "202312",
+  "status": "COMPLETE",
+  "stage": "PRELIMINARY",
+  "summary": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
+  "findings": [
+    {
+      "code": "BALANCE_SHEET_RECONCILES",
+      "severity": "INFO",
+      "title": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
+      "detail": "Change in cash -146,010; net income per books 218,990; distributions 120,000.",
+      "amount": 0,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    },
+    {
+      "code": "SHAREHOLDER_LOANS_INCREASED",
+      "severity": "MEDIUM",
+      "title": "Loans to shareholders increased",
+      "detail": "Schedule L line 7 rose from 40,000 to 125,000 (+85,000) while distributions were 120,000. Consider whether advances are bona fide loans or distributions.",
+      "amount": 85000,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    },
+    {
+      "code": "OWNER_OVER_20PCT",
+      "severity": "INFO",
+      "title": "Owner over 20%: Dale M. Corrigan (100%)",
+      "detail": "Review the owner's return as part of pre-contact analysis.",
+      "amount": null,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    }
+  ],
+  "workpaper": {
+    "view": "BALANCE_SHEET_ANALYSIS",
+    "net_income_per_books": 218990,
+    "book_depreciation": 70000,
+    "distributions": 120000,
+    "total_assets_boy": 2280000,
+    "total_assets_eoy": 2363990,
+    "balances_boy": true,
+    "balances_eoy": true,
+    "sources_of_funds": [
+      {
+        "category": "Net income per books",
+        "amount": 218990
+      },
+      {
+        "category": "Book depreciation (non-cash)",
+        "amount": 70000
+      },
+      {
+        "category": "Increase in Schedule L line 16",
+        "amount": 20000
+      },
+      {
+        "category": "Increase in Schedule L line 18",
+        "amount": 5000
+      }
+    ],
+    "uses_of_funds": [
+      {
+        "category": "Increase in Schedule L line 2a",
+        "amount": 35000
+      },
+      {
+        "category": "Increase in Schedule L line 3",
+        "amount": 30000
+      },
+      {
+        "category": "Increase in Schedule L line 7",
+        "amount": 85000
+      },
+      {
+        "category": "Increase in Schedule L line 10a (capital additions)",
+        "amount": 150000
+      },
+      {
+        "category": "Decrease in Schedule L line 20",
+        "amount": 40000
+      },
+      {
+        "category": "Distributions (Schedule M-2 line 5)",
+        "amount": 120000
+      }
+    ],
+    "derived_change_in_cash": -146010,
+    "actual_change_in_cash": -146010,
+    "unexplained_change_in_cash": 0,
+    "retained_earnings_rollforward": 1328990,
+    "retained_earnings_eoy": 1328990,
+    "ratios": {
+      "gross_profit_pct": 40.0,
+      "officer_comp_pct_of_receipts": 5.7,
+      "other_deductions_pct_of_receipts": 9.1,
+      "taxable_income_pct_of_receipts": 6.8
+    },
+    "shareholders_over_20pct": [
+      {
+        "name": "Dale M. Corrigan",
+        "tin_token": "TK710101",
+        "pct": 100,
+        "title": "President"
+      }
+    ],
+    "information_returns": [
+      {
+        "form": "1099-INT",
+        "payer": "Snohomish Municipal Fund",
+        "box": "8",
+        "amount": 3200,
+        "note": "tax-exempt interest"
+      }
+    ]
+  },
+  "items_to_confirm": [
+    "Compare the ratios with industry norms for the business activity; no industry benchmarks are loaded."
+  ],
+  "idr_hints": [
+    {
+      "code": "SHAREHOLDER_LOANS_INCREASED",
+      "item": "SHAREHOLDER_LOAN_DOCUMENTS"
+    },
+    {
+      "code": "CORPORATION",
+      "item": "BOOKS_AND_RECORDS_CORP"
+    }
+  ],
+  "citations": [
+    "IRM 4.10.2.3 (in-depth pre-contact analysis)",
+    "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+  ]
+}

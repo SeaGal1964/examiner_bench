@@ -1,0 +1,279 @@
+{
+  "skill": "book-to-tax-reconciliation",
+  "case_id": "EB-1120-S01",
+  "org": "SBSE",
+  "form": "1120",
+  "tax_period": "202312",
+  "citations": [
+    "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)",
+    "IRM 4.10.2.3.2 (balance sheet analysis)"
+  ],
+  "status": "COMPLETE",
+  "summary": "Officer or key-person life insurance premiums: 7,500 deducted with no M-1 add-back",
+  "findings": [
+    {
+      "code": "NONDEDUCTIBLE_NOT_ADDED_BACK",
+      "severity": "HIGH",
+      "title": "Officer or key-person life insurance premiums: 7,500 deducted with no M-1 add-back",
+      "detail": "Account 6160 Officer life insurance premiums maps to 1120:26. Expected add-backs from account names total 15,900; M-1 line 5 reports 8,400. Authority: IRC 264(a)(1) (if the corporation is a beneficiary) (SME to confirm facts).",
+      "amount": 7500,
+      "citation": "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)",
+      "related_party": false
+    },
+    {
+      "code": "RELATED_PARTY_BALANCE",
+      "severity": "MEDIUM",
+      "title": "Ledger balance with owner Dale M. Corrigan: Loan receivable - D. Corrigan 125,000",
+      "detail": "Related-party balance; review terms, repayments and interest (bona fide debt vs. distribution).",
+      "amount": 125000,
+      "citation": "IRM 4.10.2.3.2 (balance sheet analysis)",
+      "related_party": true
+    },
+    {
+      "code": "BOOK_INCOME_TIED",
+      "severity": "INFO",
+      "title": "Trial-balance net income ties to Schedule M-1 line 1",
+      "detail": "218,990",
+      "amount": 0,
+      "citation": "IRM 4.10.3 (examination techniques: Schedules M-1, M-2 and M-3 analysis)"
+    }
+  ],
+  "workpaper": {
+    "schedule": "M-1",
+    "tb_net_income": 218990,
+    "m1": {
+      "1": 218990,
+      "2": 54810,
+      "3": 0,
+      "4": 0,
+      "5": 8400,
+      "7": 3200,
+      "8": 18000,
+      "10": 261000
+    },
+    "line_comparison": [
+      {
+        "return_line": "1120 line 1a",
+        "trial_balance": 3850000,
+        "return": 3850000,
+        "difference": 0,
+        "accounts": [
+          "4000 Sales"
+        ]
+      },
+      {
+        "return_line": "1120 line 2",
+        "trial_balance": 2310000,
+        "return": 2310000,
+        "difference": 0,
+        "accounts": [
+          "5000 Cost of goods sold"
+        ]
+      },
+      {
+        "return_line": "1120 line 12",
+        "trial_balance": 220000,
+        "return": 220000,
+        "difference": 0,
+        "accounts": [
+          "6000 Officer compensation"
+        ]
+      },
+      {
+        "return_line": "1120 line 13",
+        "trial_balance": 410000,
+        "return": 410000,
+        "difference": 0,
+        "accounts": [
+          "6010 Salaries and wages"
+        ]
+      },
+      {
+        "return_line": "1120 line 16",
+        "trial_balance": 96000,
+        "return": 96000,
+        "difference": 0,
+        "accounts": [
+          "6020 Rent"
+        ]
+      },
+      {
+        "return_line": "1120 line 17",
+        "trial_balance": 58000,
+        "return": 58000,
+        "difference": 0,
+        "accounts": [
+          "6030 Payroll and business taxes"
+        ]
+      },
+      {
+        "return_line": "1120 line 18",
+        "trial_balance": 34000,
+        "return": 34000,
+        "difference": 0,
+        "accounts": [
+          "6040 Interest expense"
+        ]
+      },
+      {
+        "return_line": "1120 line 20",
+        "trial_balance": 70000,
+        "return": 88000,
+        "difference": 18000,
+        "accounts": [
+          "6050 Depreciation - book"
+        ]
+      },
+      {
+        "return_line": "1120 line 22",
+        "trial_balance": 21000,
+        "return": 21000,
+        "difference": 0,
+        "accounts": [
+          "6060 Advertising"
+        ]
+      },
+      {
+        "return_line": "1120 line 26",
+        "trial_balance": 360400,
+        "return": 352000,
+        "difference": -8400,
+        "accounts": [
+          "6100 Repairs and maintenance",
+          "6110 Shop supplies",
+          "6120 Utilities",
+          "6130 Insurance - general",
+          "6140 Professional fees",
+          "6150 Meals",
+          "6160 Officer life insurance premiums",
+          "6170 Telephone and internet",
+          "6180 Penalties and fines",
+          "6190 Miscellaneous"
+        ]
+      }
+    ],
+    "nondeductible_scan": [
+      {
+        "account": "6150",
+        "description": "Meals",
+        "tax_line": "1120:26",
+        "balance": 12800,
+        "expected_addback": 6400,
+        "label": "Business meals (50%)",
+        "authority": "IRC 274(n)",
+        "idr_item": null
+      },
+      {
+        "account": "6160",
+        "description": "Officer life insurance premiums",
+        "tax_line": "1120:26",
+        "balance": 7500,
+        "expected_addback": 7500,
+        "label": "Officer or key-person life insurance premiums",
+        "authority": "IRC 264(a)(1) (if the corporation is a beneficiary)",
+        "idr_item": "LIFE_INSURANCE_POLICIES"
+      },
+      {
+        "account": "6180",
+        "description": "Penalties and fines",
+        "tax_line": "1120:26",
+        "balance": 2000,
+        "expected_addback": 2000,
+        "label": "Fines and penalties",
+        "authority": "IRC 162(f)",
+        "idr_item": null
+      }
+    ],
+    "m1_line5_expected_from_scan": 15900,
+    "retained_earnings": {
+      "beginning_per_tb": 1230000,
+      "net_income": 218990,
+      "distributions": 120000,
+      "computed_end": 1328990,
+      "schedule_l_end": 1328990
+    },
+    "balance_sheet_comparison": [
+      {
+        "schedule_l_line": "1",
+        "trial_balance": 33990,
+        "schedule_l_end": 33990,
+        "difference": 0
+      },
+      {
+        "schedule_l_line": "2a",
+        "trial_balance": 455000,
+        "schedule_l_end": 455000,
+        "difference": 0
+      },
+      {
+        "schedule_l_line": "3",
+        "trial_balance": 640000,
+        "schedule_l_end": 640000,
+        "difference": 0
+      },
+      {
+        "schedule_l_line": "7",
+        "trial_balance": 125000,
+        "schedule_l_end": 125000,
+        "difference": 0
+      },
+      {
+        "schedule_l_line": "10a",
+        "trial_balance": 1060000,
+        "schedule_l_end": 1060000,
+        "difference": 0
+      },
+      {
+        "schedule_l_line": "14",
+        "trial_balance": 50000,
+        "schedule_l_end": 50000,
+        "difference": 0
+      },
+      {
+        "schedule_l_line": "16",
+        "trial_balance": 330000,
+        "schedule_l_end": 330000,
+        "difference": 0
+      },
+      {
+        "schedule_l_line": "18",
+        "trial_balance": 95000,
+        "schedule_l_end": 95000,
+        "difference": 0
+      },
+      {
+        "schedule_l_line": "20",
+        "trial_balance": 560000,
+        "schedule_l_end": 560000,
+        "difference": 0
+      },
+      {
+        "schedule_l_line": "22b",
+        "trial_balance": 50000,
+        "schedule_l_end": 50000,
+        "difference": 0
+      }
+    ]
+  },
+  "items_to_confirm": [
+    "Account-to-line mapping comes from the uploaded file's tax_line column; check unmapped and mis-mapped accounts."
+  ],
+  "idr_hints": [
+    {
+      "code": "NONDEDUCTIBLE_NOT_ADDED_BACK",
+      "item": "LIFE_INSURANCE_POLICIES",
+      "detail": [
+        "Officer life insurance premiums 7,500"
+      ],
+      "issue": "Deductibility of officer or key-person life insurance premiums (IRC 264(a)(1) (if the corporation is a beneficiary))"
+    },
+    {
+      "code": "RELATED_PARTY_BALANCE",
+      "item": "SHAREHOLDER_LOAN_DOCUMENTS",
+      "detail": [
+        "Loan receivable - D. Corrigan 125,000"
+      ],
+      "issue": "Shareholder loans: bona fide debt or distributions"
+    }
+  ]
+}

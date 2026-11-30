@@ -1,0 +1,82 @@
+"""Test bench: run any skill (or all of them, in order) against any synthetic case.
+
+  python bench/run.py                         run every skill on every case
+  python bench/run.py EB-1040-01              every skill on one case
+  python bench/run.py EB-1040-01 bank-deposits-analysis
+  python bench/run.py --as-of 2026-11-24 ...  date used for the statute check (default today)
+
+Results go to outputs/<case>/<skill>.json plus a readable outputs/<case>/<skill>.md.
+The preliminary Cash T is run on intake data only; if the packet has interview facts, the reassessed Cash T
+is written to outputs/<case>/reassessed/preliminary-cash-t.json. The initial IDR builder reads the other
+skills' results from outputs/<case>/.
+"""
+import importlib.util, json, sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+SKILLS = {"preliminary-cash-t": ("scripts/cash_t.py", "run"),
+          "bank-deposits-analysis": ("scripts/bdce.py", "run"),
+          "book-to-tax-reconciliation": ("scripts/book_to_tax.py", "run"),
+          "initial-idr-builder": ("scripts/build_idr.py", "build")}
+ORDER = list(SKILLS)
+
+
+def load(skill):
+    rel, fn = SKILLS[skill]
+    path = ROOT / "skills" / skill / rel
+    spec = importlib.util.spec_from_file_location(skill.replace("-", "_"), path)
+    mod = importlib.util.module_from_spec(spec)
+    sys.path.insert(0, str(path.parent))
+    spec.loader.exec_module(mod)
+    return mod, getattr(mod, fn)
+
+
+def md(res):
+    out = [f"# {res['skill']} - {res['case_id']} ({res['org']}, Form {res['form']}, {res['tax_period']})", "",
+           f"**Status:** {res['status']}  |  **Summary:** {res['summary']}", "", "## Findings", "",
+           "| Severity | Finding | Detail | Amount | Citation |", "|---|---|---|---|---|"]
+    for f in res["findings"]:
+        a = f"{f['amount']:,}" if isinstance(f.get("amount"), (int, float)) else ""
+        out.append(f"| {f['severity']} | {f['title']} | {f['detail']} | {a} | {f['citation']} |")
+    if res.get("items_to_confirm"):
+        out += ["", "## Items for the examiner to confirm", ""] + [f"- {c}" for c in res["items_to_confirm"]]
+    return "\n".join(out) + "\n"
+
+
+def run_case(case, skills, as_of=None):
+    cdir = ROOT / "cases" / case
+    odir = ROOT / "outputs" / case
+    odir.mkdir(parents=True, exist_ok=True)
+    results = {}
+    for s in skills:
+        mod, fn = load(s)
+        if s == "preliminary-cash-t":
+            res = fn(cdir, "PRELIMINARY")
+            packet = json.loads((cdir / "packet.json").read_text())
+            if packet.get("interview"):
+                (odir / "reassessed").mkdir(exist_ok=True)
+                rr = fn(cdir)
+                (odir / "reassessed" / f"{s}.json").write_text(json.dumps(rr, indent=2))
+                (odir / "reassessed" / f"{s}.md").write_text(md(rr))
+        elif s == "initial-idr-builder":
+            res = fn(cdir, odir, as_of)
+            p = json.loads((cdir / "packet.json").read_text())
+            (odir / "initial-idr-draft.md").write_text(mod.to_markdown(res, p["taxpayer"]["name"], p["taxpayer"]["tin_token"]))
+        else:
+            res = fn(cdir)
+        (odir / f"{s}.json").write_text(json.dumps(res, indent=2))
+        (odir / f"{s}.md").write_text(md(res))
+        results[s] = res
+        print(f"{case:12} {s:28} {res['status']:12} {res['summary']}")
+    return results
+
+
+if __name__ == "__main__":
+    args = [a for a in sys.argv[1:]]
+    as_of = None
+    if "--as-of" in args:
+        i = args.index("--as-of"); as_of = args[i + 1]; del args[i:i + 2]
+    cases = [args[0]] if args else sorted(p.name for p in (ROOT / "cases").iterdir() if (p / "packet.json").exists())
+    skills = [args[1]] if len(args) > 1 else ORDER
+    for c in cases:
+        run_case(c, skills, as_of)

@@ -1,0 +1,104 @@
+{
+  "skill": "preliminary-cash-t",
+  "case_id": "EB-1120-L01",
+  "org": "LBI",
+  "form": "1120",
+  "tax_period": "202312",
+  "status": "COMPLETE",
+  "stage": "PRELIMINARY",
+  "summary": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
+  "findings": [
+    {
+      "code": "BALANCE_SHEET_RECONCILES",
+      "severity": "INFO",
+      "title": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
+      "detail": "Change in cash 1,800,000; net income per books 6,200,000; distributions 2,000,000.",
+      "amount": 0,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    },
+    {
+      "code": "OWNER_OVER_20PCT",
+      "severity": "INFO",
+      "title": "Owner over 20%: Columbia Basin Logistics LP (62%)",
+      "detail": "Review the owner's return as part of pre-contact analysis.",
+      "amount": null,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    }
+  ],
+  "workpaper": {
+    "view": "BALANCE_SHEET_ANALYSIS",
+    "net_income_per_books": 6200000,
+    "book_depreciation": 4100000,
+    "distributions": 2000000,
+    "total_assets_boy": 41400000,
+    "total_assets_eoy": 45000000,
+    "balances_boy": true,
+    "balances_eoy": true,
+    "sources_of_funds": [
+      {
+        "category": "Net income per books",
+        "amount": 6200000
+      },
+      {
+        "category": "Book depreciation (non-cash)",
+        "amount": 4100000
+      },
+      {
+        "category": "Increase in Schedule L line 16",
+        "amount": 400000
+      }
+    ],
+    "uses_of_funds": [
+      {
+        "category": "Increase in Schedule L line 2a",
+        "amount": 500000
+      },
+      {
+        "category": "Increase in Schedule L line 10a (capital additions)",
+        "amount": 5200000
+      },
+      {
+        "category": "Increase in Schedule L line 14",
+        "amount": 200000
+      },
+      {
+        "category": "Decrease in Schedule L line 20",
+        "amount": 1000000
+      },
+      {
+        "category": "Distributions (Schedule M-2 line 5)",
+        "amount": 2000000
+      }
+    ],
+    "derived_change_in_cash": 1800000,
+    "actual_change_in_cash": 1800000,
+    "unexplained_change_in_cash": 0,
+    "retained_earnings_rollforward": 25400000,
+    "retained_earnings_eoy": 25400000,
+    "ratios": {
+      "gross_profit_pct": 29.0,
+      "taxable_income_pct_of_receipts": 14.0
+    },
+    "shareholders_over_20pct": [
+      {
+        "name": "Columbia Basin Logistics LP",
+        "tin_token": "TK720101",
+        "pct": 62,
+        "title": "Parent partnership"
+      }
+    ]
+  },
+  "items_to_confirm": [
+    "Compare the ratios with industry norms for the business activity; no industry benchmarks are loaded."
+  ],
+  "idr_hints": [
+    {
+      "code": "CORPORATION",
+      "item": "BOOKS_AND_RECORDS_CORP"
+    }
+  ],
+  "citations": [
+    "IRM 4.10.2.3 (in-depth pre-contact analysis)",
+    "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+  ]
+}

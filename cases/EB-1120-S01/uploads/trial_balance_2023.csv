@@ -1,0 +1,34 @@
+account,description,type,tax_line,balance
+4000,Sales,REV,1120:1a,-3850000
+4900,Interest income - municipal (tax-exempt),REV,M1:7,-3200
+5000,Cost of goods sold,EXP,1120:2,2310000
+6000,Officer compensation,EXP,1120:12,220000
+6010,Salaries and wages,EXP,1120:13,410000
+6020,Rent,EXP,1120:16,96000
+6030,Payroll and business taxes,EXP,1120:17,58000
+6040,Interest expense,EXP,1120:18,34000
+6050,Depreciation - book,EXP,1120:20,70000
+6060,Advertising,EXP,1120:22,21000
+6100,Repairs and maintenance,EXP,1120:26,61000
+6110,Shop supplies,EXP,1120:26,88000
+6120,Utilities,EXP,1120:26,54000
+6130,Insurance - general,EXP,1120:26,47000
+6140,Professional fees,EXP,1120:26,39000
+6150,Meals,EXP,1120:26,12800
+6160,Officer life insurance premiums,EXP,1120:26,7500
+6170,Telephone and internet,EXP,1120:26,14200
+6180,Penalties and fines,EXP,1120:26,2000
+6190,Miscellaneous,EXP,1120:26,34900
+6900,Federal income tax expense,EXP,M1:2,54810
+1000,Cash,ASSET,L:1,33990
+1100,Accounts receivable,ASSET,L:2a,455000
+1200,Inventory,ASSET,L:3,640000
+1300,Loan receivable - D. Corrigan,ASSET,L:7,125000
+1500,Fixed assets net of book depreciation,ASSET,L:10a,1060000
+1600,Other assets,ASSET,L:14,50000
+2000,Accounts payable,LIAB,L:16,-330000
+2100,Accrued liabilities,LIAB,L:18,-95000
+2500,Bank loan,LIAB,L:20,-560000
+3000,Common stock,EQUITY,L:22b,-50000
+3100,Retained earnings - beginning,EQUITY,L:25,-1230000
+3200,Distributions,EQUITY,M2:5a,120000

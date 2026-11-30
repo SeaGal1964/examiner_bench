@@ -1,0 +1,245 @@
+{
+  "skill": "initial-idr-builder",
+  "case_id": "EB-1120-L01",
+  "org": "LBI",
+  "form": "1120",
+  "tax_period": "202312",
+  "status": "DRAFT",
+  "summary": "Drafted 5 IDR(s) with 5 request item(s) for LB&I rules",
+  "findings": [
+    {
+      "code": "IDR_DRAFTED",
+      "severity": "INFO",
+      "title": "Drafted 5 IDR(s) with 5 request item(s) for LB&I rules",
+      "detail": "Examiner reviews, edits and approves before anything is issued.",
+      "amount": null,
+      "citation": "IRM 4.46.4.2(2); Exhibit 4.46.4-1"
+    }
+  ],
+  "workpaper": {
+    "route": {
+      "org": "LBI",
+      "exam_type": "LBI",
+      "initial_contact": "Letter 2205-L (LB&I Initial Contact Letter)",
+      "enclosures": [
+        "Publication 5125 (discussed at the opening conference)"
+      ],
+      "timing": "Initial IDR for basic books and records after initial contact; issue-focused IDRs follow the opening conference, each discussed in draft first.",
+      "summary": "Letter 2205-L by mail; representative on file",
+      "citations": [
+        "LB&I-04-0616-003",
+        "IRM 4.46.3.6"
+      ]
+    },
+    "mandatory_steps": [
+      {
+        "id": "L1",
+        "step": "Initial risk analysis: statute first",
+        "rule": "Determine when the statute expires; less than 12 months remaining needs managerial approval to open.",
+        "status": "DONE",
+        "evidence": "ASED 2028-06-30: 19 full months remaining as of 2026-11-24 (extended by consent)",
+        "citation": "IRM 4.46.3.2.4(1)(a); IRM 4.46.3.2.4(2)"
+      },
+      {
+        "id": "L2",
+        "step": "Initial risk analysis: policy statements and related returns",
+        "rule": "Consider Policy Statements 4-5 and 4-6; document considerations on selecting and controlling related returns.",
+        "status": "DONE",
+        "evidence": "Related returns: Columbia Basin Logistics LP Form 1065 (62% owner)",
+        "citation": "IRM 4.46.3.2.3; IRM 4.46.3.2.5(3)"
+      },
+      {
+        "id": "L3",
+        "step": "Initial risk analysis: issues",
+        "rule": "Identify potential issues from the return (Schedule M-3, balance sheet, prior exams) before the opening conference.",
+        "status": "DONE",
+        "evidence": "Classification issues: Schedule M-3 line III-31 Depreciation; Schedule M-3 line I-11 Book income reconciliation",
+        "citation": "IRM 4.46.3.2"
+      },
+      {
+        "id": "L4",
+        "step": "Initial contact by mail",
+        "rule": "Business returns: Letter 2205-L, LB&I Initial Contact Letter.",
+        "status": "TO_DO",
+        "evidence": "Letter 2205-L by mail; representative on file",
+        "citation": "LB&I-04-0616-003 (interim guidance on initial taxpayer contact; SME to confirm current IRM 4.46.3 placement)"
+      },
+      {
+        "id": "L5",
+        "step": "Opening conference",
+        "rule": "Discuss the LB&I examination process and the IDR process (Publication 5125).",
+        "status": "EXAMINER",
+        "evidence": "",
+        "citation": "IRM 4.46.3.6; Publication 5125"
+      },
+      {
+        "id": "L6",
+        "step": "Initial IDR for basic books and records",
+        "rule": "An initial IDR asking for basic books and records and general business information does not need a statement of issue.",
+        "status": "APPLIED",
+        "evidence": "Applied by this builder to the draft below.",
+        "citation": "IRM 4.46.4.2(2)"
+      },
+      {
+        "id": "L7",
+        "step": "Issue-focused IDRs",
+        "rule": "One issue per IDR with a statement of the issue; discuss the issue and why the information is needed; give a draft and discuss it, generally within 10 business days; agree a reasonable response date (or the examiner sets one); commit to a date to review the response and note it on the IDR.",
+        "status": "APPLIED",
+        "evidence": "Applied by this builder to the draft below.",
+        "citation": "IRM 4.46.4.2(2); Exhibit 4.46.4-1"
+      },
+      {
+        "id": "L8",
+        "step": "IDR enforcement if the response is late",
+        "rule": "Mandatory graduated steps: Delinquency Notice (Letter 5077), Pre-Summons Letter (Letter 5078), Summons; one extension of up to 15 business days per IDR.",
+        "status": "INFO",
+        "evidence": "",
+        "citation": "IRM 4.46.4.7.3; Exhibit 4.46.4-2"
+      },
+      {
+        "id": "L9",
+        "step": "No Acknowledgement of Facts IDR",
+        "rule": "The AOF IDR was eliminated effective August 1, 2025; the builder does not draft one.",
+        "status": "INFO",
+        "evidence": "",
+        "citation": "LB&I-04-0725-0008"
+      },
+      {
+        "id": "C1",
+        "step": "Tax accrual and audit workpapers",
+        "rule": "Not requested by this builder; requests for audit, tax accrual or tax reconciliation workpapers follow their own policy.",
+        "status": "INFO",
+        "evidence": "",
+        "citation": "IRM 4.10.20"
+      }
+    ],
+    "idrs": [
+      {
+        "idr_no": 1,
+        "kind": "INITIAL_BASIC_BOOKS",
+        "subject": "General business information and basic books and records, tax year 2023 (202312)",
+        "statement_of_issue": null,
+        "items": [
+          {
+            "no": "a",
+            "text": "General business information and basic books and records for tax year 2023 (202312): organization chart and legal entity chart, chart of accounts, year-end trial balance mapped to the return and Schedule M-3, financial statements, and a list of accounting methods and elections.",
+            "internal": {
+              "item_id": "LBI_BASIC_BOOKS",
+              "reason": "Initial LB&I IDR for basic books and records; no statement of issue required.",
+              "sources": [
+                "IRM 4.46.4.2(2)"
+              ],
+              "citation": "IRM 4.46.4.2(2)"
+            }
+          }
+        ],
+        "submission": "Response date to be agreed with the taxpayer.",
+        "standard_statement": "Additional records may be requested as the examination progresses."
+      },
+      {
+        "idr_no": 2,
+        "kind": "ISSUE_FOCUSED",
+        "subject": "Book income reconciliation",
+        "statement_of_issue": "Schedule M-3 Part I line 11 reports net income per income statement that does not agree with the trial balance. The items listed below are recorded in the trial balance but not on any Schedule M-3 line.",
+        "items": [
+          {
+            "no": "a",
+            "text": "A reconciliation of net income per the financial statements to Schedule M-3 Part I line 11 for tax year 2023 (202312), with the journal entries and support for:\n   - Legal settlement accrual 150,000",
+            "internal": {
+              "item_id": "BOOK_INCOME_RECONCILIATION",
+              "reason": "Trial-balance net income does not tie to M-3 Part I line 11.",
+              "sources": [
+                "book-to-tax-reconciliation:BOOK_INCOME_NOT_TIED"
+              ],
+              "citation": "IRM 4.10.3 (Schedule M-3 analysis); Exhibit 4.46.4-1"
+            }
+          }
+        ],
+        "submission": "Draft for discussion with the taxpayer (generally within 10 business days); response date to be agreed; IRS review of the response by [date].",
+        "standard_statement": null
+      },
+      {
+        "idr_no": 3,
+        "kind": "ISSUE_FOCUSED",
+        "subject": "Depreciation: the book-tax difference of 2,650,000 on Schedule M-3 Part III line 31 reduces taxable income (IRC 167, 168, 179)",
+        "statement_of_issue": "Depreciation: the book-tax difference of 2,650,000 on Schedule M-3 Part III line 31 reduces taxable income (IRC 167, 168, 179).",
+        "items": [
+          {
+            "no": "a",
+            "text": "For depreciation (Schedule M-3 Part III line 31) for tax year 2023 (202312): the workpapers computing the book amount, the temporary and permanent differences, and the tax amount, with the method used and any elections or statements filed.",
+            "internal": {
+              "item_id": "M3_LINE_SUPPORT",
+              "reason": "Among the largest book-tax differences on Schedule M-3.",
+              "sources": [
+                "book-to-tax-reconciliation:LARGE_BOOK_TAX_DIFFERENCE"
+              ],
+              "citation": "IRM 4.10.3 (Schedule M-3 analysis); Exhibit 4.46.4-1"
+            }
+          }
+        ],
+        "submission": "Draft for discussion with the taxpayer (generally within 10 business days); response date to be agreed; IRS review of the response by [date].",
+        "standard_statement": null
+      },
+      {
+        "idr_no": 4,
+        "kind": "ISSUE_FOCUSED",
+        "subject": "Unearned/deferred revenue: the book-tax difference of 900,000 on Schedule M-3 Part II line 20 increases taxable income (IRC 451(c))",
+        "statement_of_issue": "Unearned/deferred revenue: the book-tax difference of 900,000 on Schedule M-3 Part II line 20 increases taxable income (IRC 451(c)).",
+        "items": [
+          {
+            "no": "a",
+            "text": "For unearned/deferred revenue (Schedule M-3 Part II line 20) for tax year 2023 (202312): the workpapers computing the book amount, the temporary and permanent differences, and the tax amount, with the method used and any elections or statements filed.",
+            "internal": {
+              "item_id": "M3_LINE_SUPPORT",
+              "reason": "Among the largest book-tax differences on Schedule M-3.",
+              "sources": [
+                "book-to-tax-reconciliation:LARGE_BOOK_TAX_DIFFERENCE"
+              ],
+              "citation": "IRM 4.10.3 (Schedule M-3 analysis); Exhibit 4.46.4-1"
+            }
+          }
+        ],
+        "submission": "Draft for discussion with the taxpayer (generally within 10 business days); response date to be agreed; IRS review of the response by [date].",
+        "standard_statement": null
+      },
+      {
+        "idr_no": 5,
+        "kind": "ISSUE_FOCUSED",
+        "subject": "Cost of goods sold: the book-tax difference of 400,000 on Schedule M-3 Part II line 17 reduces taxable income (IRC 263A; IRC 471)",
+        "statement_of_issue": "Cost of goods sold: the book-tax difference of 400,000 on Schedule M-3 Part II line 17 reduces taxable income (IRC 263A; IRC 471).",
+        "items": [
+          {
+            "no": "a",
+            "text": "For cost of goods sold (Schedule M-3 Part II line 17) for tax year 2023 (202312): the workpapers computing the book amount, the temporary and permanent differences, and the tax amount, with the method used and any elections or statements filed.",
+            "internal": {
+              "item_id": "M3_LINE_SUPPORT",
+              "reason": "Among the largest book-tax differences on Schedule M-3.",
+              "sources": [
+                "book-to-tax-reconciliation:LARGE_BOOK_TAX_DIFFERENCE"
+              ],
+              "citation": "IRM 4.10.3 (Schedule M-3 analysis); Exhibit 4.46.4-1"
+            }
+          }
+        ],
+        "submission": "Draft for discussion with the taxpayer (generally within 10 business days); response date to be agreed; IRS review of the response by [date].",
+        "standard_statement": null
+      }
+    ]
+  },
+  "items_to_confirm": [
+    "Every request is a draft: remove anything not needed to resolve the issues (IRM 4.10.2.10.1(2))."
+  ],
+  "idr_hints": [],
+  "citations": [
+    "IRM 4.10.20",
+    "IRM 4.46.3.2",
+    "IRM 4.46.3.2.3; IRM 4.46.3.2.5(3)",
+    "IRM 4.46.3.2.4(1)(a); IRM 4.46.3.2.4(2)",
+    "IRM 4.46.3.6; Publication 5125",
+    "IRM 4.46.4.2(2)",
+    "IRM 4.46.4.2(2); Exhibit 4.46.4-1",
+    "IRM 4.46.4.7.3; Exhibit 4.46.4-2",
+    "LB&I-04-0616-003 (interim guidance on initial taxpayer contact; SME to confirm current IRM 4.46.3 placement)",
+    "LB&I-04-0725-0008"
+  ]
+}

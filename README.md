@@ -1,0 +1,64 @@
+# Examiner in a Box: skill bench
+
+A set of exam skills that a workflow (or an examiner) calls when a case warrants it. Each skill is a Claude Skills
+folder: instructions (`SKILL.md`), code (`scripts/`) and reference tables (`reference/`). A Python test bench runs
+any skill against any case.
+
+**All data is synthetic.** Every taxpayer, TIN token, bank and amount is fictional.
+
+## The skills
+
+| Skill | Stage | What it does |
+|---|---|---|
+| [`preliminary-cash-t`](skills/preliminary-cash-t/SKILL.md) | Intake, then reassessed | Pre-contact minimum income probes (IRM 4.10.2.3.2): preliminary Cash T for Form 1040; balance sheet analysis for Form 1120. Reassessed with interview facts. |
+| [`bank-deposits-analysis`](skills/bank-deposits-analysis/SKILL.md) | Bench | Reads uploaded bank statements (CSV or PDF), classifies deposits, runs the bank account analysis probe and drafts the bank deposits and cash expenditures computation, held until the 7602(e) indication is documented. |
+| [`book-to-tax-reconciliation`](skills/book-to-tax-reconciliation/SKILL.md) | Bench | Reconciles an uploaded trial balance to Form 1120 Schedule M-1 or M-3 (or a Schedule C ledger). |
+| [`initial-idr-builder`](skills/initial-idr-builder/SKILL.md) | Bench | Drafts the initial Form 4564 request(s) following the IRM steps for the case's organization: SB/SE (IRM 4.10.2) or LB&I (IRM 4.46.3, 4.46.4). |
+
+Every skill returns the same shape:
+
+```
+skill, case_id, org, form, tax_period, status, summary,
+findings[]          code, severity (HIGH | MEDIUM | INFO), title, detail, amount, citation
+workpaper{}         the computation, for the examiner's workpapers
+items_to_confirm[]  what the examiner must check or decide
+idr_hints[]         requests the IDR builder can draft from this result
+citations[]
+```
+
+Code does the arithmetic; the examiner decides. Nothing is issued or posted by a skill.
+
+## Run it
+
+Python 3.10 or later. The skills use only the standard library, except PDF statements, which need `pdfplumber`.
+
+```
+pip install -r requirements.txt        # pdfplumber, reportlab (reportlab only to rebuild the sample PDF)
+python tools/make_cases.py             # rebuild the synthetic cases (already in the repo)
+python bench/run.py --as-of 2026-11-24 # every skill on every case; results in outputs/
+python bench/run.py EB-1040-01 bank-deposits-analysis
+python -m unittest discover -s tests -v
+```
+
+Results: `outputs/<case>/<skill>.json` and a readable `.md`; the IDR draft is `outputs/<case>/initial-idr-draft.md`.
+
+## The cases
+
+| Case | Org | Return | Uploads | What it shows |
+|---|---|---|---|---|
+| `EB-1040-01` Rowan T. Kessler | SB/SE field | 1040, Schedule C | Checking (CSV), savings (PDF) | Preliminary Cash T does not balance (21%); reassessed with a cash van purchase from the interview; deposits exceed receipts; BDCE draft $29,600 understatement, waiting on the 7602(e) gate; one focused IDR |
+| `EB-1120-S01` Harbor Lane Millwork Inc. | SB/SE field | 1120, Schedule M-1 | Trial balance | Officer life insurance deducted with no M-1 add-back; loans to the 100% shareholder up $85,000; one focused IDR |
+| `EB-1120-L01` Cascadia Freight Holdings Inc. | LB&I | 1120, Schedule M-3 | Trial balance | Book income does not tie to M-3 Part I line 11 (an unmapped $150,000 accrual); largest differences ranked; initial books-and-records IDR plus issue-focused IDRs |
+
+## Adding a case
+
+Create `cases/<case_id>/packet.json` (see [`schema/case_packet.md`](schema/case_packet.md)) and put uploads under
+`cases/<case_id>/uploads/`. Then `python bench/run.py <case_id>`.
+
+## SME to confirm
+
+- The living-expense table is synthetic, only shaped like BLS data.
+- The Cash T materiality rule: applications exceed sources by at least $10,000 and 10% of sources.
+- Deposit classification patterns and the BDCE line 8 treatment.
+- Schedule M-3 line references and the nondeductible-expense keyword list.
+- The IRM step table in `skills/initial-idr-builder/reference/irm_steps.json`, which paraphrases IRM 4.10.2, 4.46.3, 4.46.4 and LB&I interim guidance; check each cited provision.
