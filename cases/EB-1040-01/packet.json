@@ -28,6 +28,7 @@
     "filing_status": "HOH",
     "household_size": 3,
     "city": "Tacoma",
+    "county": "Pierce",
     "state": "WA",
     "business": "Mobile auto detailing",
     "representative": null

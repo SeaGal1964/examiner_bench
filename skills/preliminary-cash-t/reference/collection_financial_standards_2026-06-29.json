@@ -1,0 +1,37 @@
+{
+ "_label": "IRS Collection Financial Standards, effective June 29, 2026 (federal tax administration). Only the counties used by the synthetic test packages are loaded; add others from the IRS tables.",
+ "effective": "2026-06-29",
+ "sources": {
+  "national": "https://www.irs.gov/businesses/small-businesses-self-employed/national-standards-food-clothing-and-other-items",
+  "health": "https://irs.gov/businesses/small-businesses-self-employed/national-standards-out-of-pocket-health-care",
+  "transportation": "https://www.irs.gov/businesses/small-businesses-self-employed/local-standards-transportation",
+  "housing": "https://www.irs.gov/businesses/small-businesses-self-employed/local-standards-housing-and-utilities",
+  "housing_county_figures": "U.S. Trustee Program tables for cases filed on or after July 15, 2026 (https://www.justice.gov/ust/eo/bapcpa/20260715/bci_data/housing_charts/), which split the IRS housing and utilities standard into non-mortgage and mortgage/rent parts. The IRS standard used here is their sum. Verify against the IRS all-states PDF before relying on it."
+ },
+ "national": {"1": 867, "2": 1558, "3": 1857, "4": 2176, "each_additional": 397},
+ "out_of_pocket_health": {"under_65": 90, "65_and_over": 163},
+ "transportation": {
+  "public": 220,
+  "ownership_per_vehicle": 703,
+  "max_vehicles": 2,
+  "operating": {
+   "region": {"Northeast": [330, 660], "Midwest": [263, 526], "South": [291, 582], "West": [299, 598]},
+   "msa": {"Seattle": [288, 576], "Dallas-Ft. Worth": [339, 678]}
+  }
+ },
+ "housing": {
+  "WA": {
+   "King":      {"msa": "Seattle", "region": "West", "parts": [[661, 2426], [776, 2849], [818, 3002], [912, 3347], [926, 3402]]},
+   "Pierce":    {"msa": "Seattle", "region": "West", "parts": [[619, 1753], [728, 2058], [767, 2169], [855, 2419], [869, 2457]]},
+   "Snohomish": {"msa": "Seattle", "region": "West", "parts": [[613, 2032], [720, 2387], [758, 2516], [846, 2805], [859, 2850]]},
+   "Thurston":  {"msa": null, "region": "West", "parts": [[630, 1649], [740, 1936], [780, 2040], [869, 2275], [883, 2312]]},
+   "Spokane":   {"msa": null, "region": "West", "parts": [[571, 1358], [670, 1595], [706, 1681], [788, 1874], [800, 1904]]},
+   "Yakima":    {"msa": null, "region": "West", "parts": [[583, 1203], [684, 1413], [721, 1489], [804, 1660], [817, 1687]]},
+   "Whatcom":   {"msa": null, "region": "West", "parts": [[627, 1668], [736, 1959], [776, 2064], [865, 2302], [879, 2339]]},
+   "Kitsap":    {"msa": null, "region": "West", "parts": [[591, 1724], [694, 2025], [732, 2133], [816, 2378], [829, 2417]]}
+  },
+  "TX": {
+   "Collin":    {"msa": "Dallas-Ft. Worth", "region": "South", "parts": [[694, 2086], [815, 2450], [858, 2582], [957, 2879], [973, 2925]]}
+  }
+ }
+}

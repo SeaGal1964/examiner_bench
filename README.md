@@ -31,8 +31,8 @@ Code does the arithmetic; the examiner decides. Nothing is issued or posted by a
 ### Claude account version
 
 [`claude_skills/preliminary-cash-t`](claude_skills/README.md) is the single-file version of the Cash T skill saved to a Claude
-account (preliminary run at intake, reassessed run with interview facts). It works in a Claude chat on its own; a test checks
-that it gives the same results as the bench version.
+account (preliminary run at intake, reassessed run with interview facts). It is generated from the bench skill by
+`tools/build_claude_skill.py`, with the reference data built into the script, and a test checks the two give identical results.
 
 ## Run it
 
@@ -43,6 +43,8 @@ pip install -r requirements.txt        # pdfplumber, reportlab (reportlab only t
 python tools/make_cases.py             # rebuild the synthetic cases (already in the repo)
 python bench/run.py --as-of 2026-11-24 # every skill on every case; results in outputs/
 python bench/run.py EB-1040-01 bank-deposits-analysis
+python bench/run.py --compare-cfs      # Cash T also shows the Collection Financial Standards, for comparison only
+python tools/build_claude_skill.py     # regenerate the single-file Claude skill after changing the Cash T skill
 python -m unittest discover -s tests -v
 ```
 
@@ -52,7 +54,7 @@ Results: `outputs/<case>/<skill>.json` and a readable `.md`; the IDR draft is `o
 
 | Case | Org | Return | Uploads | What it shows |
 |---|---|---|---|---|
-| `EB-1040-01` Rowan T. Kessler | SB/SE field | 1040, Schedule C | Checking (CSV), savings (PDF) | Preliminary Cash T does not balance (21%); reassessed with a cash van purchase from the interview; deposits exceed receipts; BDCE draft $29,600 understatement, waiting on the 7602(e) gate; one focused IDR |
+| `EB-1040-01` Rowan T. Kessler | SB/SE field | 1040, Schedule C | Checking (CSV), savings (PDF) | Preliminary Cash T does not balance (68%, with living expenses estimated from BLS 2023 data); reassessed with a cash van purchase from the interview; optional Collection Financial Standards comparison; deposits exceed receipts; BDCE draft $29,600 understatement, waiting on the 7602(e) gate; one focused IDR |
 | `EB-1120-S01` Harbor Lane Millwork Inc. | SB/SE field | 1120, Schedule M-1 | Trial balance | Officer life insurance deducted with no M-1 add-back; loans to the 100% shareholder up $85,000; one focused IDR |
 | `EB-1120-L01` Cascadia Freight Holdings Inc. | LB&I | 1120, Schedule M-3 | Trial balance | Book income does not tie to M-3 Part I line 11 (an unmapped $150,000 accrual); largest differences ranked; initial books-and-records IDR plus issue-focused IDRs |
 
@@ -63,7 +65,8 @@ Create `cases/<case_id>/packet.json` (see [`schema/case_packet.md`](schema/case_
 
 ## SME to confirm
 
-- The living-expense table is synthetic, only shaped like BLS data.
+- The BLS living-expense method (household-size spending less personal insurance and pensions, scaled by region; all-income averages) and the BLS years loaded (2022, 2023).
+- Whether the optional Collection Financial Standards comparison is useful to examiners, and adding the counties and standards years needed.
 - The Cash T materiality rule: applications exceed sources by at least $10,000 and 10% of sources.
 - Deposit classification patterns and the BDCE line 8 treatment.
 - Schedule M-3 line references and the nondeductible-expense keyword list.

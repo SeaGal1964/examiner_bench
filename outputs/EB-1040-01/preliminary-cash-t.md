@@ -6,12 +6,12 @@
 
 | Severity | Finding | Detail | Amount | Citation |
 |---|---|---|---|---|
-| HIGH | Preliminary Cash T: applications exceed sources | Sources 72,540; applications 88,000; difference 15,460 (21% of sources). | 15,460 | IRM 4.10.2.3.2 (pre-contact minimum income probes) |
+| HIGH | Preliminary Cash T: applications exceed sources | Sources 72,540; applications 121,765; difference 49,225 (68% of sources). | 49,225 | IRM 4.10.2.3.2 (pre-contact minimum income probes) |
 | INFO | Information returns are within reported gross receipts | Forms 1099-K/NEC/MISC total 70,900 against Schedule C line 1 of 72,400; 1,500 of receipts has no information return (cash, checks or unreported payers). | 1,500 | IRM 4.10.2.3.2 (pre-contact minimum income probes) |
 
 ## Items for the examiner to confirm
 
-- Form 1098 shows mortgage interest of 11,200: housing is assumed to sit inside the living-expense figure; replace the table figure with actual expenses once known.
+- Form 1098 shows mortgage interest of 11,200. The BLS estimate already includes housing; where an actual amount is on the return (Schedule A), replace the BLS share with it (IRM 4.10.4.2.3.1(3)).
 - Cash on hand at the beginning and end of the year is not established; ask at the initial interview.
-- Living-expense figures are synthetic and only shaped like BLS data (SME to confirm before real use).
+- Living expenses are a BLS estimate (all-income averages for the household size and region), not an allowance and not proof of spending. Statistical data cannot be used to increase income to the national average (IRM 4.10.4.5.1.3). SME to confirm the method in reference/bls_ces_ple.json.
 - Materiality rule: applications exceed sources by at least $10,000 and 10% of sources (SME to confirm).

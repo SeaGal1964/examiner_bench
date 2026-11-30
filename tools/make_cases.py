@@ -58,7 +58,7 @@ def case_1040():
                  "tax_periods": ["202312"], "classification_issues": [{"form": "SCH_C", "line": "1", "label": "Gross receipts"},
                                                                      {"form": "SCH_C", "line": "27a", "label": "Other expenses"}]},
         "taxpayer": {"name": "Rowan T. Kessler", "tin_token": "TK700001", "entity_type": "INDIVIDUAL", "filing_status": "HOH",
-                     "household_size": 3, "city": "Tacoma", "state": "WA", "business": "Mobile auto detailing",
+                     "household_size": 3, "city": "Tacoma", "county": "Pierce", "state": "WA", "business": "Mobile auto detailing",
                      "representative": None},
         "return": {"form": "1040", "tax_period": "202312", "lines": lines},
         "information_returns": [

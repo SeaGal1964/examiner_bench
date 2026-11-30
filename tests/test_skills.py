@@ -25,13 +25,24 @@ class CashT(unittest.TestCase):
     def test_1040_preliminary(self):
         r = self.run(CASES / "EB-1040-01", "PRELIMINARY")
         w = r["workpaper"]
-        self.assertEqual((w["total_sources"], w["total_applications"], w["material"]), (72540, 88000, True))
+        self.assertEqual((w["total_sources"], w["total_applications"], w["material"]), (72540, 121765, True))
+        self.assertEqual(w["ple_estimate"]["estimate"], 91765)              # BLS 2023, household of 3, West
         self.assertEqual(r["stage"], "PRELIMINARY")
+        self.assertNotIn("comparison_collection_standards", w)           # off unless the examiner asks
 
     def test_1040_reassessed_adds_interview_lines(self):
         r = self.run(CASES / "EB-1040-01")
-        self.assertEqual(r["workpaper"]["total_applications"], 94000)
+        self.assertEqual(r["workpaper"]["total_applications"], 127765)
         self.assertTrue(any(x["basis"] == "INTERVIEW" for x in r["workpaper"]["applications"]))
+
+    def test_cfs_comparison_is_optional_and_separate(self):
+        off = self.run(CASES / "EB-1040-01", "PRELIMINARY")
+        on = self.run(CASES / "EB-1040-01", "PRELIMINARY", True)
+        self.assertEqual(off["workpaper"]["total_applications"], on["workpaper"]["total_applications"])  # comparison changes no totals
+        c = on["workpaper"]["comparison_collection_standards"]
+        self.assertEqual(c["annual_total"], 64212)        # Pierce County WA, household of 3, one vehicle, no loan
+        self.assertEqual(c["difference_bls_less_cfs"], 91765 - 64212)
+        self.assertFalse(any(x["basis"].startswith("CFS") for x in on["workpaper"]["applications"]))
 
     def test_1120_balance_sheet(self):
         r = self.run(CASES / "EB-1120-S01", "PRELIMINARY")
@@ -137,6 +148,7 @@ class ClaudeSkillCopy(unittest.TestCase):
         _, bench_run = bench.load("preliminary-cash-t")
         for case in ("EB-1040-01", "EB-1120-S01", "EB-1120-L01"):
             for stage in ("PRELIMINARY", None):
-                a, b = mod.run(CASES / case, stage), bench_run(CASES / case, stage)
-                self.assertEqual(a["findings"], b["findings"], (case, stage))
-                self.assertEqual(a["workpaper"].get("difference"), b["workpaper"].get("difference"))
+                for cmp_ in (False, True):
+                    a, b = mod.run(CASES / case, stage, cmp_), bench_run(CASES / case, stage, cmp_)
+                    self.assertEqual(a["findings"], b["findings"], (case, stage))
+                    self.assertEqual(a["workpaper"], b["workpaper"], (case, stage, cmp_))

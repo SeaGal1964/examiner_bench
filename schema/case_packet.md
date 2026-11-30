@@ -8,8 +8,9 @@ The one input every skill reads. Fields a skill does not need may be left out.
 | `case.org` | `SBSE` or `LBI`: selects the IRM rules in the IDR builder |
 | `case.exam_type` | `OFFICE`, `FIELD` (SB/SE) or `LBI` |
 | `case.tax_periods` | Tax periods as YYYYMM |
+| `case.show_cfs_comparison` | `true` to show the Collection Financial Standards next to the BLS living-expense estimate in the Cash T (comparison only); default `false` |
 | `case.classification_issues[]` | `{form, line, label}`: the classification check sheet issues (LUQ starting point) |
-| `taxpayer` | `name, tin_token, entity_type (INDIVIDUAL / C_CORP / S_CORP / PARTNERSHIP), filing_status, household_size, city, state, business, representative` |
+| `taxpayer` | `name, tin_token, entity_type (INDIVIDUAL / C_CORP / S_CORP / PARTNERSHIP), filing_status, household_size, city, county, state, business, representative`; for the optional standards comparison: `vehicles`, `vehicle_loans`, `persons_65_and_over` |
 | `return.form`, `return.tax_period` | `1040` or `1120`; YYYYMM |
 | `return.lines[]` | `{form, line, sub_id, desc, amount}` in canonical e-file form/line terms (`1040`, `SCH_1`, `SCH_B`, `SCH_C`, `SCH_SE`, `1120`, `SCH_L` with sub_id `BOY`/`EOY`, `SCH_M-1`, `SCH_M-2`, `SCH_M-3` with an `m3` object holding `book, temporary, permanent, tax`) |
 | `information_returns[]` | `{form, payer, box, amount}` |

@@ -8,13 +8,17 @@ shareholders owning more than 20%, and an information-return comparison.
 The examiner reassesses after the initial interview: interview facts in the packet (cash on hand, nontaxable
 sources, asset purchases) are added as their own lines with basis INTERVIEW.
 
-Usage:  python cash_t.py <case_dir> [--preliminary] [--out <file.json>]
+Personal living expenses are ESTIMATED from BLS Consumer Expenditure Survey data (IRM 4.10.4.2.3.1(3)), never
+"allowed". On request the examiner can also see the IRS Collection Financial Standards (IRM 5.15.1) side by side,
+for comparison only; they are not used in the Cash T totals.
+
+Usage:  python cash_t.py <case_dir> [--preliminary] [--compare-cfs] [--out <file.json>]
 Stdlib only.
 """
-import csv, json, sys
+import json, sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+HERE = Path(globals().get("__file__", ".")).resolve().parent
 REF = HERE.parent / "reference"
 REGION = {"WA": "West", "OR": "West", "CA": "West", "ID": "West", "NV": "West", "AZ": "West", "NY": "Northeast",
           "NJ": "Northeast", "PA": "Northeast", "MA": "Northeast", "TX": "South", "FL": "South", "GA": "South",
@@ -22,6 +26,15 @@ REGION = {"WA": "West", "OR": "West", "CA": "West", "ID": "West", "NV": "West", 
 MATERIAL_DOLLARS, MATERIAL_PCT = 10000, 0.10   # SME to confirm
 CITE_PROBES = "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
 CITE_PRECONTACT = "IRM 4.10.2.3 (in-depth pre-contact analysis)"
+CITE_PLE = "IRM 4.10.4.2.3.1(3) (estimate PLE with BLS or comparable statistics); IRM 4.10.4.5.1.3 (limits on statistical data)"
+CITE_CFS = "IRM 5.15.1 (Collection Financial Standards); shown for comparison only"
+_EMBEDDED = None  # filled in by tools/build_claude_skill.py for the single-file Claude skill; None = read reference/
+
+
+def _ref(name):
+    if _EMBEDDED is not None:
+        return _EMBEDDED[name]
+    return json.loads((REF / name).read_text())
 
 
 def amt(lines, form, ln, sub=None):
@@ -32,13 +45,70 @@ def amt(lines, form, ln, sub=None):
     return tot
 
 
-def ple(year, region, hh):
-    """Personal living expenses from reference/living_expense_table.csv (SYNTHETIC, shaped like BLS data)."""
-    with open(REF / "living_expense_table.csv") as f:
-        for r in csv.DictReader(f):
-            if int(r["tax_year"]) == year and r["region"] == region and int(r["household_size"]) == min(hh, 5):
-                return int(r["annual_ple"])
-    raise KeyError((year, region, hh))
+def ple_bls(year, region, hh):
+    """BLS CE estimate of annual personal living expenses: size-of-household spending (less personal insurance and
+    pensions) scaled by the region's ratio to all consumer units. Returns (amount, detail, notes)."""
+    data = _ref("bls_ces_ple.json")
+    years = sorted(int(y) for y in data["years"])
+    notes = []
+    use = year if year in years else max([y for y in years if y <= year] or [min(years)])
+    if use != year:
+        notes.append(f"BLS data for {year} is not loaded; the {use} figures were used. Add {year} to reference/bls_ces_ple.json.")
+    t = data["years"][str(use)]
+    sz = t["size"][str(min(max(hh, 1), 5))]
+    base = sz["total"] - sz["pip"]
+    reg, all_ = t["region"][region], t["region"]["All"]
+    ratio = (reg["total"] - reg["pip"]) / (all_["total"] - all_["pip"])
+    amount = round(base * ratio)
+    detail = {"bls_year": use, "household_size_column": min(max(hh, 1), 5), "size_spending_less_insurance_pensions": base,
+              "region": region, "regional_ratio": round(ratio, 4), "estimate": amount, "source": t["source"], "method": data["method"]}
+    return amount, detail, notes
+
+
+def cfs_comparison(p, hh, year):
+    """IRS Collection Financial Standards for the same household, annualized, for side-by-side comparison only."""
+    S = _ref("collection_financial_standards_2026-06-29.json")
+    tp, notes = p["taxpayer"], []
+    if int(S["effective"][:4]) != year:
+        notes.append(f"Only the standards effective {S['effective']} are loaded; the standards in effect for {year} would be the better comparison.")
+    n = S["national"]
+    nat = n[str(min(hh, 4))] + n["each_additional"] * max(0, hh - 4)
+    over65 = tp.get("persons_65_and_over", 0)
+    health = S["out_of_pocket_health"]["under_65"] * (hh - over65) + S["out_of_pocket_health"]["65_and_over"] * over65
+    if "persons_65_and_over" not in tp:
+        notes.append("Ages not known: out-of-pocket health care uses the under-65 amount for everyone.")
+    comps = [("National Standards: food, clothing and other items", nat, f"household of {hh}"),
+             ("National Standards: out-of-pocket health care", health, f"{hh} person(s)")]
+    county = S["housing"].get(tp.get("state", ""), {}).get(tp.get("county", ""))
+    if county:
+        parts = county["parts"][min(hh, 5) - 1]
+        comps.append(("Local Standards: housing and utilities", parts[0] + parts[1], f"{tp['county']} County, {tp['state']}, household of {hh}"))
+    else:
+        notes.append(f"Housing and utilities: county '{tp.get('county')}' in {tp.get('state')} is not loaded in the standards file.")
+    v = tp.get("vehicles")
+    if v is None:
+        v = 1
+        notes.append("Number of vehicles not known before contact: one vehicle assumed.")
+    loans = tp.get("vehicle_loans", 0)
+    T = S["transportation"]
+    if v == 0:
+        comps.append(("Local Standards: public transportation", T["public"], "no vehicle"))
+    else:
+        msa = county.get("msa") if county else None
+        op = T["operating"]["msa"].get(msa) if msa else None
+        op = op or T["operating"]["region"].get(county.get("region") if county else REGION.get(tp.get("state"), "West"))
+        comps.append(("Local Standards: vehicle operating costs", op[min(v, T["max_vehicles"]) - 1], f"{min(v, T['max_vehicles'])} vehicle(s), {msa or 'region'}"))
+        if loans:
+            comps.append(("Local Standards: vehicle ownership costs", T["ownership_per_vehicle"] * min(loans, T["max_vehicles"]), f"{min(loans, T['max_vehicles'])} loan or lease payment(s)"))
+        else:
+            notes.append("Vehicle ownership costs left out: no vehicle loan or lease is known before contact.")
+    monthly = sum(c[1] for c in comps)
+    return {"label": "IRS Collection Financial Standards, for comparison only (not used in the Cash T)",
+            "effective": S["effective"], "citation": CITE_CFS,
+            "components": [{"item": c[0], "monthly": c[1], "annual": c[1] * 12, "basis": c[2]} for c in comps],
+            "monthly_total": monthly, "annual_total": monthly * 12,
+            "caution": "Collection allowances measure ability to pay, not spending; the local standards are caps. Not an exam estimate.",
+            "notes": notes}
 
 
 def material(sources, applications):
@@ -46,7 +116,7 @@ def material(sources, applications):
     return gap >= MATERIAL_DOLLARS and sources > 0 and gap >= MATERIAL_PCT * sources
 
 
-def cash_t_1040(p):
+def cash_t_1040(p, compare_cfs=False):
     lines, tp, ret = p["return"]["lines"], p["taxpayer"], p["return"]
     year = int(ret["tax_period"][:4])
     region = REGION.get(tp.get("state"), "West")
@@ -71,8 +141,10 @@ def cash_t_1040(p):
     A("Rental expenses paid", "Schedule E expenses less depreciation", amt(lines, "SCH_E", "20") - amt(lines, "SCH_E", "18"), "RETURN", "SCH_E 20 less 18")
     A("Estimated tax payments", "Form 1040 line 26", amt(lines, "1040", "26"), "RETURN", "1040 26")
     A("Income tax withheld", "Form 1040 line 25d", amt(lines, "1040", "25d"), "RETURN", "1040 25d")
-    A("Personal living expenses", f"Living-expense table, household of {hh}, {region}, {year}", ple(year, region, hh), "LIVING_EXPENSE_TABLE",
-      "reference/living_expense_table.csv (synthetic)")
+    ple_amt, ple_detail, ple_notes = ple_bls(year, region, hh)
+    A("Personal living expenses (estimate)", f"BLS Consumer Expenditure Survey {ple_detail['bls_year']}, household of {hh}, {region}",
+      ple_amt, "BLS_ESTIMATE", CITE_PLE)
+    confirm += ple_notes
 
     # information-return comparison (IRP analysis)
     irp = p.get("information_returns", [])
@@ -89,8 +161,8 @@ def cash_t_1040(p):
                          "amount": gross - biz_irp, "citation": CITE_PROBES})
     mort = sum(r["amount"] for r in irp if r["form"] == "1098")
     if mort:
-        confirm.append(f"Form 1098 shows mortgage interest of {mort:,}: housing is assumed to sit inside the living-expense figure; "
-                       "replace the table figure with actual expenses once known.")
+        confirm.append(f"Form 1098 shows mortgage interest of {mort:,}. The BLS estimate already includes housing; where an actual amount is "
+                       "on the return (Schedule A), replace the BLS share with it (IRM 4.10.4.2.3.1(3)).")
 
     # interview facts (reassessment), if present
     iv = p.get("interview") or {}
@@ -119,10 +191,18 @@ def cash_t_1040(p):
                   {"code": "CASH_T_MATERIAL_IMBALANCE", "item": "LOAN_AND_ASSET_RECORDS"}]
     if gross:
         hints += [{"code": "SCHEDULE_C", "item": "BOOKS_AND_RECORDS_SCH_C"}, {"code": "SCHEDULE_C", "item": "RECEIPTS_RECORDS"}]
-    confirm.append("Living-expense figures are synthetic and only shaped like BLS data (SME to confirm before real use).")
+    confirm.append("Living expenses are a BLS estimate (all-income averages for the household size and region), not an allowance and not proof "
+                   "of spending. Statistical data cannot be used to increase income to the national average (IRM 4.10.4.5.1.3). "
+                   "SME to confirm the method in reference/bls_ces_ple.json.")
     confirm.append(f"Materiality rule: applications exceed sources by at least ${MATERIAL_DOLLARS:,} and {MATERIAL_PCT:.0%} of sources (SME to confirm).")
-    return {"view": "PRELIMINARY_T_ACCOUNT", "sources": src, "applications": app, "total_sources": s, "total_applications": a,
-            "difference": a - s, "material": is_mat, "household_size": hh, "region": region}, findings, confirm, hints
+    wp = {"view": "PRELIMINARY_T_ACCOUNT", "sources": src, "applications": app, "total_sources": s, "total_applications": a,
+          "difference": a - s, "material": is_mat, "household_size": hh, "region": region, "ple_estimate": ple_detail}
+    if compare_cfs:
+        cmp_ = cfs_comparison(p, hh, year)
+        cmp_["bls_estimate_annual"] = ple_amt
+        cmp_["difference_bls_less_cfs"] = ple_amt - cmp_["annual_total"]
+        wp["comparison_collection_standards"] = cmp_
+    return wp, findings, confirm, hints
 
 
 def cash_t_1120(p):
@@ -216,29 +296,32 @@ def cash_t_1120(p):
     return analysis, findings, confirm, hints
 
 
-def run(case_dir, stage=None):
-    """stage: None = use interview facts if the packet has them; "PRELIMINARY" = intake data only."""
+def run(case_dir, stage=None, compare_cfs=None):
+    """stage: None = use interview facts if the packet has them; "PRELIMINARY" = intake data only.
+    compare_cfs: True/False shows or hides the Collection Financial Standards comparison; None = packet case.show_cfs_comparison."""
     case_dir = Path(case_dir)
     p = json.loads((case_dir / "packet.json").read_text())
+    if compare_cfs is None:
+        compare_cfs = bool(p.get("case", {}).get("show_cfs_comparison", False))
     if stage == "PRELIMINARY":
         p["interview"] = None
     form = p["return"]["form"]
     if form == "1040":
-        wp, findings, confirm, hints = cash_t_1040(p)
+        wp, findings, confirm, hints = cash_t_1040(p, compare_cfs)
     elif form == "1120":
         wp, findings, confirm, hints = cash_t_1120(p)
     else:
         raise ValueError(f"Form {form} not supported yet")
-    return {"skill": "preliminary-cash-t", "case_id": p["case_id"], "org": p["case"]["org"], "form": form,
+    return {"skill": "preliminary-cash-t", "case_id": p["case_id"], "org": p.get("case", {}).get("org"), "form": form,
             "tax_period": p["return"]["tax_period"], "status": "COMPLETE",
             "stage": "REASSESSED" if p.get("interview") else "PRELIMINARY",
             "summary": findings[0]["title"] if findings else "No findings",
             "findings": findings, "workpaper": wp, "items_to_confirm": confirm, "idr_hints": hints,
-            "citations": [CITE_PRECONTACT, CITE_PROBES]}
+            "citations": [CITE_PRECONTACT, CITE_PROBES] + ([CITE_PLE] if form == "1040" else [])}
 
 
 if __name__ == "__main__":
-    out = run(sys.argv[1], "PRELIMINARY" if "--preliminary" in sys.argv else None)
+    out = run(sys.argv[1], "PRELIMINARY" if "--preliminary" in sys.argv else None, True if "--compare-cfs" in sys.argv else None)
     if "--out" in sys.argv:
         Path(sys.argv[sys.argv.index("--out") + 1]).write_text(json.dumps(out, indent=2))
     else:

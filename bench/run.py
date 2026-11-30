@@ -4,6 +4,8 @@
   python bench/run.py EB-1040-01              every skill on one case
   python bench/run.py EB-1040-01 bank-deposits-analysis
   python bench/run.py --as-of 2026-11-24 ...  date used for the statute check (default today)
+  python bench/run.py --compare-cfs ...        also show the Collection Financial Standards next to the BLS living-expense
+                                              estimate in the Cash T (comparison only; off unless asked for)
 
 Results go to outputs/<case>/<skill>.json plus a readable outputs/<case>/<skill>.md.
 The preliminary Cash T is run on intake data only; if the packet has interview facts, the reassessed Cash T
@@ -43,7 +45,7 @@ def md(res):
     return "\n".join(out) + "\n"
 
 
-def run_case(case, skills, as_of=None):
+def run_case(case, skills, as_of=None, compare_cfs=None):
     cdir = ROOT / "cases" / case
     odir = ROOT / "outputs" / case
     odir.mkdir(parents=True, exist_ok=True)
@@ -51,11 +53,11 @@ def run_case(case, skills, as_of=None):
     for s in skills:
         mod, fn = load(s)
         if s == "preliminary-cash-t":
-            res = fn(cdir, "PRELIMINARY")
+            res = fn(cdir, "PRELIMINARY", compare_cfs)
             packet = json.loads((cdir / "packet.json").read_text())
             if packet.get("interview"):
                 (odir / "reassessed").mkdir(exist_ok=True)
-                rr = fn(cdir)
+                rr = fn(cdir, None, compare_cfs)
                 (odir / "reassessed" / f"{s}.json").write_text(json.dumps(rr, indent=2))
                 (odir / "reassessed" / f"{s}.md").write_text(md(rr))
         elif s == "initial-idr-builder":
@@ -74,9 +76,11 @@ def run_case(case, skills, as_of=None):
 if __name__ == "__main__":
     args = [a for a in sys.argv[1:]]
     as_of = None
+    compare_cfs = True if "--compare-cfs" in args else None
+    args = [a for a in args if a != "--compare-cfs"]
     if "--as-of" in args:
         i = args.index("--as-of"); as_of = args[i + 1]; del args[i:i + 2]
     cases = [args[0]] if args else sorted(p.name for p in (ROOT / "cases").iterdir() if (p / "packet.json").exists())
     skills = [args[1]] if len(args) > 1 else ORDER
     for c in cases:
-        run_case(c, skills, as_of)
+        run_case(c, skills, as_of, compare_cfs)
