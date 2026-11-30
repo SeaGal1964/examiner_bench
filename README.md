@@ -28,6 +28,12 @@ citations[]
 
 Code does the arithmetic; the examiner decides. Nothing is issued or posted by a skill.
 
+### Claude account version
+
+[`claude_skills/preliminary-cash-t`](claude_skills/README.md) is the single-file version of the Cash T skill saved to a Claude
+account (preliminary run at intake, reassessed run with interview facts). It works in a Claude chat on its own; a test checks
+that it gives the same results as the bench version.
+
 ## Run it
 
 Python 3.10 or later. The skills use only the standard library, except PDF statements, which need `pdfplumber`.

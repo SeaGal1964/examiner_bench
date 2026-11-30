@@ -123,3 +123,20 @@ class IDR(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClaudeSkillCopy(unittest.TestCase):
+    """The single-file Claude account skill must give the same results as the bench skill."""
+
+    def test_same_results_as_bench(self):
+        import re, types
+        md = (ROOT / "claude_skills" / "preliminary-cash-t" / "SKILL.md").read_text()
+        code = re.search(r"```python\n(.*?)```", md, re.S).group(1)
+        mod = types.ModuleType("cash_t_embedded")
+        exec(compile(code, "SKILL.md", "exec"), mod.__dict__)
+        _, bench_run = bench.load("preliminary-cash-t")
+        for case in ("EB-1040-01", "EB-1120-S01", "EB-1120-L01"):
+            for stage in ("PRELIMINARY", None):
+                a, b = mod.run(CASES / case, stage), bench_run(CASES / case, stage)
+                self.assertEqual(a["findings"], b["findings"], (case, stage))
+                self.assertEqual(a["workpaper"].get("difference"), b["workpaper"].get("difference"))
