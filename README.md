@@ -10,7 +10,7 @@ any skill against any case.
 
 | Skill | Stage | What it does |
 |---|---|---|
-| [`preliminary-cash-t`](skills/preliminary-cash-t/SKILL.md) | Intake, then reassessed | Pre-contact minimum income probes (IRM 4.10.2.3.2): preliminary Cash T for Form 1040; balance sheet analysis for Form 1120. Reassessed with interview facts. |
+| [`preliminary-cash-t`](skills/preliminary-cash-t/SKILL.md) | Case assignment, then reassessed, then with records | Minimum income probes (IRM 4.10.2.3.2): staged Cash T for Form 1040 (pre-contact package; reassessed with interview facts and Form 4822 living expenses; with bank balances and the deposits comparison); balance sheet analysis for Form 1120. |
 | [`bank-deposits-analysis`](skills/bank-deposits-analysis/SKILL.md) | Bench | Reads uploaded bank statements (CSV or PDF), classifies deposits, runs the bank account analysis probe and drafts the bank deposits and cash expenditures computation, held until the 7602(e) indication is documented. |
 | [`book-to-tax-reconciliation`](skills/book-to-tax-reconciliation/SKILL.md) | Bench | Reconciles an uploaded trial balance to Form 1120 Schedule M-1 or M-3 (or a Schedule C ledger). |
 | [`initial-idr-builder`](skills/initial-idr-builder/SKILL.md) | Bench | Drafts the initial Form 4564 request(s) following the IRM steps for the case's organization: SB/SE (IRM 4.10.2) or LB&I (IRM 4.46.3, 4.46.4). |
@@ -31,7 +31,7 @@ Code does the arithmetic; the examiner decides. Nothing is issued or posted by a
 ### Claude account version
 
 [`claude_skills/preliminary-cash-t`](claude_skills/README.md) is the single-file version of the Cash T skill saved to a Claude
-account (preliminary run at intake, reassessed run with interview facts). It is generated from the bench skill by
+account (all three stages; in a chat, the records stage takes bank figures entered in the packet). It is generated from the bench skill by
 `tools/build_claude_skill.py`, with the reference data built into the script, and a test checks the two give identical results.
 
 ## Run it
@@ -48,13 +48,14 @@ python tools/build_claude_skill.py     # regenerate the single-file Claude skill
 python -m unittest discover -s tests -v
 ```
 
-Results: `outputs/<case>/<skill>.json` and a readable `.md`; the IDR draft is `outputs/<case>/initial-idr-draft.md`.
+Results: `outputs/<case>/<skill>.json` and a readable `.md`; the IDR draft is `outputs/<case>/initial-idr-draft.md`. The Cash T
+stages are `outputs/<case>/preliminary-cash-t.json` (pre-contact), `reassessed/` and `records/`.
 
 ## The cases
 
 | Case | Org | Return | Uploads | What it shows |
 |---|---|---|---|---|
-| `EB-1040-01` Rowan T. Kessler | SB/SE field | 1040, Schedule C | Checking (CSV), savings (PDF) | Preliminary Cash T does not balance (68%, with living expenses estimated from BLS 2023 data); reassessed with a cash van purchase from the interview; optional Collection Financial Standards comparison; deposits exceed receipts; BDCE draft $29,600 understatement, waiting on the 7602(e) gate; one focused IDR |
+| `EB-1040-01` Rowan T. Kessler | SB/SE field | 1040, Schedule C | Checking (CSV), savings (PDF) | Pre-contact Cash T does not balance (68%, with living expenses estimated from BLS 2023 data); reassessed with a cash van purchase from the interview; with records, savings balance increase from the PDF and checking balances still needed; optional Collection Financial Standards comparison; deposits exceed receipts; BDCE draft $29,600 understatement, waiting on the 7602(e) gate; one focused IDR |
 | `EB-1120-S01` Harbor Lane Millwork Inc. | SB/SE field | 1120, Schedule M-1 | Trial balance | Officer life insurance deducted with no M-1 add-back; loans to the 100% shareholder up $85,000; one focused IDR |
 | `EB-1120-L01` Cascadia Freight Holdings Inc. | LB&I | 1120, Schedule M-3 | Trial balance | Book income does not tie to M-3 Part I line 11 (an unmapped $150,000 accrual); largest differences ranked; initial books-and-records IDR plus issue-focused IDRs |
 

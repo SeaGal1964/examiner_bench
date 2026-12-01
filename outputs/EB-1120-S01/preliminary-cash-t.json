@@ -5,7 +5,19 @@
   "form": "1120",
   "tax_period": "202312",
   "status": "COMPLETE",
-  "stage": "PRELIMINARY",
+  "stage": "PRE_CONTACT",
+  "package": {
+    "prepared_by": "SYSTEM",
+    "review_status": "PENDING_EXAMINER_REVIEW",
+    "data_as_of": "2026-10-12",
+    "case_assigned": "2026-10-19",
+    "sources": [
+      "Return transcript",
+      "Information returns (IRP)",
+      "Related-return search"
+    ],
+    "data_age_days_at_assignment": 7
+  },
   "summary": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
   "findings": [
     {
@@ -116,6 +128,7 @@
     ]
   },
   "items_to_confirm": [
+    "System-prepared at case assignment. The examiner reviews, adopts or revises, and documents the probe.",
     "Compare the ratios with industry norms for the business activity; no industry benchmarks are loaded."
   ],
   "idr_hints": [

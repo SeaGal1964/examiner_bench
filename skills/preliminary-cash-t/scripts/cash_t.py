@@ -6,13 +6,19 @@ Form 1120: balance sheet analysis (sources and uses of funds from Schedule L, M-
 shareholders owning more than 20%, and an information-return comparison.
 
 The examiner reassesses after the initial interview: interview facts in the packet (cash on hand, nontaxable
-sources, asset purchases) are added as their own lines with basis INTERVIEW.
+sources, asset purchases) are added as their own lines with basis INTERVIEW, and living expenses the taxpayer states
+(Form 4822 or interview) replace the BLS estimate for the categories they cover.
 
 Personal living expenses are ESTIMATED from BLS Consumer Expenditure Survey data (IRM 4.10.4.2.3.1(3)), never
 "allowed". On request the examiner can also see the IRS Collection Financial Standards (IRM 5.15.1) side by side,
 for comparison only; they are not used in the Cash T totals.
 
-Usage:  python cash_t.py <case_dir> [--preliminary] [--compare-cfs] [--out <file.json>]
+Stages: PRE_CONTACT (packaged at case assignment from the return and augmentation data), REASSESSED (adds the taxpayer's
+interview facts and Form 4822 living expenses), RECORDS (adds bank balances and the deposits summary from the
+bank-deposits-analysis result, or from records entered in the packet).
+
+Usage:  python cash_t.py <case_dir> [--stage PRE_CONTACT|REASSESSED|RECORDS | --preliminary | --all-stages]
+                         [--bank-deposits <bank-deposits-analysis.json>] [--compare-cfs] [--out <file.json>]
 Stdlib only.
 """
 import json, sys
@@ -28,6 +34,15 @@ CITE_PROBES = "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
 CITE_PRECONTACT = "IRM 4.10.2.3 (in-depth pre-contact analysis)"
 CITE_PLE = "IRM 4.10.4.2.3.1(3) (estimate PLE with BLS or comparable statistics); IRM 4.10.4.5.1.3 (limits on statistical data)"
 CITE_CFS = "IRM 5.15.1 (Collection Financial Standards); shown for comparison only"
+CITE_7602E = "IRC 7602(e) (financial status or economic reality techniques need a reasonable indication of unreported income)"
+# Stages: PRE_CONTACT is packaged at case assignment from return + augmentation data; REASSESSED adds taxpayer facts
+# from the interview and Form 4822; RECORDS adds bank balances and the deposits summary from the bank deposits skill.
+STAGES = ("PRE_CONTACT", "REASSESSED", "RECORDS")
+STAGE_TITLE = {"PRE_CONTACT": "Pre-contact Cash T", "REASSESSED": "Cash T (reassessed)", "RECORDS": "Cash T (with records)"}
+REFRESH_DAYS = 90   # augmentation older than this at assignment gets a refresh flag (SME to confirm)
+# BLS CE major expenditure categories; Form 4822 / interview amounts must use these keys to replace the BLS share.
+PLE_CATEGORIES = ("Food", "Housing", "Apparel and services", "Transportation", "Healthcare", "Entertainment",
+                  "Personal care", "Education", "Cash contributions", "Other")
 _EMBEDDED = None  # filled in by tools/build_claude_skill.py for the single-file Claude skill; None = read reference/
 
 
@@ -61,8 +76,53 @@ def ple_bls(year, region, hh):
     ratio = (reg["total"] - reg["pip"]) / (all_["total"] - all_["pip"])
     amount = round(base * ratio)
     detail = {"bls_year": use, "household_size_column": min(max(hh, 1), 5), "size_spending_less_insurance_pensions": base,
-              "region": region, "regional_ratio": round(ratio, 4), "estimate": amount, "source": t["source"], "method": data["method"]}
+              "region": region, "regional_ratio": round(ratio, 4), "estimate": amount, "source": t["source"], "method": data["method"],
+              # Share of the PLE base by PLE_CATEGORIES, from the same BLS tables (load per year; SME to confirm).
+              "category_shares": t.get("category_shares")}
     return amount, detail, notes
+
+
+def ple_apply(A, stated, ple_amt, ple_detail, hh, region, confirm):
+    """Put personal living expenses into the T. Taxpayer-stated amounts (Form 4822 or interview) replace the BLS estimate:
+    in full when the taxpayer accounted for every category, otherwise category by category, with BLS kept only for the
+    categories not stated (IRM 4.10.4.2.3.1(3)). Returns a summary of the method used."""
+    bls_desc = f"BLS Consumer Expenditure Survey {ple_detail['bls_year']}, household of {hh}, {region}"
+    cats = [c for c in (stated or {}).get("categories", []) if c.get("amount")]
+    if not cats:
+        A("Personal living expenses (estimate)", bls_desc, ple_amt, "BLS_ESTIMATE", CITE_PLE)
+        return {"method": "BLS_ESTIMATE", "in_t": ple_amt, "bls_estimate": ple_amt}
+    basis = stated.get("source", "INTERVIEW")
+    ref = f"{'Form 4822' if basis == 'FORM_4822' else 'Interview'} {stated.get('date', '')}".strip()
+    stated_total = sum(c["amount"] for c in cats)
+    unknown = [c["category"] for c in cats if c["category"] not in PLE_CATEGORIES]
+    out = {"bls_estimate": ple_amt, "stated_total": stated_total, "stated_source": ref}
+    if stated.get("complete"):
+        for c in cats:
+            A("Personal living expenses (stated)", c["category"], c["amount"], basis, ref)
+        out.update(method="STATED", in_t=stated_total)
+    else:
+        shares = ple_detail.get("category_shares")
+        if shares and not unknown:
+            covered = sum(shares.get(c["category"], 0) for c in cats)
+            rest = round(ple_amt * (1 - covered))
+            for c in cats:
+                A("Personal living expenses (stated)", c["category"], c["amount"], basis, ref)
+            A("Personal living expenses (estimate, categories not stated)", f"{bls_desc}, {1 - covered:.0%} of the BLS estimate",
+              rest, "BLS_ESTIMATE", CITE_PLE)
+            out.update(method="STATED_PLUS_BLS_REMAINDER", in_t=stated_total + rest, bls_share_replaced=round(covered, 4))
+        else:
+            # Cannot split the BLS estimate by category: keep it whole and show the stated amounts as a memo, not in the T.
+            A("Personal living expenses (estimate)", bls_desc, ple_amt, "BLS_ESTIMATE", CITE_PLE)
+            why = (f"categories not in the BLS list: {', '.join(unknown)}" if unknown
+                   else f"BLS category shares for {ple_detail['bls_year']} are not loaded in reference/bls_ces_ple.json")
+            confirm.append(f"Taxpayer-stated living expenses ({stated_total:,} for {len(cats)} categories, {ref}) are shown as a memo only and "
+                           f"the full BLS estimate stays in the T: {why}. Get a complete Form 4822 or load the shares.")
+            out.update(method="BLS_ESTIMATE_STATED_MEMO", in_t=ple_amt, memo=cats)
+    if out["method"] != "BLS_ESTIMATE_STATED_MEMO":
+        confirm.append(f"Taxpayer-stated living expenses ({stated_total:,}, {ref}) are in the T in place of the BLS estimate for those "
+                       f"categories. BLS for the whole household was {ple_amt:,}; a stated amount far below it is a point to develop, "
+                       "not a basis to substitute the BLS figure (IRM 4.10.4.5.1.3).")
+    return out
 
 
 def cfs_comparison(p, hh, year):
@@ -116,7 +176,7 @@ def material(sources, applications):
     return gap >= MATERIAL_DOLLARS and sources > 0 and gap >= MATERIAL_PCT * sources
 
 
-def cash_t_1040(p, compare_cfs=False):
+def cash_t_1040(p, compare_cfs=False, stage="PRE_CONTACT"):
     lines, tp, ret = p["return"]["lines"], p["taxpayer"], p["return"]
     year = int(ret["tax_period"][:4])
     region = REGION.get(tp.get("state"), "West")
@@ -142,9 +202,9 @@ def cash_t_1040(p, compare_cfs=False):
     A("Estimated tax payments", "Form 1040 line 26", amt(lines, "1040", "26"), "RETURN", "1040 26")
     A("Income tax withheld", "Form 1040 line 25d", amt(lines, "1040", "25d"), "RETURN", "1040 25d")
     ple_amt, ple_detail, ple_notes = ple_bls(year, region, hh)
-    A("Personal living expenses (estimate)", f"BLS Consumer Expenditure Survey {ple_detail['bls_year']}, household of {hh}, {region}",
-      ple_amt, "BLS_ESTIMATE", CITE_PLE)
     confirm += ple_notes
+    iv = p.get("interview") or {}
+    ple_used = ple_apply(A, iv.get("ple_stated"), ple_amt, ple_detail, hh, region, confirm)
 
     # information-return comparison (IRP analysis)
     irp = p.get("information_returns", [])
@@ -160,12 +220,13 @@ def cash_t_1040(p, compare_cfs=False):
                                    f"{gross - biz_irp:,} of receipts has no information return (cash, checks or unreported payers).",
                          "amount": gross - biz_irp, "citation": CITE_PROBES})
     mort = sum(r["amount"] for r in irp if r["form"] == "1098")
-    if mort:
+    housing_stated = ple_used["method"] != "BLS_ESTIMATE_STATED_MEMO" and any(
+        c["category"] == "Housing" for c in (iv.get("ple_stated") or {}).get("categories", []))
+    if mort and not housing_stated:
         confirm.append(f"Form 1098 shows mortgage interest of {mort:,}. The BLS estimate already includes housing; where an actual amount is "
                        "on the return (Schedule A), replace the BLS share with it (IRM 4.10.4.2.3.1(3)).")
 
     # interview facts (reassessment), if present
-    iv = p.get("interview") or {}
     for item in iv.get("nontaxable_sources", []):
         S(item.get("category", "Nontaxable source"), item["description"], item["amount"], "INTERVIEW", f"Interview {iv.get('date', '')}")
     for item in iv.get("asset_purchases", []):
@@ -179,11 +240,52 @@ def cash_t_1040(p, compare_cfs=False):
     else:
         confirm.append("Cash on hand at the beginning and end of the year is not established; ask at the initial interview.")
 
+    # records stage: bank balances and deposits, from the bank deposits analysis result (or entered in packet.records)
+    rec = p.get("records") or {}
+    if rec:
+        bd = rec.get("bank_deposits")            # the bank-deposits-analysis result, attached by run()
+        # balances the examiner entered in the packet take precedence over what the statements show
+        accounts = {x["account"]: x for x in (records_from_bank_deposits(bd) if bd else [])}
+        accounts.update({x["account"]: x for x in rec.get("bank_accounts", [])})
+        seen = set()
+        for acct in accounts.values():
+            seen.add(acct["account"].split("-")[-1])
+            if acct.get("begin") is None or acct.get("end") is None:
+                confirm.append(f"Account {acct['account']}: beginning and ending balances are not on the statement; get them "
+                               "(statement or bank) and enter them in records.bank_accounts. Not in the T.")
+                continue
+            d, ref = acct["end"] - acct["begin"], acct.get("source", "Bank statement")
+            if d > 0:
+                A("Increase in bank balance", acct["account"], d, "RECORDS", ref)
+            elif d < 0:
+                S("Decrease in bank balance", acct["account"], -d, "RECORDS", ref)
+        for k in p.get("accounts_known", []):
+            if k.get("last4") not in seen:
+                confirm.append(f"{k['bank']} {k['type'].lower()} ending {k['last4']} is known but has no statements in the records; request them.")
+        if bd:
+            ba = bd["workpaper"].get("bank_account_analysis") or {}
+            net, reported, gap = ba.get("net_deposits"), ba.get("gross_receipts_reported"), ba.get("difference")
+            src_note = "bank-deposits-analysis (deposits less identified nontaxable items, against Schedule C gross receipts)"
+        elif rec.get("deposits"):
+            dep = rec["deposits"]
+            net = dep["total"] - dep.get("nonincome", 0)
+            reported = sum(x["amount"] for x in src if x["basis"] == "RETURN")
+            gap, src_note = net - reported, dep.get("source", "deposits entered in the packet")
+        else:
+            net = None
+            confirm.append("No deposits summary in the records; run the bank deposits analysis skill or enter records.deposits.")
+        if net is not None:
+            findings.append({"code": "DEPOSITS_EXCEED_REPORTED" if gap > 0 else "DEPOSITS_WITHIN_REPORTED",
+                             "severity": ("HIGH" if gap >= MATERIAL_DOLLARS else "MEDIUM") if gap > 0 else "INFO",
+                             "title": "Net deposits exceed reported receipts" if gap > 0 else "Net deposits are within reported receipts",
+                             "detail": f"Net deposits {net:,} against {reported:,} reported; difference {gap:,}. Source: {src_note}.",
+                             "amount": gap, "citation": CITE_PROBES})
+
     s, a = sum(x["amount"] for x in src), sum(x["amount"] for x in app)
     is_mat = material(s, a)
     findings.insert(0, {"code": "CASH_T_MATERIAL_IMBALANCE" if is_mat else ("CASH_T_IMBALANCE_BELOW_THRESHOLD" if a > s else "CASH_T_BALANCES"),
                         "severity": "HIGH" if is_mat else "INFO",
-                        "title": ("Cash T" if iv else "Preliminary Cash T") + (": applications exceed sources" if a > s else " balances"),
+                        "title": STAGE_TITLE[stage] + (": applications exceed sources" if a > s else " balances"),
                         "detail": f"Sources {s:,}; applications {a:,}; difference {a - s:,} ({(a - s) / s:.0%} of sources)." if s else "No sources found.",
                         "amount": a - s, "citation": CITE_PROBES})
     if is_mat:
@@ -191,12 +293,22 @@ def cash_t_1040(p, compare_cfs=False):
                   {"code": "CASH_T_MATERIAL_IMBALANCE", "item": "LOAN_AND_ASSET_RECORDS"}]
     if gross:
         hints += [{"code": "SCHEDULE_C", "item": "BOOKS_AND_RECORDS_SCH_C"}, {"code": "SCHEDULE_C", "item": "RECEIPTS_RECORDS"}]
-    confirm.append("Living expenses are a BLS estimate (all-income averages for the household size and region), not an allowance and not proof "
-                   "of spending. Statistical data cannot be used to increase income to the national average (IRM 4.10.4.5.1.3). "
-                   "SME to confirm the method in reference/bls_ces_ple.json.")
+    if ple_used["method"] != "STATED":
+        confirm.append("Living expenses (all or in part) are a BLS estimate (all-income averages for the household size and region), not an "
+                       "allowance and not proof of spending. Statistical data cannot be used to increase income to the national average "
+                       "(IRM 4.10.4.5.1.3). SME to confirm the method in reference/bls_ces_ple.json.")
     confirm.append(f"Materiality rule: applications exceed sources by at least ${MATERIAL_DOLLARS:,} and {MATERIAL_PCT:.0%} of sources (SME to confirm).")
-    wp = {"view": "PRELIMINARY_T_ACCOUNT", "sources": src, "applications": app, "total_sources": s, "total_applications": a,
-          "difference": a - s, "material": is_mat, "household_size": hh, "region": region, "ple_estimate": ple_detail}
+    wp = {"view": "T_ACCOUNT", "stage": stage, "sources": src, "applications": app, "total_sources": s, "total_applications": a,
+          "difference": a - s, "material": is_mat, "household_size": hh, "region": region, "ple_estimate": ple_detail,
+          "ple_used": ple_used}
+    if stage == "RECORDS":
+        # The skill lists what could support a reasonable indication; the examiner decides and documents it.
+        wp["reasonable_indication_support"] = {
+            "indicators": [f["code"] for f in findings if f["severity"] in ("HIGH", "MEDIUM")],
+            "gate_7602e_recorded": p.get("gate_7602e"), "citation": CITE_7602E,
+            "note": "Listed for the examiner's determination. The skill does not decide whether a reasonable indication exists."}
+        if p.get("gate_7602e") is None:
+            confirm.append("IRC 7602(e) determination not recorded. Document it before any formal indirect method.")
     if compare_cfs:
         cmp_ = cfs_comparison(p, hh, year)
         cmp_["bls_estimate_annual"] = ple_amt
@@ -296,33 +408,104 @@ def cash_t_1120(p):
     return analysis, findings, confirm, hints
 
 
-def run(case_dir, stage=None, compare_cfs=None):
-    """stage: None = use interview facts if the packet has them; "PRELIMINARY" = intake data only.
-    compare_cfs: True/False shows or hides the Collection Financial Standards comparison; None = packet case.show_cfs_comparison."""
-    case_dir = Path(case_dir)
-    p = json.loads((case_dir / "packet.json").read_text())
+def records_from_bank_deposits(bd):
+    """Beginning and ending balance per account from the bank deposits analysis. Only balances printed on the statement
+    are used: a transaction extract may not hold every withdrawal, so deposits less withdrawals is not a balance change."""
+    out = []
+    files = {f["account"]: f for f in bd["workpaper"].get("files", [])}
+    for acct in sorted({t["account"] for t in bd["workpaper"].get("transactions", [])} | set(files)):
+        f = files.get(acct, {})
+        has = f.get("beginning_balance") is not None and f.get("ending_balance") is not None
+        out.append({"account": acct,
+                    "begin": round(f["beginning_balance"]) if has else None, "end": round(f["ending_balance"]) if has else None,
+                    "source": f"{f.get('file', 'statement')}: " + (("stated balances" + ("" if f.get("rolls_forward", True)
+                              else " (transactions do not roll forward)")) if has else "no stated balances")})
+    return out
+
+
+def resolve_stage(p, stage=None):
+    """None/AUTO: the furthest stage the packet supports. PRELIMINARY is accepted as an alias of PRE_CONTACT.
+    Later-stage data is removed so each stage is reproducible from the same packet."""
+    if stage in (None, "AUTO"):
+        stage = "RECORDS" if p.get("records") else ("REASSESSED" if p.get("interview") else "PRE_CONTACT")
+    stage = "PRE_CONTACT" if stage == "PRELIMINARY" else stage
+    if stage not in STAGES:
+        raise ValueError(f"Unknown stage {stage}; use one of {', '.join(STAGES)}")
+    if stage == "PRE_CONTACT":
+        p["interview"], p["records"] = None, None
+    elif stage == "REASSESSED":
+        p["records"] = None
+    return stage
+
+
+def package_info(p, stage, confirm):
+    """Who prepared this version and how current the augmentation data is."""
+    from datetime import date
+    aug = p.get("augmentation") or {}
+    as_of = aug.get("data_as_of")
+    assigned = (p.get("case") or {}).get("assigned_date") or (p.get("case") or {}).get("opened_date")
+    info = {"prepared_by": "SYSTEM" if stage == "PRE_CONTACT" else "SYSTEM_WITH_TAXPAYER_FACTS",
+            "review_status": aug.get("review_status", "PENDING_EXAMINER_REVIEW"),
+            "data_as_of": as_of, "case_assigned": assigned, "sources": aug.get("sources", [])}
+    if not as_of:
+        confirm.insert(0, "Augmentation date (data_as_of) is not in the packet; confirm the information returns are current.")
+    elif assigned:
+        age = (date.fromisoformat(assigned) - date.fromisoformat(as_of)).days
+        info["data_age_days_at_assignment"] = age
+        if age > REFRESH_DAYS:
+            confirm.insert(0, f"Augmentation data is {age} days old at assignment (over {REFRESH_DAYS}); refresh information returns before relying on it.")
+    if stage == "PRE_CONTACT":
+        confirm.insert(0, "System-prepared at case assignment. The examiner reviews, adopts or revises, and documents the probe.")
+    return info
+
+
+def run(case_dir, stage=None, compare_cfs=None, bank_deposits=None):
+    """stage: None = the furthest stage the inputs support; or PRE_CONTACT, REASSESSED, RECORDS (PRELIMINARY = PRE_CONTACT).
+    compare_cfs: True/False shows or hides the Collection Financial Standards comparison; None = packet case.show_cfs_comparison.
+    bank_deposits: the bank-deposits-analysis result (dict or path to its JSON) for the RECORDS stage."""
+    p = json.loads((Path(case_dir) / "packet.json").read_text())
+    if bank_deposits is not None:
+        bd = bank_deposits if isinstance(bank_deposits, dict) else json.loads(Path(bank_deposits).read_text())
+        p["records"] = dict(p.get("records") or {}, bank_deposits=bd)
     if compare_cfs is None:
         compare_cfs = bool(p.get("case", {}).get("show_cfs_comparison", False))
-    if stage == "PRELIMINARY":
-        p["interview"] = None
+    stage = resolve_stage(p, stage)
     form = p["return"]["form"]
     if form == "1040":
-        wp, findings, confirm, hints = cash_t_1040(p, compare_cfs)
+        wp, findings, confirm, hints = cash_t_1040(p, compare_cfs, stage)
     elif form == "1120":
         wp, findings, confirm, hints = cash_t_1120(p)
     else:
         raise ValueError(f"Form {form} not supported yet")
+    package = package_info(p, stage, confirm)
     return {"skill": "preliminary-cash-t", "case_id": p["case_id"], "org": p.get("case", {}).get("org"), "form": form,
-            "tax_period": p["return"]["tax_period"], "status": "COMPLETE",
-            "stage": "REASSESSED" if p.get("interview") else "PRELIMINARY",
+            "tax_period": p["return"]["tax_period"], "status": "COMPLETE", "stage": stage, "package": package,
             "summary": findings[0]["title"] if findings else "No findings",
             "findings": findings, "workpaper": wp, "items_to_confirm": confirm, "idr_hints": hints,
-            "citations": [CITE_PRECONTACT, CITE_PROBES] + ([CITE_PLE] if form == "1040" else [])}
+            "citations": [CITE_PRECONTACT, CITE_PROBES] + ([CITE_PLE] if form == "1040" else [])
+                         + ([CITE_7602E] if stage == "RECORDS" else [])}
+
+
+def stages_available(case_dir, bank_deposits=None):
+    p = json.loads((Path(case_dir) / "packet.json").read_text())
+    if bank_deposits is not None:
+        p["records"] = dict(p.get("records") or {}, bank_deposits=True)
+    return list(STAGES[:STAGES.index(resolve_stage(p, None)) + 1])
 
 
 if __name__ == "__main__":
-    out = run(sys.argv[1], "PRELIMINARY" if "--preliminary" in sys.argv else None, True if "--compare-cfs" in sys.argv else None)
-    if "--out" in sys.argv:
-        Path(sys.argv[sys.argv.index("--out") + 1]).write_text(json.dumps(out, indent=2))
+    args = sys.argv[1:]
+    case_dir, cfs = args[0], (True if "--compare-cfs" in args else None)
+    bd = args[args.index("--bank-deposits") + 1] if "--bank-deposits" in args else None
+    if "--all-stages" in args:   # one file per stage the inputs support, e.g. at assignment and after each pass
+        for st in stages_available(case_dir, bd):
+            f = Path(case_dir) / f"cash_t_{st}.json"
+            f.write_text(json.dumps(run(case_dir, st, cfs, bd), indent=2))
+            print(f)
     else:
-        print(json.dumps(out, indent=2))
+        st = "PRE_CONTACT" if "--preliminary" in args else (args[args.index("--stage") + 1] if "--stage" in args else None)
+        out = run(case_dir, st, cfs, bd)
+        if "--out" in args:
+            Path(args[args.index("--out") + 1]).write_text(json.dumps(out, indent=2))
+        else:
+            print(json.dumps(out, indent=2))
