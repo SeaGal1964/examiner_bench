@@ -22,22 +22,116 @@ class CashT(unittest.TestCase):
     def setUp(self):
         _, self.run = bench.load("preliminary-cash-t")
 
-    def test_1040_preliminary(self):
-        r = self.run(CASES / "EB-1040-01", "PRELIMINARY")
+    def test_1040_pre_contact(self):
+        r = self.run(CASES / "EB-1040-01", "PRE_CONTACT")
         w = r["workpaper"]
         self.assertEqual((w["total_sources"], w["total_applications"], w["material"]), (72540, 121765, True))
         self.assertEqual(w["ple_estimate"]["estimate"], 91765)              # BLS 2023, household of 3, West
-        self.assertEqual(r["stage"], "PRELIMINARY")
+        self.assertEqual(r["stage"], "PRE_CONTACT")
         self.assertNotIn("comparison_collection_standards", w)           # off unless the examiner asks
+        self.assertFalse(any(x["basis"] == "INTERVIEW" for x in w["applications"]))
+
+    def test_preliminary_is_an_alias(self):
+        self.assertEqual(self.run(CASES / "EB-1040-01", "PRELIMINARY")["workpaper"],
+                         self.run(CASES / "EB-1040-01", "PRE_CONTACT")["workpaper"])
+
+    def test_pre_contact_package(self):
+        r = self.run(CASES / "EB-1040-01", "PRE_CONTACT")
+        pk = r["package"]
+        self.assertEqual((pk["prepared_by"], pk["review_status"], pk["data_age_days_at_assignment"]),
+                         ("SYSTEM", "PENDING_EXAMINER_REVIEW", 5))
+        self.assertTrue(r["items_to_confirm"][0].startswith("System-prepared at case assignment"))
+        stale = self.run(tmp_case("EB-1040-01", lambda p: p["augmentation"].update({"data_as_of": "2026-06-01"})), "PRE_CONTACT")
+        self.assertTrue(any("refresh information returns" in c for c in stale["items_to_confirm"]))
 
     def test_1040_reassessed_adds_interview_lines(self):
         r = self.run(CASES / "EB-1040-01")
+        self.assertEqual(r["stage"], "REASSESSED")                       # no bank deposits result given
         self.assertEqual(r["workpaper"]["total_applications"], 127765)
         self.assertTrue(any(x["basis"] == "INTERVIEW" for x in r["workpaper"]["applications"]))
 
+
+class CashTLivingExpenses(unittest.TestCase):
+    """Taxpayer-stated living expenses (Form 4822 or interview) replace the BLS estimate (IRM 4.10.4.2.3.1(3))."""
+    STATED = [{"category": "Housing", "amount": 22800}, {"category": "Food", "amount": 9600},
+              {"category": "Transportation", "amount": 4200}, {"category": "Healthcare", "amount": 2400},
+              {"category": "Apparel and services", "amount": 1500}, {"category": "Other", "amount": 2700}]
+
+    def setUp(self):
+        self.mod, self.run = bench.load("preliminary-cash-t")
+
+    def case(self, complete, cats):
+        return tmp_case("EB-1040-01", lambda p: p["interview"].update(
+            {"ple_stated": {"source": "FORM_4822", "date": "2026-11-25", "complete": complete, "categories": cats}}))
+
+    def test_complete_4822_replaces_bls(self):
+        r = self.run(self.case(True, self.STATED), "REASSESSED")
+        w = r["workpaper"]
+        self.assertEqual(w["ple_used"]["method"], "STATED")
+        self.assertEqual(w["total_applications"], 28800 + 1200 + 43200 + 6000)
+        self.assertFalse(any(x["basis"] == "BLS_ESTIMATE" for x in w["applications"]))
+        self.assertFalse(any("1098" in c for c in r["items_to_confirm"]))  # housing is stated, so no BLS housing note
+        self.assertNotIn("FORM_4822", [x["basis"] for x in self.run(self.case(True, self.STATED), "PRE_CONTACT")["workpaper"]["applications"]])
+
+    def test_partial_4822_without_shares_is_a_memo(self):
+        r = self.run(self.case(False, self.STATED[:2]), "REASSESSED")
+        w = r["workpaper"]
+        self.assertEqual(w["ple_used"]["method"], "BLS_ESTIMATE_STATED_MEMO")
+        self.assertEqual(w["total_applications"], 127765)                # full BLS stays; nothing counted twice
+        self.assertTrue(any("memo only" in c for c in r["items_to_confirm"]))
+
+    def test_partial_4822_with_shares_keeps_bls_for_the_rest(self):
+        real = self.mod._ref
+
+        def with_shares(name):      # test-only shares; the real ones come from the BLS tables
+            d = json.loads(json.dumps(real(name)))
+            if name == "bls_ces_ple.json":
+                d["years"]["2023"]["category_shares"] = {"Housing": 0.40, "Food": 0.15}
+            return d
+        self.mod._ref = with_shares
+        try:
+            w = self.run(self.case(False, self.STATED[:2]), "REASSESSED")["workpaper"]
+        finally:
+            self.mod._ref = real
+        self.assertEqual(w["ple_used"]["method"], "STATED_PLUS_BLS_REMAINDER")
+        self.assertEqual(w["ple_used"]["in_t"], 22800 + 9600 + round(91765 * 0.45))
+
+
+class CashTRecords(unittest.TestCase):
+    """Records stage: bank balances and the deposits comparison from the bank deposits analysis result."""
+
+    def setUp(self):
+        _, self.run = bench.load("preliminary-cash-t")
+        _, bdce = bench.load("bank-deposits-analysis")
+        self.bd = bdce(CASES / "EB-1040-01")
+
+    def test_records_from_bank_deposits(self):
+        r = self.run(CASES / "EB-1040-01", None, None, self.bd)
+        w = r["workpaper"]
+        self.assertEqual(r["stage"], "RECORDS")
+        rec = [x for x in w["applications"] if x["basis"] == "RECORDS"]
+        self.assertEqual([(x["description"], x["amount"]) for x in rec], [("SAVINGS-8820", 7340)])  # stated PDF balances only
+        self.assertTrue(any("CHECKING-4417" in c and "not on the statement" in c for c in r["items_to_confirm"]))
+        f = {x["code"]: x for x in r["findings"]}
+        self.assertEqual(f["DEPOSITS_EXCEED_REPORTED"]["amount"], 22800)  # same figure as the bank deposits skill
+        self.assertEqual(w["difference"], 62565)
+        self.assertEqual(w["reasonable_indication_support"]["indicators"], ["CASH_T_MATERIAL_IMBALANCE", "DEPOSITS_EXCEED_REPORTED"])
+        self.assertIn("IRC 7602(e)", r["citations"][-1])
+
+    def test_entered_balances_take_precedence(self):
+        d = tmp_case("EB-1040-01", lambda p: p.update({"records": {"bank_accounts": [
+            {"account": "CHECKING-4417", "begin": 3100, "end": 5900, "source": "Bank letter"}]}}))
+        w = self.run(d, "RECORDS", None, self.bd)["workpaper"]
+        rec = {x["description"]: x["amount"] for x in w["applications"] if x["basis"] == "RECORDS"}
+        self.assertEqual(rec, {"CHECKING-4417": 2800, "SAVINGS-8820": 7340})
+
+    def test_later_stages_reproducible_from_final_inputs(self):
+        self.assertEqual(self.run(CASES / "EB-1040-01", "REASSESSED", None, self.bd)["workpaper"]["total_applications"], 127765)
+        self.assertEqual(self.run(CASES / "EB-1040-01", "PRE_CONTACT", None, self.bd)["workpaper"]["total_applications"], 121765)
+
     def test_cfs_comparison_is_optional_and_separate(self):
-        off = self.run(CASES / "EB-1040-01", "PRELIMINARY")
-        on = self.run(CASES / "EB-1040-01", "PRELIMINARY", True)
+        off = self.run(CASES / "EB-1040-01", "PRE_CONTACT")
+        on = self.run(CASES / "EB-1040-01", "PRE_CONTACT", True)
         self.assertEqual(off["workpaper"]["total_applications"], on["workpaper"]["total_applications"])  # comparison changes no totals
         c = on["workpaper"]["comparison_collection_standards"]
         self.assertEqual(c["annual_total"], 64212)        # Pierce County WA, household of 3, one vehicle, no loan
@@ -45,7 +139,7 @@ class CashT(unittest.TestCase):
         self.assertFalse(any(x["basis"].startswith("CFS") for x in on["workpaper"]["applications"]))
 
     def test_1120_balance_sheet(self):
-        r = self.run(CASES / "EB-1120-S01", "PRELIMINARY")
+        r = self.run(CASES / "EB-1120-S01", "PRE_CONTACT")
         self.assertEqual(r["workpaper"]["unexplained_change_in_cash"], 0)
         self.assertIn("SHAREHOLDER_LOANS_INCREASED", [f["code"] for f in r["findings"]])
 
@@ -146,9 +240,13 @@ class ClaudeSkillCopy(unittest.TestCase):
         mod = types.ModuleType("cash_t_embedded")
         exec(compile(code, "SKILL.md", "exec"), mod.__dict__)
         _, bench_run = bench.load("preliminary-cash-t")
+        _, bdce = bench.load("bank-deposits-analysis")
+        bd = bdce(CASES / "EB-1040-01")
         for case in ("EB-1040-01", "EB-1120-S01", "EB-1120-L01"):
-            for stage in ("PRELIMINARY", None):
+            for stage in ("PRE_CONTACT", "REASSESSED", "RECORDS"):
                 for cmp_ in (False, True):
-                    a, b = mod.run(CASES / case, stage, cmp_), bench_run(CASES / case, stage, cmp_)
+                    bdx = bd if case == "EB-1040-01" else None
+                    a, b = mod.run(CASES / case, stage, cmp_, bdx), bench_run(CASES / case, stage, cmp_, bdx)
                     self.assertEqual(a["findings"], b["findings"], (case, stage))
                     self.assertEqual(a["workpaper"], b["workpaper"], (case, stage, cmp_))
+                    self.assertEqual(a["items_to_confirm"], b["items_to_confirm"], (case, stage))

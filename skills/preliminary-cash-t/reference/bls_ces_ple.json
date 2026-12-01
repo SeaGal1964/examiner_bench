@@ -1,8 +1,10 @@
 {
   "_note": "BLS Consumer Expenditure Surveys (CE), calendar-year means. Used to ESTIMATE personal living expenses in the Cash T (IRM 4.10.4.2.3.1(3): PLE must be estimated using BLS information or comparable statistics from a reliable source, except where the actual amount is disclosed on the return). Estimates only: nothing here is an allowance.",
   "method": "PLE estimate = (average annual expenditures - personal insurance and pensions) for the household size, times the regional ratio (region's expenditures less personal insurance and pensions, divided by the same for all consumer units). Personal insurance and pensions are excluded because they are mostly Social Security and retirement contributions, which the Cash T shows separately. SME to confirm the method.",
+  "category_shares_note": "years.<YYYY>.category_shares: each living-expense category's share of (average annual expenditures less personal insurance and pensions), from the same BLS tables, keyed by Food, Housing, Apparel and services, Transportation, Healthcare, Entertainment, Personal care, Education, Cash contributions, Other. Used only to keep BLS for the categories a taxpayer did not state. Not loaded yet (null): partial Form 4822 amounts are then shown as a memo and the full BLS estimate stays. SME to confirm.",
   "years": {
     "2023": {
+      "category_shares": null,
       "source": "BLS Report, Consumer expenditures in 2023: Table 4 (Region of residence) and Table 11 (Size of consumer unit). https://www.bls.gov/opub/reports/consumer-expenditures/2023",
       "size": {"1": {"total": 46603, "pip": 4384}, "2": {"total": 80485, "pip": 9507}, "3": {"total": 91955, "pip": 12844},
                "4": {"total": 105683, "pip": 15708}, "5": {"total": 103245, "pip": 13075}},
@@ -10,6 +12,7 @@
                  "South": {"total": 68364, "pip": 8237}, "West": {"total": 89510, "pip": 10953}}
     },
     "2022": {
+      "category_shares": null,
       "source": "BLS CE Table 1400 (Size of consumer unit, 2022) and Table 1800 (Region of residence, 2022). https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2022.pdf ; .../cu-region-1-year-average-2022.pdf",
       "size": {"1": {"total": 44312, "pip": 3956}, "2": {"total": 76468, "pip": 8996}, "3": {"total": 86265, "pip": 11594},
                "4": {"total": 101514, "pip": 14305}, "5": {"total": 96814, "pip": 12005}},

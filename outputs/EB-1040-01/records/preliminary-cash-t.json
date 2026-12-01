@@ -1,0 +1,167 @@
+{
+  "skill": "preliminary-cash-t",
+  "case_id": "EB-1040-01",
+  "org": "SBSE",
+  "form": "1040",
+  "tax_period": "202312",
+  "status": "COMPLETE",
+  "stage": "RECORDS",
+  "package": {
+    "prepared_by": "SYSTEM_WITH_TAXPAYER_FACTS",
+    "review_status": "PENDING_EXAMINER_REVIEW",
+    "data_as_of": "2026-10-28",
+    "case_assigned": "2026-11-02",
+    "sources": [
+      "Return transcript",
+      "Information returns (IRP)",
+      "Related-return search"
+    ],
+    "data_age_days_at_assignment": 5
+  },
+  "summary": "Cash T (with records): applications exceed sources",
+  "findings": [
+    {
+      "code": "CASH_T_MATERIAL_IMBALANCE",
+      "severity": "HIGH",
+      "title": "Cash T (with records): applications exceed sources",
+      "detail": "Sources 72,540; applications 135,105; difference 62,565 (86% of sources).",
+      "amount": 62565,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    },
+    {
+      "code": "IRP_WITHIN_RECEIPTS",
+      "severity": "INFO",
+      "title": "Information returns are within reported gross receipts",
+      "detail": "Forms 1099-K/NEC/MISC total 70,900 against Schedule C line 1 of 72,400; 1,500 of receipts has no information return (cash, checks or unreported payers).",
+      "amount": 1500,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    },
+    {
+      "code": "DEPOSITS_EXCEED_REPORTED",
+      "severity": "HIGH",
+      "title": "Net deposits exceed reported receipts",
+      "detail": "Net deposits 95,200 against 72,400 reported; difference 22,800. Source: bank-deposits-analysis (deposits less identified nontaxable items, against Schedule C gross receipts).",
+      "amount": 22800,
+      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+    }
+  ],
+  "workpaper": {
+    "view": "T_ACCOUNT",
+    "stage": "RECORDS",
+    "sources": [
+      {
+        "category": "Interest and dividends",
+        "description": "Form 1040 lines 2b, 3b",
+        "amount": 140,
+        "basis": "RETURN",
+        "reference": "1040 2b, 3b"
+      },
+      {
+        "category": "Schedule C gross receipts",
+        "description": "All Schedule C businesses",
+        "amount": 72400,
+        "basis": "RETURN",
+        "reference": "SCH_C 1"
+      }
+    ],
+    "applications": [
+      {
+        "category": "Business expenses paid",
+        "description": "Schedule C total expenses less depreciation",
+        "amount": 28800,
+        "basis": "RETURN",
+        "reference": "SCH_C 28 less 13"
+      },
+      {
+        "category": "Estimated tax payments",
+        "description": "Form 1040 line 26",
+        "amount": 1200,
+        "basis": "RETURN",
+        "reference": "1040 26"
+      },
+      {
+        "category": "Personal living expenses (estimate)",
+        "description": "BLS Consumer Expenditure Survey 2023, household of 3, West",
+        "amount": 91765,
+        "basis": "BLS_ESTIMATE",
+        "reference": "IRM 4.10.4.2.3.1(3) (estimate PLE with BLS or comparable statistics); IRM 4.10.4.5.1.3 (limits on statistical data)"
+      },
+      {
+        "category": "Asset purchase",
+        "description": "Used cargo van for the business, paid in cash and cashier's check",
+        "amount": 6000,
+        "basis": "INTERVIEW",
+        "reference": "Interview 2026-11-18"
+      },
+      {
+        "category": "Increase in bank balance",
+        "description": "SAVINGS-8820",
+        "amount": 7340,
+        "basis": "RECORDS",
+        "reference": "uploads/savings_8820_2023.pdf: stated balances"
+      }
+    ],
+    "total_sources": 72540,
+    "total_applications": 135105,
+    "difference": 62565,
+    "material": true,
+    "household_size": 3,
+    "region": "West",
+    "ple_estimate": {
+      "bls_year": 2023,
+      "household_size_column": 3,
+      "size_spending_less_insurance_pensions": 79111,
+      "region": "West",
+      "regional_ratio": 1.16,
+      "estimate": 91765,
+      "source": "BLS Report, Consumer expenditures in 2023: Table 4 (Region of residence) and Table 11 (Size of consumer unit). https://www.bls.gov/opub/reports/consumer-expenditures/2023",
+      "method": "PLE estimate = (average annual expenditures - personal insurance and pensions) for the household size, times the regional ratio (region's expenditures less personal insurance and pensions, divided by the same for all consumer units). Personal insurance and pensions are excluded because they are mostly Social Security and retirement contributions, which the Cash T shows separately. SME to confirm the method.",
+      "category_shares": null
+    },
+    "ple_used": {
+      "method": "BLS_ESTIMATE",
+      "in_t": 91765,
+      "bls_estimate": 91765
+    },
+    "reasonable_indication_support": {
+      "indicators": [
+        "CASH_T_MATERIAL_IMBALANCE",
+        "DEPOSITS_EXCEED_REPORTED"
+      ],
+      "gate_7602e_recorded": null,
+      "citation": "IRC 7602(e) (financial status or economic reality techniques need a reasonable indication of unreported income)",
+      "note": "Listed for the examiner's determination. The skill does not decide whether a reasonable indication exists."
+    }
+  },
+  "items_to_confirm": [
+    "Form 1098 shows mortgage interest of 11,200. The BLS estimate already includes housing; where an actual amount is on the return (Schedule A), replace the BLS share with it (IRM 4.10.4.2.3.1(3)).",
+    "Account CHECKING-4417: beginning and ending balances are not on the statement; get them (statement or bank) and enter them in records.bank_accounts. Not in the T.",
+    "Living expenses (all or in part) are a BLS estimate (all-income averages for the household size and region), not an allowance and not proof of spending. Statistical data cannot be used to increase income to the national average (IRM 4.10.4.5.1.3). SME to confirm the method in reference/bls_ces_ple.json.",
+    "Materiality rule: applications exceed sources by at least $10,000 and 10% of sources (SME to confirm).",
+    "IRC 7602(e) determination not recorded. Document it before any formal indirect method."
+  ],
+  "idr_hints": [
+    {
+      "code": "CASH_T_MATERIAL_IMBALANCE",
+      "item": "BANK_STATEMENTS_ALL_ACCOUNTS"
+    },
+    {
+      "code": "CASH_T_MATERIAL_IMBALANCE",
+      "item": "LOAN_AND_ASSET_RECORDS"
+    },
+    {
+      "code": "SCHEDULE_C",
+      "item": "BOOKS_AND_RECORDS_SCH_C"
+    },
+    {
+      "code": "SCHEDULE_C",
+      "item": "RECEIPTS_RECORDS"
+    }
+  ],
+  "citations": [
+    "IRM 4.10.2.3 (in-depth pre-contact analysis)",
+    "IRM 4.10.2.3.2 (pre-contact minimum income probes)",
+    "IRM 4.10.4.2.3.1(3) (estimate PLE with BLS or comparable statistics); IRM 4.10.4.5.1.3 (limits on statistical data)",
+    "IRC 7602(e) (financial status or economic reality techniques need a reasonable indication of unreported income)"
+  ]
+}

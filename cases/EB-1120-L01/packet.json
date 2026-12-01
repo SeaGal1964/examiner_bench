@@ -21,6 +21,15 @@
       }
     ]
   },
+  "augmentation": {
+    "data_as_of": "2026-09-08",
+    "review_status": "PENDING_EXAMINER_REVIEW",
+    "sources": [
+      "Return transcript",
+      "Information returns (IRP)",
+      "Related-return search"
+    ]
+  },
   "taxpayer": {
     "name": "Cascadia Freight Holdings Inc.",
     "tin_token": "TK720001",

@@ -8,9 +8,11 @@
                                               estimate in the Cash T (comparison only; off unless asked for)
 
 Results go to outputs/<case>/<skill>.json plus a readable outputs/<case>/<skill>.md.
-The preliminary Cash T is run on intake data only; if the packet has interview facts, the reassessed Cash T
-is written to outputs/<case>/reassessed/preliminary-cash-t.json. The initial IDR builder reads the other
-skills' results from outputs/<case>/.
+The Cash T is staged. outputs/<case>/preliminary-cash-t.json is the PRE_CONTACT version, from the return and
+augmentation data only (what is packaged at case assignment). If the packet has interview facts, the REASSESSED
+version is written to outputs/<case>/reassessed/. For Form 1040, once the bank deposits analysis has run, the RECORDS
+version (bank balances and the deposits comparison) is written to outputs/<case>/records/. The initial IDR builder
+reads the other skills' results from outputs/<case>/.
 """
 import importlib.util, json, sys
 from pathlib import Path
@@ -53,13 +55,10 @@ def run_case(case, skills, as_of=None, compare_cfs=None):
     for s in skills:
         mod, fn = load(s)
         if s == "preliminary-cash-t":
-            res = fn(cdir, "PRELIMINARY", compare_cfs)
+            res = fn(cdir, "PRE_CONTACT", compare_cfs)
             packet = json.loads((cdir / "packet.json").read_text())
             if packet.get("interview"):
-                (odir / "reassessed").mkdir(exist_ok=True)
-                rr = fn(cdir, None, compare_cfs)
-                (odir / "reassessed" / f"{s}.json").write_text(json.dumps(rr, indent=2))
-                (odir / "reassessed" / f"{s}.md").write_text(md(rr))
+                write_stage(odir, "reassessed", s, fn(cdir, "REASSESSED", compare_cfs))
         elif s == "initial-idr-builder":
             res = fn(cdir, odir, as_of)
             p = json.loads((cdir / "packet.json").read_text())
@@ -70,7 +69,19 @@ def run_case(case, skills, as_of=None, compare_cfs=None):
         (odir / f"{s}.md").write_text(md(res))
         results[s] = res
         print(f"{case:12} {s:28} {res['status']:12} {res['summary']}")
+        bd = results.get("bank-deposits-analysis")
+        if s == "bank-deposits-analysis" and res["form"] == "1040" and bd["workpaper"].get("bank_account_analysis"):
+            _, cash_t = load("preliminary-cash-t")      # records stage of the Cash T, from the bank deposits result
+            rr = cash_t(cdir, "RECORDS", compare_cfs, bd)
+            write_stage(odir, "records", "preliminary-cash-t", rr)
+            print(f"{case:12} {'preliminary-cash-t (records)':28} {rr['status']:12} {rr['summary']}")
     return results
+
+
+def write_stage(odir, folder, skill, res):
+    (odir / folder).mkdir(exist_ok=True)
+    (odir / folder / f"{skill}.json").write_text(json.dumps(res, indent=2))
+    (odir / folder / f"{skill}.md").write_text(md(res))
 
 
 if __name__ == "__main__":

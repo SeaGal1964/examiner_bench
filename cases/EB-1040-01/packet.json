@@ -21,6 +21,15 @@
       }
     ]
   },
+  "augmentation": {
+    "data_as_of": "2026-10-28",
+    "review_status": "PENDING_EXAMINER_REVIEW",
+    "sources": [
+      "Return transcript",
+      "Information returns (IRP)",
+      "Related-return search"
+    ]
+  },
   "taxpayer": {
     "name": "Rowan T. Kessler",
     "tin_token": "TK700001",

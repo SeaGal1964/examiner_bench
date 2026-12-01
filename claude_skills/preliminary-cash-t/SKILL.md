@@ -1,11 +1,11 @@
 ---
 name: preliminary-cash-t
-description: Pre-contact minimum income probes for an exam case (IRM 4.10.2.3.2): preliminary Cash T for Form 1040 or balance sheet analysis for Form 1120, reassessed with interview facts.
+description: Pre-contact minimum income probes for an exam case (IRM 4.10.2.3.2): staged Cash T for Form 1040 (pre-contact, reassessed, with records) or balance sheet analysis for Form 1120.
 ---
 
 # Preliminary Cash T (Examiner in a Box)
 
-Use when an examiner (or a workflow) needs the pre-contact minimum income probes for a case: at intake, before the initial IDR, or after the initial interview to reassess. Source repo for the full bench: `examiner_bench` (skills/preliminary-cash-t). This file is generated from that skill by `tools/build_claude_skill.py`; do not edit it by hand.
+Use when an examiner (or a workflow) needs the minimum income probes for a case: at case assignment (pre-contact), after the initial interview, or once bank statements are in. Source repo for the full bench: `examiner_bench` (skills/preliminary-cash-t). This file is generated from that skill by `tools/build_claude_skill.py`; do not edit it by hand.
 
 ## What it produces
 
@@ -14,7 +14,10 @@ Use when an examiner (or a workflow) needs the pre-contact minimum income probes
 - Personal living expenses are **estimated** from BLS Consumer Expenditure Survey data for the household size and Census region (IRM 4.10.4.2.3.1(3)). They are an estimate, never an allowance.
 - Optional, only when the examiner asks: the IRS Collection Financial Standards for the same household (national standards, out-of-pocket health care, county housing and utilities, vehicle costs), annualized and shown next to the BLS estimate for comparison. They are not used in the Cash T totals.
 - Information-return comparison: Forms 1099-K/NEC/MISC against Schedule C line 1.
-- Reassessment: interview facts (nontaxable sources, asset purchases, cash on hand at the beginning and end of the year) are added as their own lines with basis INTERVIEW.
+- Three stages, each kept as its own version:
+  - **PRE_CONTACT**: return and augmentation data only (information returns, related-return search). Packaged at case assignment, marked system-prepared and pending examiner review, with a refresh flag if the augmentation data is more than 90 days old.
+  - **REASSESSED**: interview facts (nontaxable sources, asset purchases, cash on hand) as lines with basis INTERVIEW. Living expenses the taxpayer states (Form 4822 or interview) replace the BLS estimate: in full if every category is accounted for, otherwise category by category with BLS kept for the rest (needs the BLS category shares; until they are loaded, stated amounts are shown as a memo and the full BLS estimate stays).
+  - **RECORDS**: increases or decreases in bank balances (stated statement balances only) and the net deposits comparison, from the bank deposits analysis result or from `records` entered in the packet. Lists the findings that could support a reasonable indication under IRC 7602(e); the examiner decides.
 
 **Form 1120** (IRM 4.10.2.3.2, corporations)
 - Balance sheet analysis: Schedule L must balance; sources and uses of funds (net income per books, book depreciation, changes in Schedule L lines, Schedule M-2 distributions) must reconcile to the change in cash; retained earnings must roll forward.
@@ -35,20 +38,28 @@ Use when an examiner (or a workflow) needs the pre-contact minimum income probes
                "lines": [{"form": "SCH_C", "line": "1", "sub_id": "", "desc": "Gross receipts", "amount": 72400}]},
     "information_returns": [{"form": "1099-K", "payer": "...", "box": "1a", "amount": 61900}],
     "owners": [{"name": "...", "tin_token": "...", "pct": 100}],
+    "augmentation": {"data_as_of": "2026-10-28", "review_status": "PENDING_EXAMINER_REVIEW", "sources": ["..."]},
     "interview": {"date": "...", "cash_on_hand_begin": 300, "cash_on_hand_end": 300,
-                  "asset_purchases": [{"description": "...", "amount": 6000}], "nontaxable_sources": []}}
+                  "asset_purchases": [{"description": "...", "amount": 6000}], "nontaxable_sources": [],
+                  "ple_stated": {"source": "FORM_4822", "date": "...", "complete": true,
+                                 "categories": [{"category": "Housing", "amount": 22800}]}},
+    "records": {"bank_accounts": [{"account": "CHECKING-4417", "begin": 3100, "end": 5900, "source": "..."}],
+                "deposits": {"total": 84300, "nonincome": 1900, "source": "..."}}}
    ```
+   Living-expense categories: Food, Housing, Apparel and services, Transportation, Healthcare, Entertainment, Personal care, Education, Cash contributions, Other. `case.assigned_date` (else `opened_date`) is compared with `augmentation.data_as_of`.
    Form codes: `1040`, `SCH_B`, `SCH_C`, `SCH_E`, `F8949`, `1120`, `SCH_L` (sub_id `BOY` or `EOY`), `SCH_M-1`, `SCH_M-2`, `SCH_M-3` (with an `m3` object of book, temporary, permanent, tax). Tax period is YYYYMM.
-4. Save the script below as `cash_t.py` and run it: `python cash_t.py <case_dir> --preliminary` for intake data only, or without `--preliminary` to include interview facts. Add `--compare-cfs` only if the examiner asked for the comparison.
-5. Report the result: the headline finding, the sources and applications (or sources and uses of funds) as a table, each finding with its citation, and the items to confirm. Show tax periods as YYYYMM. Keep the preliminary and reassessed versions separate when both exist. If the comparison was asked for, show it as a separate table labeled "for comparison only".
+4. Save the script below as `cash_t.py` and run it: `python cash_t.py <case_dir> --all-stages` writes `cash_t_<STAGE>.json` for each stage the inputs support; `--stage PRE_CONTACT|REASSESSED|RECORDS` runs one (`--preliminary` = PRE_CONTACT). Pass `--bank-deposits <file.json>` if a bank deposits analysis result is available. Add `--compare-cfs` only if the examiner asked for the comparison.
+5. Report the result: the headline finding, each stage as a T-account (sources on the left, applications on the right, totals and the excess of applications over sources), each finding with its citation, and the items to confirm. Show tax periods as YYYYMM. Keep the stages separate. If the comparison was asked for, show it as a separate table labeled "for comparison only".
 
 ## Rules
 
 - A Cash T is a minimum income probe, not a formal indirect method. A material imbalance is an indication to develop at the interview, never proof of unreported income. A formal method needs a documented reasonable indication first (IRC 7602(e)).
-- Personal living expenses are a BLS estimate (all-income averages for the household size and region). Where the return discloses an actual amount (for example Schedule A mortgage interest), that amount replaces the BLS share (IRM 4.10.4.2.3.1(3)). Statistical data cannot be used to increase income to the national average (IRM 4.10.4.5.1.3), and income reconstructed only from BLS data shifts the burden of proof (IRC 7491(b)).
+- Personal living expenses are a BLS estimate (all-income averages for the household size and region) until the taxpayer states them. Stated amounts, and actual amounts disclosed on the return (for example Schedule A mortgage interest), replace the BLS share (IRM 4.10.4.2.3.1(3)). A stated amount well below BLS is a point to develop, not a reason to substitute the BLS figure. Statistical data cannot be used to increase income to the national average (IRM 4.10.4.5.1.3), and income reconstructed only from BLS data shifts the burden of proof (IRC 7491(b)).
 - The Collection Financial Standards measure ability to pay; collection allows them, exam does not. Show them only as a comparison, and say so.
 - Materiality (SME to confirm): applications exceed sources by at least $10,000 and 10% of sources.
-- The examiner decides what the result means; the skill only computes and flags.
+- The pre-contact version is a system-prepared draft: the examiner reviews, adopts or revises, and documents it.
+- Bank balance changes use only balances stated on the statement: a transaction extract may not hold every withdrawal.
+- The examiner decides what the result means, including whether there is a reasonable indication under IRC 7602(e); the skill only computes and flags.
 
 ## Script (`cash_t.py`, standard library only, reference data built in)
 
@@ -61,13 +72,19 @@ Form 1120: balance sheet analysis (sources and uses of funds from Schedule L, M-
 shareholders owning more than 20%, and an information-return comparison.
 
 The examiner reassesses after the initial interview: interview facts in the packet (cash on hand, nontaxable
-sources, asset purchases) are added as their own lines with basis INTERVIEW.
+sources, asset purchases) are added as their own lines with basis INTERVIEW, and living expenses the taxpayer states
+(Form 4822 or interview) replace the BLS estimate for the categories they cover.
 
 Personal living expenses are ESTIMATED from BLS Consumer Expenditure Survey data (IRM 4.10.4.2.3.1(3)), never
 "allowed". On request the examiner can also see the IRS Collection Financial Standards (IRM 5.15.1) side by side,
 for comparison only; they are not used in the Cash T totals.
 
-Usage:  python cash_t.py <case_dir> [--preliminary] [--compare-cfs] [--out <file.json>]
+Stages: PRE_CONTACT (packaged at case assignment from the return and augmentation data), REASSESSED (adds the taxpayer's
+interview facts and Form 4822 living expenses), RECORDS (adds bank balances and the deposits summary from the
+bank-deposits-analysis result, or from records entered in the packet).
+
+Usage:  python cash_t.py <case_dir> [--stage PRE_CONTACT|REASSESSED|RECORDS | --preliminary | --all-stages]
+                         [--bank-deposits <bank-deposits-analysis.json>] [--compare-cfs] [--out <file.json>]
 Stdlib only.
 """
 import json, sys
@@ -83,7 +100,16 @@ CITE_PROBES = "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
 CITE_PRECONTACT = "IRM 4.10.2.3 (in-depth pre-contact analysis)"
 CITE_PLE = "IRM 4.10.4.2.3.1(3) (estimate PLE with BLS or comparable statistics); IRM 4.10.4.5.1.3 (limits on statistical data)"
 CITE_CFS = "IRM 5.15.1 (Collection Financial Standards); shown for comparison only"
-_EMBEDDED = json.loads('{"bls_ces_ple.json":{"_note":"BLS Consumer Expenditure Surveys (CE), calendar-year means. Used to ESTIMATE personal living expenses in the Cash T (IRM 4.10.4.2.3.1(3): PLE must be estimated using BLS information or comparable statistics from a reliable source, except where the actual amount is disclosed on the return). Estimates only: nothing here is an allowance.","method":"PLE estimate = (average annual expenditures - personal insurance and pensions) for the household size, times the regional ratio (region\'s expenditures less personal insurance and pensions, divided by the same for all consumer units). Personal insurance and pensions are excluded because they are mostly Social Security and retirement contributions, which the Cash T shows separately. SME to confirm the method.","years":{"2023":{"source":"BLS Report, Consumer expenditures in 2023: Table 4 (Region of residence) and Table 11 (Size of consumer unit). https://www.bls.gov/opub/reports/consumer-expenditures/2023","size":{"1":{"total":46603,"pip":4384},"2":{"total":80485,"pip":9507},"3":{"total":91955,"pip":12844},"4":{"total":105683,"pip":15708},"5":{"total":103245,"pip":13075}},"region":{"All":{"total":77280,"pip":9556},"Northeast":{"total":87445,"pip":11106},"Midwest":{"total":72575,"pip":9273},"South":{"total":68364,"pip":8237},"West":{"total":89510,"pip":10953}}},"2022":{"source":"BLS CE Table 1400 (Size of consumer unit, 2022) and Table 1800 (Region of residence, 2022). https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2022.pdf ; .../cu-region-1-year-average-2022.pdf","size":{"1":{"total":44312,"pip":3956},"2":{"total":76468,"pip":8996},"3":{"total":86265,"pip":11594},"4":{"total":101514,"pip":14305},"5":{"total":96814,"pip":12005}},"region":{"All":{"total":72967,"pip":8742},"Northeast":{"total":79741,"pip":9995},"Midwest":{"total":69870,"pip":8812},"South":{"total":65576,"pip":7422},"West":{"total":83317,"pip":9979}}}}},"collection_financial_standards_2026-06-29.json":{"_label":"IRS Collection Financial Standards, effective June 29, 2026 (federal tax administration). Only the counties used by the synthetic test packages are loaded; add others from the IRS tables.","effective":"2026-06-29","sources":{"national":"https://www.irs.gov/businesses/small-businesses-self-employed/national-standards-food-clothing-and-other-items","health":"https://irs.gov/businesses/small-businesses-self-employed/national-standards-out-of-pocket-health-care","transportation":"https://www.irs.gov/businesses/small-businesses-self-employed/local-standards-transportation","housing":"https://www.irs.gov/businesses/small-businesses-self-employed/local-standards-housing-and-utilities","housing_county_figures":"U.S. Trustee Program tables for cases filed on or after July 15, 2026 (https://www.justice.gov/ust/eo/bapcpa/20260715/bci_data/housing_charts/), which split the IRS housing and utilities standard into non-mortgage and mortgage/rent parts. The IRS standard used here is their sum. Verify against the IRS all-states PDF before relying on it."},"national":{"1":867,"2":1558,"3":1857,"4":2176,"each_additional":397},"out_of_pocket_health":{"under_65":90,"65_and_over":163},"transportation":{"public":220,"ownership_per_vehicle":703,"max_vehicles":2,"operating":{"region":{"Northeast":[330,660],"Midwest":[263,526],"South":[291,582],"West":[299,598]},"msa":{"Seattle":[288,576],"Dallas-Ft. Worth":[339,678]}}},"housing":{"WA":{"King":{"msa":"Seattle","region":"West","parts":[[661,2426],[776,2849],[818,3002],[912,3347],[926,3402]]},"Pierce":{"msa":"Seattle","region":"West","parts":[[619,1753],[728,2058],[767,2169],[855,2419],[869,2457]]},"Snohomish":{"msa":"Seattle","region":"West","parts":[[613,2032],[720,2387],[758,2516],[846,2805],[859,2850]]},"Thurston":{"msa":null,"region":"West","parts":[[630,1649],[740,1936],[780,2040],[869,2275],[883,2312]]},"Spokane":{"msa":null,"region":"West","parts":[[571,1358],[670,1595],[706,1681],[788,1874],[800,1904]]},"Yakima":{"msa":null,"region":"West","parts":[[583,1203],[684,1413],[721,1489],[804,1660],[817,1687]]},"Whatcom":{"msa":null,"region":"West","parts":[[627,1668],[736,1959],[776,2064],[865,2302],[879,2339]]},"Kitsap":{"msa":null,"region":"West","parts":[[591,1724],[694,2025],[732,2133],[816,2378],[829,2417]]}},"TX":{"Collin":{"msa":"Dallas-Ft. Worth","region":"South","parts":[[694,2086],[815,2450],[858,2582],[957,2879],[973,2925]]}}}}}')  # reference data built in
+CITE_7602E = "IRC 7602(e) (financial status or economic reality techniques need a reasonable indication of unreported income)"
+# Stages: PRE_CONTACT is packaged at case assignment from return + augmentation data; REASSESSED adds taxpayer facts
+# from the interview and Form 4822; RECORDS adds bank balances and the deposits summary from the bank deposits skill.
+STAGES = ("PRE_CONTACT", "REASSESSED", "RECORDS")
+STAGE_TITLE = {"PRE_CONTACT": "Pre-contact Cash T", "REASSESSED": "Cash T (reassessed)", "RECORDS": "Cash T (with records)"}
+REFRESH_DAYS = 90   # augmentation older than this at assignment gets a refresh flag (SME to confirm)
+# BLS CE major expenditure categories; Form 4822 / interview amounts must use these keys to replace the BLS share.
+PLE_CATEGORIES = ("Food", "Housing", "Apparel and services", "Transportation", "Healthcare", "Entertainment",
+                  "Personal care", "Education", "Cash contributions", "Other")
+_EMBEDDED = json.loads('{"bls_ces_ple.json":{"_note":"BLS Consumer Expenditure Surveys (CE), calendar-year means. Used to ESTIMATE personal living expenses in the Cash T (IRM 4.10.4.2.3.1(3): PLE must be estimated using BLS information or comparable statistics from a reliable source, except where the actual amount is disclosed on the return). Estimates only: nothing here is an allowance.","method":"PLE estimate = (average annual expenditures - personal insurance and pensions) for the household size, times the regional ratio (region\'s expenditures less personal insurance and pensions, divided by the same for all consumer units). Personal insurance and pensions are excluded because they are mostly Social Security and retirement contributions, which the Cash T shows separately. SME to confirm the method.","category_shares_note":"years.<YYYY>.category_shares: each living-expense category\'s share of (average annual expenditures less personal insurance and pensions), from the same BLS tables, keyed by Food, Housing, Apparel and services, Transportation, Healthcare, Entertainment, Personal care, Education, Cash contributions, Other. Used only to keep BLS for the categories a taxpayer did not state. Not loaded yet (null): partial Form 4822 amounts are then shown as a memo and the full BLS estimate stays. SME to confirm.","years":{"2023":{"category_shares":null,"source":"BLS Report, Consumer expenditures in 2023: Table 4 (Region of residence) and Table 11 (Size of consumer unit). https://www.bls.gov/opub/reports/consumer-expenditures/2023","size":{"1":{"total":46603,"pip":4384},"2":{"total":80485,"pip":9507},"3":{"total":91955,"pip":12844},"4":{"total":105683,"pip":15708},"5":{"total":103245,"pip":13075}},"region":{"All":{"total":77280,"pip":9556},"Northeast":{"total":87445,"pip":11106},"Midwest":{"total":72575,"pip":9273},"South":{"total":68364,"pip":8237},"West":{"total":89510,"pip":10953}}},"2022":{"category_shares":null,"source":"BLS CE Table 1400 (Size of consumer unit, 2022) and Table 1800 (Region of residence, 2022). https://www.bls.gov/cex/tables/calendar-year/mean-item-share-average-standard-error/cu-size-2022.pdf ; .../cu-region-1-year-average-2022.pdf","size":{"1":{"total":44312,"pip":3956},"2":{"total":76468,"pip":8996},"3":{"total":86265,"pip":11594},"4":{"total":101514,"pip":14305},"5":{"total":96814,"pip":12005}},"region":{"All":{"total":72967,"pip":8742},"Northeast":{"total":79741,"pip":9995},"Midwest":{"total":69870,"pip":8812},"South":{"total":65576,"pip":7422},"West":{"total":83317,"pip":9979}}}}},"collection_financial_standards_2026-06-29.json":{"_label":"IRS Collection Financial Standards, effective June 29, 2026 (federal tax administration). Only the counties used by the synthetic test packages are loaded; add others from the IRS tables.","effective":"2026-06-29","sources":{"national":"https://www.irs.gov/businesses/small-businesses-self-employed/national-standards-food-clothing-and-other-items","health":"https://irs.gov/businesses/small-businesses-self-employed/national-standards-out-of-pocket-health-care","transportation":"https://www.irs.gov/businesses/small-businesses-self-employed/local-standards-transportation","housing":"https://www.irs.gov/businesses/small-businesses-self-employed/local-standards-housing-and-utilities","housing_county_figures":"U.S. Trustee Program tables for cases filed on or after July 15, 2026 (https://www.justice.gov/ust/eo/bapcpa/20260715/bci_data/housing_charts/), which split the IRS housing and utilities standard into non-mortgage and mortgage/rent parts. The IRS standard used here is their sum. Verify against the IRS all-states PDF before relying on it."},"national":{"1":867,"2":1558,"3":1857,"4":2176,"each_additional":397},"out_of_pocket_health":{"under_65":90,"65_and_over":163},"transportation":{"public":220,"ownership_per_vehicle":703,"max_vehicles":2,"operating":{"region":{"Northeast":[330,660],"Midwest":[263,526],"South":[291,582],"West":[299,598]},"msa":{"Seattle":[288,576],"Dallas-Ft. Worth":[339,678]}}},"housing":{"WA":{"King":{"msa":"Seattle","region":"West","parts":[[661,2426],[776,2849],[818,3002],[912,3347],[926,3402]]},"Pierce":{"msa":"Seattle","region":"West","parts":[[619,1753],[728,2058],[767,2169],[855,2419],[869,2457]]},"Snohomish":{"msa":"Seattle","region":"West","parts":[[613,2032],[720,2387],[758,2516],[846,2805],[859,2850]]},"Thurston":{"msa":null,"region":"West","parts":[[630,1649],[740,1936],[780,2040],[869,2275],[883,2312]]},"Spokane":{"msa":null,"region":"West","parts":[[571,1358],[670,1595],[706,1681],[788,1874],[800,1904]]},"Yakima":{"msa":null,"region":"West","parts":[[583,1203],[684,1413],[721,1489],[804,1660],[817,1687]]},"Whatcom":{"msa":null,"region":"West","parts":[[627,1668],[736,1959],[776,2064],[865,2302],[879,2339]]},"Kitsap":{"msa":null,"region":"West","parts":[[591,1724],[694,2025],[732,2133],[816,2378],[829,2417]]}},"TX":{"Collin":{"msa":"Dallas-Ft. Worth","region":"South","parts":[[694,2086],[815,2450],[858,2582],[957,2879],[973,2925]]}}}}}')  # reference data built in
 
 
 def _ref(name):
@@ -116,8 +142,53 @@ def ple_bls(year, region, hh):
     ratio = (reg["total"] - reg["pip"]) / (all_["total"] - all_["pip"])
     amount = round(base * ratio)
     detail = {"bls_year": use, "household_size_column": min(max(hh, 1), 5), "size_spending_less_insurance_pensions": base,
-              "region": region, "regional_ratio": round(ratio, 4), "estimate": amount, "source": t["source"], "method": data["method"]}
+              "region": region, "regional_ratio": round(ratio, 4), "estimate": amount, "source": t["source"], "method": data["method"],
+              # Share of the PLE base by PLE_CATEGORIES, from the same BLS tables (load per year; SME to confirm).
+              "category_shares": t.get("category_shares")}
     return amount, detail, notes
+
+
+def ple_apply(A, stated, ple_amt, ple_detail, hh, region, confirm):
+    """Put personal living expenses into the T. Taxpayer-stated amounts (Form 4822 or interview) replace the BLS estimate:
+    in full when the taxpayer accounted for every category, otherwise category by category, with BLS kept only for the
+    categories not stated (IRM 4.10.4.2.3.1(3)). Returns a summary of the method used."""
+    bls_desc = f"BLS Consumer Expenditure Survey {ple_detail['bls_year']}, household of {hh}, {region}"
+    cats = [c for c in (stated or {}).get("categories", []) if c.get("amount")]
+    if not cats:
+        A("Personal living expenses (estimate)", bls_desc, ple_amt, "BLS_ESTIMATE", CITE_PLE)
+        return {"method": "BLS_ESTIMATE", "in_t": ple_amt, "bls_estimate": ple_amt}
+    basis = stated.get("source", "INTERVIEW")
+    ref = f"{'Form 4822' if basis == 'FORM_4822' else 'Interview'} {stated.get('date', '')}".strip()
+    stated_total = sum(c["amount"] for c in cats)
+    unknown = [c["category"] for c in cats if c["category"] not in PLE_CATEGORIES]
+    out = {"bls_estimate": ple_amt, "stated_total": stated_total, "stated_source": ref}
+    if stated.get("complete"):
+        for c in cats:
+            A("Personal living expenses (stated)", c["category"], c["amount"], basis, ref)
+        out.update(method="STATED", in_t=stated_total)
+    else:
+        shares = ple_detail.get("category_shares")
+        if shares and not unknown:
+            covered = sum(shares.get(c["category"], 0) for c in cats)
+            rest = round(ple_amt * (1 - covered))
+            for c in cats:
+                A("Personal living expenses (stated)", c["category"], c["amount"], basis, ref)
+            A("Personal living expenses (estimate, categories not stated)", f"{bls_desc}, {1 - covered:.0%} of the BLS estimate",
+              rest, "BLS_ESTIMATE", CITE_PLE)
+            out.update(method="STATED_PLUS_BLS_REMAINDER", in_t=stated_total + rest, bls_share_replaced=round(covered, 4))
+        else:
+            # Cannot split the BLS estimate by category: keep it whole and show the stated amounts as a memo, not in the T.
+            A("Personal living expenses (estimate)", bls_desc, ple_amt, "BLS_ESTIMATE", CITE_PLE)
+            why = (f"categories not in the BLS list: {', '.join(unknown)}" if unknown
+                   else f"BLS category shares for {ple_detail['bls_year']} are not loaded in reference/bls_ces_ple.json")
+            confirm.append(f"Taxpayer-stated living expenses ({stated_total:,} for {len(cats)} categories, {ref}) are shown as a memo only and "
+                           f"the full BLS estimate stays in the T: {why}. Get a complete Form 4822 or load the shares.")
+            out.update(method="BLS_ESTIMATE_STATED_MEMO", in_t=ple_amt, memo=cats)
+    if out["method"] != "BLS_ESTIMATE_STATED_MEMO":
+        confirm.append(f"Taxpayer-stated living expenses ({stated_total:,}, {ref}) are in the T in place of the BLS estimate for those "
+                       f"categories. BLS for the whole household was {ple_amt:,}; a stated amount far below it is a point to develop, "
+                       "not a basis to substitute the BLS figure (IRM 4.10.4.5.1.3).")
+    return out
 
 
 def cfs_comparison(p, hh, year):
@@ -171,7 +242,7 @@ def material(sources, applications):
     return gap >= MATERIAL_DOLLARS and sources > 0 and gap >= MATERIAL_PCT * sources
 
 
-def cash_t_1040(p, compare_cfs=False):
+def cash_t_1040(p, compare_cfs=False, stage="PRE_CONTACT"):
     lines, tp, ret = p["return"]["lines"], p["taxpayer"], p["return"]
     year = int(ret["tax_period"][:4])
     region = REGION.get(tp.get("state"), "West")
@@ -197,9 +268,9 @@ def cash_t_1040(p, compare_cfs=False):
     A("Estimated tax payments", "Form 1040 line 26", amt(lines, "1040", "26"), "RETURN", "1040 26")
     A("Income tax withheld", "Form 1040 line 25d", amt(lines, "1040", "25d"), "RETURN", "1040 25d")
     ple_amt, ple_detail, ple_notes = ple_bls(year, region, hh)
-    A("Personal living expenses (estimate)", f"BLS Consumer Expenditure Survey {ple_detail['bls_year']}, household of {hh}, {region}",
-      ple_amt, "BLS_ESTIMATE", CITE_PLE)
     confirm += ple_notes
+    iv = p.get("interview") or {}
+    ple_used = ple_apply(A, iv.get("ple_stated"), ple_amt, ple_detail, hh, region, confirm)
 
     # information-return comparison (IRP analysis)
     irp = p.get("information_returns", [])
@@ -215,12 +286,13 @@ def cash_t_1040(p, compare_cfs=False):
                                    f"{gross - biz_irp:,} of receipts has no information return (cash, checks or unreported payers).",
                          "amount": gross - biz_irp, "citation": CITE_PROBES})
     mort = sum(r["amount"] for r in irp if r["form"] == "1098")
-    if mort:
+    housing_stated = ple_used["method"] != "BLS_ESTIMATE_STATED_MEMO" and any(
+        c["category"] == "Housing" for c in (iv.get("ple_stated") or {}).get("categories", []))
+    if mort and not housing_stated:
         confirm.append(f"Form 1098 shows mortgage interest of {mort:,}. The BLS estimate already includes housing; where an actual amount is "
                        "on the return (Schedule A), replace the BLS share with it (IRM 4.10.4.2.3.1(3)).")
 
     # interview facts (reassessment), if present
-    iv = p.get("interview") or {}
     for item in iv.get("nontaxable_sources", []):
         S(item.get("category", "Nontaxable source"), item["description"], item["amount"], "INTERVIEW", f"Interview {iv.get('date', '')}")
     for item in iv.get("asset_purchases", []):
@@ -234,11 +306,52 @@ def cash_t_1040(p, compare_cfs=False):
     else:
         confirm.append("Cash on hand at the beginning and end of the year is not established; ask at the initial interview.")
 
+    # records stage: bank balances and deposits, from the bank deposits analysis result (or entered in packet.records)
+    rec = p.get("records") or {}
+    if rec:
+        bd = rec.get("bank_deposits")            # the bank-deposits-analysis result, attached by run()
+        # balances the examiner entered in the packet take precedence over what the statements show
+        accounts = {x["account"]: x for x in (records_from_bank_deposits(bd) if bd else [])}
+        accounts.update({x["account"]: x for x in rec.get("bank_accounts", [])})
+        seen = set()
+        for acct in accounts.values():
+            seen.add(acct["account"].split("-")[-1])
+            if acct.get("begin") is None or acct.get("end") is None:
+                confirm.append(f"Account {acct['account']}: beginning and ending balances are not on the statement; get them "
+                               "(statement or bank) and enter them in records.bank_accounts. Not in the T.")
+                continue
+            d, ref = acct["end"] - acct["begin"], acct.get("source", "Bank statement")
+            if d > 0:
+                A("Increase in bank balance", acct["account"], d, "RECORDS", ref)
+            elif d < 0:
+                S("Decrease in bank balance", acct["account"], -d, "RECORDS", ref)
+        for k in p.get("accounts_known", []):
+            if k.get("last4") not in seen:
+                confirm.append(f"{k['bank']} {k['type'].lower()} ending {k['last4']} is known but has no statements in the records; request them.")
+        if bd:
+            ba = bd["workpaper"].get("bank_account_analysis") or {}
+            net, reported, gap = ba.get("net_deposits"), ba.get("gross_receipts_reported"), ba.get("difference")
+            src_note = "bank-deposits-analysis (deposits less identified nontaxable items, against Schedule C gross receipts)"
+        elif rec.get("deposits"):
+            dep = rec["deposits"]
+            net = dep["total"] - dep.get("nonincome", 0)
+            reported = sum(x["amount"] for x in src if x["basis"] == "RETURN")
+            gap, src_note = net - reported, dep.get("source", "deposits entered in the packet")
+        else:
+            net = None
+            confirm.append("No deposits summary in the records; run the bank deposits analysis skill or enter records.deposits.")
+        if net is not None:
+            findings.append({"code": "DEPOSITS_EXCEED_REPORTED" if gap > 0 else "DEPOSITS_WITHIN_REPORTED",
+                             "severity": ("HIGH" if gap >= MATERIAL_DOLLARS else "MEDIUM") if gap > 0 else "INFO",
+                             "title": "Net deposits exceed reported receipts" if gap > 0 else "Net deposits are within reported receipts",
+                             "detail": f"Net deposits {net:,} against {reported:,} reported; difference {gap:,}. Source: {src_note}.",
+                             "amount": gap, "citation": CITE_PROBES})
+
     s, a = sum(x["amount"] for x in src), sum(x["amount"] for x in app)
     is_mat = material(s, a)
     findings.insert(0, {"code": "CASH_T_MATERIAL_IMBALANCE" if is_mat else ("CASH_T_IMBALANCE_BELOW_THRESHOLD" if a > s else "CASH_T_BALANCES"),
                         "severity": "HIGH" if is_mat else "INFO",
-                        "title": ("Cash T" if iv else "Preliminary Cash T") + (": applications exceed sources" if a > s else " balances"),
+                        "title": STAGE_TITLE[stage] + (": applications exceed sources" if a > s else " balances"),
                         "detail": f"Sources {s:,}; applications {a:,}; difference {a - s:,} ({(a - s) / s:.0%} of sources)." if s else "No sources found.",
                         "amount": a - s, "citation": CITE_PROBES})
     if is_mat:
@@ -246,12 +359,22 @@ def cash_t_1040(p, compare_cfs=False):
                   {"code": "CASH_T_MATERIAL_IMBALANCE", "item": "LOAN_AND_ASSET_RECORDS"}]
     if gross:
         hints += [{"code": "SCHEDULE_C", "item": "BOOKS_AND_RECORDS_SCH_C"}, {"code": "SCHEDULE_C", "item": "RECEIPTS_RECORDS"}]
-    confirm.append("Living expenses are a BLS estimate (all-income averages for the household size and region), not an allowance and not proof "
-                   "of spending. Statistical data cannot be used to increase income to the national average (IRM 4.10.4.5.1.3). "
-                   "SME to confirm the method in reference/bls_ces_ple.json.")
+    if ple_used["method"] != "STATED":
+        confirm.append("Living expenses (all or in part) are a BLS estimate (all-income averages for the household size and region), not an "
+                       "allowance and not proof of spending. Statistical data cannot be used to increase income to the national average "
+                       "(IRM 4.10.4.5.1.3). SME to confirm the method in reference/bls_ces_ple.json.")
     confirm.append(f"Materiality rule: applications exceed sources by at least ${MATERIAL_DOLLARS:,} and {MATERIAL_PCT:.0%} of sources (SME to confirm).")
-    wp = {"view": "PRELIMINARY_T_ACCOUNT", "sources": src, "applications": app, "total_sources": s, "total_applications": a,
-          "difference": a - s, "material": is_mat, "household_size": hh, "region": region, "ple_estimate": ple_detail}
+    wp = {"view": "T_ACCOUNT", "stage": stage, "sources": src, "applications": app, "total_sources": s, "total_applications": a,
+          "difference": a - s, "material": is_mat, "household_size": hh, "region": region, "ple_estimate": ple_detail,
+          "ple_used": ple_used}
+    if stage == "RECORDS":
+        # The skill lists what could support a reasonable indication; the examiner decides and documents it.
+        wp["reasonable_indication_support"] = {
+            "indicators": [f["code"] for f in findings if f["severity"] in ("HIGH", "MEDIUM")],
+            "gate_7602e_recorded": p.get("gate_7602e"), "citation": CITE_7602E,
+            "note": "Listed for the examiner's determination. The skill does not decide whether a reasonable indication exists."}
+        if p.get("gate_7602e") is None:
+            confirm.append("IRC 7602(e) determination not recorded. Document it before any formal indirect method.")
     if compare_cfs:
         cmp_ = cfs_comparison(p, hh, year)
         cmp_["bls_estimate_annual"] = ple_amt
@@ -351,34 +474,105 @@ def cash_t_1120(p):
     return analysis, findings, confirm, hints
 
 
-def run(case_dir, stage=None, compare_cfs=None):
-    """stage: None = use interview facts if the packet has them; "PRELIMINARY" = intake data only.
-    compare_cfs: True/False shows or hides the Collection Financial Standards comparison; None = packet case.show_cfs_comparison."""
-    case_dir = Path(case_dir)
-    p = json.loads((case_dir / "packet.json").read_text())
+def records_from_bank_deposits(bd):
+    """Beginning and ending balance per account from the bank deposits analysis. Only balances printed on the statement
+    are used: a transaction extract may not hold every withdrawal, so deposits less withdrawals is not a balance change."""
+    out = []
+    files = {f["account"]: f for f in bd["workpaper"].get("files", [])}
+    for acct in sorted({t["account"] for t in bd["workpaper"].get("transactions", [])} | set(files)):
+        f = files.get(acct, {})
+        has = f.get("beginning_balance") is not None and f.get("ending_balance") is not None
+        out.append({"account": acct,
+                    "begin": round(f["beginning_balance"]) if has else None, "end": round(f["ending_balance"]) if has else None,
+                    "source": f"{f.get('file', 'statement')}: " + (("stated balances" + ("" if f.get("rolls_forward", True)
+                              else " (transactions do not roll forward)")) if has else "no stated balances")})
+    return out
+
+
+def resolve_stage(p, stage=None):
+    """None/AUTO: the furthest stage the packet supports. PRELIMINARY is accepted as an alias of PRE_CONTACT.
+    Later-stage data is removed so each stage is reproducible from the same packet."""
+    if stage in (None, "AUTO"):
+        stage = "RECORDS" if p.get("records") else ("REASSESSED" if p.get("interview") else "PRE_CONTACT")
+    stage = "PRE_CONTACT" if stage == "PRELIMINARY" else stage
+    if stage not in STAGES:
+        raise ValueError(f"Unknown stage {stage}; use one of {', '.join(STAGES)}")
+    if stage == "PRE_CONTACT":
+        p["interview"], p["records"] = None, None
+    elif stage == "REASSESSED":
+        p["records"] = None
+    return stage
+
+
+def package_info(p, stage, confirm):
+    """Who prepared this version and how current the augmentation data is."""
+    from datetime import date
+    aug = p.get("augmentation") or {}
+    as_of = aug.get("data_as_of")
+    assigned = (p.get("case") or {}).get("assigned_date") or (p.get("case") or {}).get("opened_date")
+    info = {"prepared_by": "SYSTEM" if stage == "PRE_CONTACT" else "SYSTEM_WITH_TAXPAYER_FACTS",
+            "review_status": aug.get("review_status", "PENDING_EXAMINER_REVIEW"),
+            "data_as_of": as_of, "case_assigned": assigned, "sources": aug.get("sources", [])}
+    if not as_of:
+        confirm.insert(0, "Augmentation date (data_as_of) is not in the packet; confirm the information returns are current.")
+    elif assigned:
+        age = (date.fromisoformat(assigned) - date.fromisoformat(as_of)).days
+        info["data_age_days_at_assignment"] = age
+        if age > REFRESH_DAYS:
+            confirm.insert(0, f"Augmentation data is {age} days old at assignment (over {REFRESH_DAYS}); refresh information returns before relying on it.")
+    if stage == "PRE_CONTACT":
+        confirm.insert(0, "System-prepared at case assignment. The examiner reviews, adopts or revises, and documents the probe.")
+    return info
+
+
+def run(case_dir, stage=None, compare_cfs=None, bank_deposits=None):
+    """stage: None = the furthest stage the inputs support; or PRE_CONTACT, REASSESSED, RECORDS (PRELIMINARY = PRE_CONTACT).
+    compare_cfs: True/False shows or hides the Collection Financial Standards comparison; None = packet case.show_cfs_comparison.
+    bank_deposits: the bank-deposits-analysis result (dict or path to its JSON) for the RECORDS stage."""
+    p = json.loads((Path(case_dir) / "packet.json").read_text())
+    if bank_deposits is not None:
+        bd = bank_deposits if isinstance(bank_deposits, dict) else json.loads(Path(bank_deposits).read_text())
+        p["records"] = dict(p.get("records") or {}, bank_deposits=bd)
     if compare_cfs is None:
         compare_cfs = bool(p.get("case", {}).get("show_cfs_comparison", False))
-    if stage == "PRELIMINARY":
-        p["interview"] = None
+    stage = resolve_stage(p, stage)
     form = p["return"]["form"]
     if form == "1040":
-        wp, findings, confirm, hints = cash_t_1040(p, compare_cfs)
+        wp, findings, confirm, hints = cash_t_1040(p, compare_cfs, stage)
     elif form == "1120":
         wp, findings, confirm, hints = cash_t_1120(p)
     else:
         raise ValueError(f"Form {form} not supported yet")
+    package = package_info(p, stage, confirm)
     return {"skill": "preliminary-cash-t", "case_id": p["case_id"], "org": p.get("case", {}).get("org"), "form": form,
-            "tax_period": p["return"]["tax_period"], "status": "COMPLETE",
-            "stage": "REASSESSED" if p.get("interview") else "PRELIMINARY",
+            "tax_period": p["return"]["tax_period"], "status": "COMPLETE", "stage": stage, "package": package,
             "summary": findings[0]["title"] if findings else "No findings",
             "findings": findings, "workpaper": wp, "items_to_confirm": confirm, "idr_hints": hints,
-            "citations": [CITE_PRECONTACT, CITE_PROBES] + ([CITE_PLE] if form == "1040" else [])}
+            "citations": [CITE_PRECONTACT, CITE_PROBES] + ([CITE_PLE] if form == "1040" else [])
+                         + ([CITE_7602E] if stage == "RECORDS" else [])}
+
+
+def stages_available(case_dir, bank_deposits=None):
+    p = json.loads((Path(case_dir) / "packet.json").read_text())
+    if bank_deposits is not None:
+        p["records"] = dict(p.get("records") or {}, bank_deposits=True)
+    return list(STAGES[:STAGES.index(resolve_stage(p, None)) + 1])
 
 
 if __name__ == "__main__":
-    out = run(sys.argv[1], "PRELIMINARY" if "--preliminary" in sys.argv else None, True if "--compare-cfs" in sys.argv else None)
-    if "--out" in sys.argv:
-        Path(sys.argv[sys.argv.index("--out") + 1]).write_text(json.dumps(out, indent=2))
+    args = sys.argv[1:]
+    case_dir, cfs = args[0], (True if "--compare-cfs" in args else None)
+    bd = args[args.index("--bank-deposits") + 1] if "--bank-deposits" in args else None
+    if "--all-stages" in args:   # one file per stage the inputs support, e.g. at assignment and after each pass
+        for st in stages_available(case_dir, bd):
+            f = Path(case_dir) / f"cash_t_{st}.json"
+            f.write_text(json.dumps(run(case_dir, st, cfs, bd), indent=2))
+            print(f)
     else:
-        print(json.dumps(out, indent=2))
+        st = "PRE_CONTACT" if "--preliminary" in args else (args[args.index("--stage") + 1] if "--stage" in args else None)
+        out = run(case_dir, st, cfs, bd)
+        if "--out" in args:
+            Path(args[args.index("--out") + 1]).write_text(json.dumps(out, indent=2))
+        else:
+            print(json.dumps(out, indent=2))
 ```

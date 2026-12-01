@@ -73,7 +73,7 @@
         "step": "Pre-contact minimum income probes",
         "rule": "Individual business returns: preliminary T-account, IRP analysis, business ratios, internet searches. Corporations: balance sheet analysis, owners over 20%, ratio analysis, IRP review.",
         "status": "DONE",
-        "evidence": "Preliminary Cash T: applications exceed sources (preliminary-cash-t)",
+        "evidence": "Pre-contact Cash T: applications exceed sources (preliminary-cash-t)",
         "citation": "IRM 4.10.2.3.2"
       },
       {

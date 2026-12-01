@@ -12,4 +12,5 @@
 
 ## Items for the examiner to confirm
 
+- System-prepared at case assignment. The examiner reviews, adopts or revises, and documents the probe.
 - Compare the ratios with industry norms for the business activity; no industry benchmarks are loaded.
