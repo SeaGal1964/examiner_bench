@@ -3,7 +3,7 @@
   python bench/run.py                         run every skill on every case
   python bench/run.py EB-1040-01              every skill on one case
   python bench/run.py EB-1040-01 bank-deposits-analysis
-  python bench/run.py --as-of 2026-11-24 ...  date used for the statute check (default today)
+  python bench/run.py --as-of 2026-11-24 ...  date used for the statute check and the data-freshness check (default today)
   python bench/run.py --compare-cfs ...        also show the Collection Financial Standards next to the BLS living-expense
                                               estimate in the Cash T (comparison only; off unless asked for)
 
@@ -55,10 +55,10 @@ def run_case(case, skills, as_of=None, compare_cfs=None):
     for s in skills:
         mod, fn = load(s)
         if s == "preliminary-cash-t":
-            res = fn(cdir, "PRE_CONTACT", compare_cfs)
+            res = fn(cdir, "PRE_CONTACT", compare_cfs, None, as_of)
             packet = json.loads((cdir / "packet.json").read_text())
             if packet.get("interview"):
-                write_stage(odir, "reassessed", s, fn(cdir, "REASSESSED", compare_cfs))
+                write_stage(odir, "reassessed", s, fn(cdir, "REASSESSED", compare_cfs, None, as_of))
         elif s == "initial-idr-builder":
             res = fn(cdir, odir, as_of)
             p = json.loads((cdir / "packet.json").read_text())
@@ -72,7 +72,7 @@ def run_case(case, skills, as_of=None, compare_cfs=None):
         bd = results.get("bank-deposits-analysis")
         if s == "bank-deposits-analysis" and res["form"] == "1040" and bd["workpaper"].get("bank_account_analysis"):
             _, cash_t = load("preliminary-cash-t")      # records stage of the Cash T, from the bank deposits result
-            rr = cash_t(cdir, "RECORDS", compare_cfs, bd)
+            rr = cash_t(cdir, "RECORDS", compare_cfs, bd, as_of)
             write_stage(odir, "records", "preliminary-cash-t", rr)
             print(f"{case:12} {'preliminary-cash-t (records)':28} {rr['status']:12} {rr['summary']}")
     return results

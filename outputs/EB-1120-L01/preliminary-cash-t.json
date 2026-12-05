@@ -10,13 +10,16 @@
     "prepared_by": "SYSTEM",
     "review_status": "PENDING_EXAMINER_REVIEW",
     "data_as_of": "2026-09-08",
+    "run_date": "2026-11-24",
     "case_assigned": "2026-09-14",
     "sources": [
       "Return transcript",
       "Information returns (IRP)",
       "Related-return search"
     ],
-    "data_age_days_at_assignment": 6
+    "data_age_days": 77,
+    "refresh_due": "2026-10-08",
+    "events_since_refresh": []
   },
   "summary": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
   "findings": [
@@ -101,7 +104,8 @@
     ]
   },
   "items_to_confirm": [
-    "System-prepared at case assignment. The examiner reviews, adopts or revises, and documents the probe.",
+    "System-prepared at case assignment. The examiner reviews, adopts or revises, and keeps the original and any modified version in the workpapers (IRM 4.10.4.2.3.1(10)).",
+    "Augmentation data is 77 days old (pulled 2026-09-08); it is refreshed every 30 days or on demand. Refresh before relying on it.",
     "Compare the ratios with industry norms for the business activity; no industry benchmarks are loaded."
   ],
   "idr_hints": [
