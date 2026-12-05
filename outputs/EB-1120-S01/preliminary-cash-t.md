@@ -12,5 +12,6 @@
 
 ## Items for the examiner to confirm
 
-- System-prepared at case assignment. The examiner reviews, adopts or revises, and documents the probe.
+- System-prepared at case assignment. The examiner reviews, adopts or revises, and keeps the original and any modified version in the workpapers (IRM 4.10.4.2.3.1(10)).
+- Augmentation data is 43 days old (pulled 2026-10-12); it is refreshed every 30 days or on demand. Refresh before relying on it.
 - Compare the ratios with industry norms for the business activity; no industry benchmarks are loaded.
