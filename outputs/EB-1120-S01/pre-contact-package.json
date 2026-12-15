@@ -273,7 +273,7 @@
             "requirement": "MUST",
             "citation": "IRM 4.10.5.6.1(2)",
             "status": "NEEDS_EXAMINER",
-            "evidence": "Expenses that usually need Forms 1099: rents 96,000; Forms 1099 filed: none; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks)."
+            "evidence": "1099-MISC box 1 (rents): deducted 96,000, filed 0 (none filed); 1099-NEC box 1 (nonemployee compensation): deducted 0, filed 54,000 (filed no matching line); ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks)."
           },
           {
             "id": "P6g",
@@ -404,7 +404,7 @@
         "skill": "required-filing-checks",
         "stage": null,
         "status": "COMPLETE",
-        "summary": "Required filing checks: 4 exception(s); 0 section(s) open",
+        "summary": "Required filing checks: 5 exception(s); 0 section(s) open",
         "data_as_of": null
       }
     ]
@@ -418,7 +418,7 @@
     "P5i IRP review: Review IRP for the corporation; no information returns are compared by the Cash T for Form 1120.",
     "P6c All returns within the taxpayer's sphere of influence are filed: Prior and subsequent income tax returns DONE; Related income tax returns DONE; Employment tax returns DONE; Information returns NEEDS_EXAMINER; Gift, excise and pension returns NEEDS_EXAMINER (required-filing-checks).",
     "P6d Related and spin-off returns; related-party transactions reported correctly on every affected return: Dale M. Corrigan Form 1040 FILED; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)). Loans to shareholders of 125,000 (Schedule L line 7): check that Dale M. Corrigan's return reports the transactions consistently (interest, or a constructive dividend) - whipsaw (IRM 4.10.5.4.1(1)). (required-filing-checks); Related returns: Dale M. Corrigan Form 1040 (100% shareholder, officer).",
-    "P6f Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify): Expenses that usually need Forms 1099: rents 96,000; Forms 1099 filed: none; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks).",
+    "P6f Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify): 1099-MISC box 1 (rents): deducted 96,000, filed 0 (none filed); 1099-NEC box 1 (nonemployee compensation): deducted 0, filed 54,000 (filed no matching line); ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks).",
     "P6i Checks, sources, analysis and conclusions documented: Document the filing checks in the case file.",
     "P7 Evaluate audit potential, including collectibility: Weigh LUQ items, probe results and filing checks against resources; document on Lead Sheet 100-02.",
     "P8 Decide whether to survey the return: Record the decision to examine or survey.",

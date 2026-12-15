@@ -230,7 +230,7 @@
             "text": "For payments shown on the return (rents of 96,000 on Form 1120 line 16): copies of the Forms 1099 and Form 1096 filed for tax year 2023 (202312); for any payee paid $600 or more without a Form 1099, the payee's name, address and TIN and why no form was filed; and a short description of how the business decides which payments are reported.",
             "internal": {
               "item_id": "INFORMATION_RETURN_FILINGS",
-              "reason": "Required filing checks: expenses that usually need Forms 1099, and none on the payer master file.",
+              "reason": "Required filing checks: expenses that usually need Forms 1099 are not covered by the Forms 1099 on the payer master file.",
               "sources": [
                 "required-filing-checks:INFORMATION_RETURNS_MAY_BE_REQUIRED"
               ],

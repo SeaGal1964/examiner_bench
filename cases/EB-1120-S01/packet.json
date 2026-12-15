@@ -597,6 +597,32 @@
         "tax_period": "202312",
         "count": 14,
         "amount": 630000
+      },
+      {
+        "form": "1099-NEC",
+        "box": "1",
+        "tax_period": "202312",
+        "count": 4,
+        "amount": 54000,
+        "payees": [
+          {
+            "name": "Cascade Install Crew LLC",
+            "amount": 22000
+          },
+          {
+            "name": "J. Ortiz (sole proprietor)",
+            "amount": 15500
+          },
+          {
+            "name": "Northshore Finish Co.",
+            "amount": 10500
+          },
+          {
+            "name": "Dale M. Corrigan",
+            "tin_token": "TK710101",
+            "amount": 6000
+          }
+        ]
       }
     ],
     "employee_count": 14

@@ -35,7 +35,7 @@
 7. Copies of these employment tax returns (Form 941 for 202309), and the payroll records showing wages paid and taxes deposited for tax year 2023 (202312).
    - *Examiner only:* Required filing checks: an employment tax return for the year is not on the filing history. Source: required-filing-checks:EMPLOYMENT_RETURN_NOT_FILED. Citation: IRM 4.10.5.5; IRM 4.10.5.5.1.
 8. For payments shown on the return (rents of 96,000 on Form 1120 line 16): copies of the Forms 1099 and Form 1096 filed for tax year 2023 (202312); for any payee paid $600 or more without a Form 1099, the payee's name, address and TIN and why no form was filed; and a short description of how the business decides which payments are reported.
-   - *Examiner only:* Required filing checks: expenses that usually need Forms 1099, and none on the payer master file. Source: required-filing-checks:INFORMATION_RETURNS_MAY_BE_REQUIRED. Citation: IRM 4.10.5.6.1(2).
+   - *Examiner only:* Required filing checks: expenses that usually need Forms 1099 are not covered by the Forms 1099 on the payer master file. Source: required-filing-checks:INFORMATION_RETURNS_MAY_BE_REQUIRED. Citation: IRM 4.10.5.6.1(2).
 
 *Please have these records available at the initial interview on [date].*
 *Additional records may be requested as the examination progresses.*

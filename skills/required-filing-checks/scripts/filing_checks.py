@@ -6,7 +6,8 @@ Sections of the result (each with a status, a summary and its citation), read by
   ratios                horizontal and vertical analysis: each line as a share of gross receipts, year by year
                         (the business-ratio probe, IRM 4.10.2.3.2; ratio analyses, IRM 4.10.5.3.1(3))
   employment_tax        employment tax returns for the year, and W-2 wages against the return (IRM 4.10.5.5, 4.10.5.5.1)
-  information_returns   expenses that usually need Forms 1099 against what the taxpayer filed (IRM 4.10.5.6.1)
+  information_returns   expenses that usually need Forms 1099 against the Forms 1099 the taxpayer filed, by form and
+                        box and by payee, from the payer master file (IRM 4.10.5.6.1)
   health_coverage       whether the employer could be an applicable large employer (IRM 4.10.5.13)
   related_returns       related and owner returns filed; related-party transactions to check (IRM 4.10.5.4.1)
   sphere_of_influence   every category of return in the taxpayer's sphere of influence (IRM 4.10.5.2.1)
@@ -26,10 +27,15 @@ MAIN = {"1040": "SCH_C", "1120": "1120"}
 GROSS = {"SCH_C": "1", "1120": "1a"}
 TOTALS = {"SCH_C": {"1", "28", "31"}, "1120": {"1a", "3", "27", "28", "30", "31"}}
 WAGES = {"SCH_C": ["26"], "1120": ["12", "13"]}
-# expenses that usually need a Form 1099 (payee rules decide; corporate payees are generally exempt)
-INFO_LINES = {"SCH_C": {"11": ("contract labor", "1099-NEC"), "17": ("legal and professional services", "1099-NEC or 1099-MISC"),
-                        "20a": ("rent of vehicles and equipment", "1099-MISC"), "20b": ("rent of other business property", "1099-MISC")},
-              "1120": {"16": ("rents", "1099-MISC")}}
+# Expenses that usually need a Form 1099, and the form and box the payments are reported in (payee rules decide:
+# corporate payees are generally exempt). Payer filings come from the payer master file (PMFOL).
+INFO_LINES = {"SCH_C": {"11": ("contract labor", "1099-NEC", "1"), "17": ("legal and professional services", "1099-NEC", "1"),
+                        "20a": ("rent of vehicles and equipment", "1099-MISC", "1"), "20b": ("rent of other business property", "1099-MISC", "1")},
+              "1120": {"16": ("rents", "1099-MISC", "1")}}
+BOX_NAME = {("1099-NEC", "1"): "nonemployee compensation", ("1099-MISC", "1"): "rents"}
+# where payments reported on a form with no matching line are usually deducted
+NO_LINE_HINT = {"SCH_C": "for example cost of goods sold (Part III) or other expenses (line 27a)",
+                "1120": "Form 1120 has no separate line for them: usually cost of goods sold (line 2) or other deductions (line 26)"}
 FORM_NAME = {"SCH_C": "Schedule C", "1120": "Form 1120", "1040": "Form 1040"}
 RANK = ["NOT_FILED", "OPEN", "NEEDS_EXAMINER", "DONE", "NOT_APPLICABLE"]
 C = {"years": "IRM 4.10.2.3.3(2); IRM 4.10.5.3(1)", "comp": "IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1",
@@ -217,21 +223,71 @@ def run(case_dir, as_of=None):
         emp_sum = "No wages on the return and no employment tax filing requirement on the filing history"
     emp_sec = {"status": emp_status, "summary": emp_sum, "returns": emp_items, "citation": C["emp"]}
 
-    # ---- information returns (IRM 4.10.5.6.1) ------------------------------------------------------------------
+    # ---- information returns (IRM 4.10.5.6.1): the return's expenses against the payer master file -----------
     pf = [x for x in fh.get("payer_filings", []) if x["tax_period"] == cur and x["form"].startswith("1099")]
-    expected = [(ln, desc, f, cur_amt[ln]) for ln, (desc, f) in INFO_LINES.get(main, {}).items() if cur_amt.get(ln)]
-    if expected and not pf:
-        det = [f"{desc} of {a:,} on {FORM_NAME.get(main, main)} line {ln}" for ln, desc, f, a in expected]
-        findings.append({"code": "INFORMATION_RETURNS_MAY_BE_REQUIRED", "severity": "MEDIUM", "title": "Payments that usually need Forms 1099, and none filed",
-                         "detail": "; ".join(det) + ". No Forms 1099 on the payer master file for the year. Payee rules decide (corporate payees are "
-                                   "generally exempt); confirm at the interview.", "amount": sum(a for *_, a in expected), "citation": C["info"]})
-        hints.append({"code": "INFORMATION_RETURNS_MAY_BE_REQUIRED", "item": "INFORMATION_RETURN_FILINGS", "detail": det})
+    fname = FORM_NAME.get(main, main)
+    groups = {}
+    for ln, (desc, f, box) in INFO_LINES.get(main, {}).items():
+        if cur_amt.get(ln):
+            g_ = groups.setdefault((f, box), {"form": f, "box": box, "lines": [], "deducted": 0, "filed": 0, "count": 0, "payees": []})
+            g_["lines"].append(f"{desc} of {cur_amt[ln]:,} on {fname} line {ln}")
+            g_["deducted"] += cur_amt[ln]
+    for x in pf:
+        g_ = groups.setdefault((x["form"], x.get("box", "1")), {"form": x["form"], "box": x.get("box", "1"), "lines": [], "deducted": 0,
+                                                                "filed": 0, "count": 0, "payees": []})
+        g_["filed"] += x["amount"]
+        g_["count"] += x.get("count", 0)
+        g_["payees"] += x.get("payees", [])
+    related_tins = {o["tin_token"]: o["name"] for o in p.get("owners", []) if o.get("tin_token")}
+    related_tins.update({r["tin_token"]: r["name"] for r in p.get("related_returns", []) if r.get("tin_token")})
+    comparison, miss_det = [], []
+    for (f, box), g_ in sorted(groups.items()):
+        label = f"{f} box {box} ({BOX_NAME.get((f, box), 'payments')})"
+        short = g_["deducted"] - g_["filed"]
+        if g_["deducted"] and not g_["filed"]:
+            result = "NONE_FILED"
+        elif g_["deducted"] and short >= SIG_DOLLARS:
+            result = "FEWER_FILED_THAN_DEDUCTED"
+        elif not g_["deducted"]:
+            result = "FILED_NO_MATCHING_LINE"
+        elif -short >= SIG_DOLLARS:
+            result = "MORE_FILED_THAN_DEDUCTED"
+        else:
+            result = "CONSISTENT"
+        row = {**g_, "label": label, "not_covered": max(short, 0), "result": result}
+        comparison.append(row)
+        if result in ("NONE_FILED", "FEWER_FILED_THAN_DEDUCTED"):
+            miss_det.append((g_["lines"], f"{', '.join(g_['lines'])}; {label} filed {g_['filed']:,}" + (f" ({g_['count']} forms)" if g_["count"] else "")))
+        elif result in ("FILED_NO_MATCHING_LINE", "MORE_FILED_THAN_DEDUCTED"):
+            findings.append({"code": "INFORMATION_RETURNS_EXCEED_EXPENSE_LINE", "severity": "INFO",
+                             "title": f"{label} filed for {g_['filed']:,}" + (" with no matching expense line" if not g_["deducted"]
+                                                                               else f", more than the {g_['deducted']:,} deducted"),
+                             "detail": f"{g_['count']} forms to {len(g_['payees']) or g_['count']} payee(s). Find where the payments were deducted "
+                                       f"({NO_LINE_HINT.get(main, 'another line')}).", "amount": g_["filed"] - g_["deducted"], "citation": C["info"]})
+        for py in g_["payees"]:
+            if py.get("tin_token") in related_tins:
+                findings.append({"code": "INFORMATION_RETURN_TO_RELATED_PARTY", "severity": "MEDIUM",
+                                 "title": f"{f} to a related party: {related_tins[py['tin_token']]}",
+                                 "detail": f"{label} of {py['amount']:,} to {py['name']}"
+                                           + (", who is also paid officer compensation. A corporate officer is generally an employee "
+                                              "(IRC 3121(d)(1)), so this may be wages" if main == "1120" and cur_amt.get("12") else "")
+                                           + ". Check how the payee reports it (IRM 4.10.5.4.1).",
+                                 "amount": py["amount"], "citation": f"{C['info']}; {C['rel']}"})
+    if miss_det:
+        findings.append({"code": "INFORMATION_RETURNS_MAY_BE_REQUIRED", "severity": "MEDIUM",
+                         "title": "Payments that usually need Forms 1099 are not covered by the Forms 1099 filed",
+                         "detail": "; ".join(m for _, m in miss_det) + ". Payer master file for the year. Payee rules decide (corporate payees are generally "
+                                   "exempt); confirm at the interview.",
+                         "amount": sum(r["not_covered"] for r in comparison if r["result"] in ("NONE_FILED", "FEWER_FILED_THAN_DEDUCTED")),
+                         "citation": C["info"]})
+        hints.append({"code": "INFORMATION_RETURNS_MAY_BE_REQUIRED", "item": "INFORMATION_RETURN_FILINGS",
+                      "detail": [ln_ for lines_, _ in miss_det for ln_ in lines_]})
     info_sec = {"status": "NEEDS_EXAMINER", "citation": C["info"],
-                "summary": (f"Expenses that usually need Forms 1099: {', '.join(f'{d_} {a:,}' for _, d_, _, a in expected)}; "
-                            f"Forms 1099 filed: {', '.join(x['form'] for x in pf) or 'none'}" if expected
-                            else "No expenses on the return that usually need Forms 1099")
+                "summary": ("; ".join(f"{r['label']}: deducted {r['deducted']:,}, filed {r['filed']:,} ({r['result'].replace('_', ' ').lower()})"
+                                      for r in comparison) or "No expenses that usually need Forms 1099, and no Forms 1099 filed")
                            + "; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2))",
-                "expected": [{"line": ln, "desc": d_, "form": f, "amount": a} for ln, d_, f, a in expected], "filed": pf}
+                "comparison": comparison, "source": "payer master file (PMFOL)"}
+    expected = [r for r in comparison if r["deducted"]]
 
     # ---- health coverage information returns (IRM 4.10.5.13) -----------------------------------------------------
     n = fh.get("employee_count")
@@ -271,7 +327,7 @@ def run(case_dir, as_of=None):
               {"category": "Related income tax returns", "status": "DONE" if all(i["status"] == "FILED" for i in rel_items) and rel_items
                   else ("NOT_APPLICABLE" if not rel_items else "OPEN")},
               {"category": "Employment tax returns", "status": emp_sec["status"]},
-              {"category": "Information returns", "status": "DONE" if not (expected and not pf) else "NEEDS_EXAMINER"},
+              {"category": "Information returns", "status": "DONE" if not miss_det else "NEEDS_EXAMINER"},
               {"category": "Gift, excise and pension returns", "status": "NEEDS_EXAMINER",
                "note": "Not in the filing history; research INOLE and the master file."}]
     sphere_sec = {"status": worst([s["status"] for s in sphere]), "categories": sphere, "citation": C["sphere"],

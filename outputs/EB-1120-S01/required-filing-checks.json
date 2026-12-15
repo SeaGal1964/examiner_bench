@@ -28,12 +28,12 @@
     }
   ],
   "status": "COMPLETE",
-  "summary": "Required filing checks: 4 exception(s); 0 section(s) open",
+  "summary": "Required filing checks: 5 exception(s); 0 section(s) open",
   "findings": [
     {
       "code": "FILING_CHECKS_SUMMARY",
       "severity": "INFO",
-      "title": "Required filing checks: 4 exception(s); 0 section(s) open",
+      "title": "Required filing checks: 5 exception(s); 0 section(s) open",
       "detail": "Filing history from IDRS/CFOL and return transcripts (synthetic), as of 2026-10-12; run date 2026-11-24.",
       "amount": null,
       "citation": "IRM 4.10.2.3.3; IRM 4.10.5"
@@ -63,10 +63,26 @@
       "citation": "IRM 4.10.5.5; IRM 4.10.5.5.1"
     },
     {
+      "code": "INFORMATION_RETURNS_EXCEED_EXPENSE_LINE",
+      "severity": "INFO",
+      "title": "1099-NEC box 1 (nonemployee compensation) filed for 54,000 with no matching expense line",
+      "detail": "4 forms to 4 payee(s). Find where the payments were deducted (Form 1120 has no separate line for them: usually cost of goods sold (line 2) or other deductions (line 26)).",
+      "amount": 54000,
+      "citation": "IRM 4.10.5.6.1"
+    },
+    {
+      "code": "INFORMATION_RETURN_TO_RELATED_PARTY",
+      "severity": "MEDIUM",
+      "title": "1099-NEC to a related party: Dale M. Corrigan",
+      "detail": "1099-NEC box 1 (nonemployee compensation) of 6,000 to Dale M. Corrigan, who is also paid officer compensation. A corporate officer is generally an employee (IRC 3121(d)(1)), so this may be wages. Check how the payee reports it (IRM 4.10.5.4.1).",
+      "amount": 6000,
+      "citation": "IRM 4.10.5.6.1; IRM 4.10.5.4; IRM 4.10.5.4.1"
+    },
+    {
       "code": "INFORMATION_RETURNS_MAY_BE_REQUIRED",
       "severity": "MEDIUM",
-      "title": "Payments that usually need Forms 1099, and none filed",
-      "detail": "rents of 96,000 on Form 1120 line 16. No Forms 1099 on the payer master file for the year. Payee rules decide (corporate payees are generally exempt); confirm at the interview.",
+      "title": "Payments that usually need Forms 1099 are not covered by the Forms 1099 filed",
+      "detail": "rents of 96,000 on Form 1120 line 16; 1099-MISC box 1 (rents) filed 0. Payer master file for the year. Payee rules decide (corporate payees are generally exempt); confirm at the interview.",
       "amount": 96000,
       "citation": "IRM 4.10.5.6.1"
     }
@@ -282,16 +298,54 @@
     "information_returns": {
       "status": "NEEDS_EXAMINER",
       "citation": "IRM 4.10.5.6.1",
-      "summary": "Expenses that usually need Forms 1099: rents 96,000; Forms 1099 filed: none; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2))",
-      "expected": [
+      "summary": "1099-MISC box 1 (rents): deducted 96,000, filed 0 (none filed); 1099-NEC box 1 (nonemployee compensation): deducted 0, filed 54,000 (filed no matching line); ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2))",
+      "comparison": [
         {
-          "line": "16",
-          "desc": "rents",
           "form": "1099-MISC",
-          "amount": 96000
+          "box": "1",
+          "lines": [
+            "rents of 96,000 on Form 1120 line 16"
+          ],
+          "deducted": 96000,
+          "filed": 0,
+          "count": 0,
+          "payees": [],
+          "label": "1099-MISC box 1 (rents)",
+          "not_covered": 96000,
+          "result": "NONE_FILED"
+        },
+        {
+          "form": "1099-NEC",
+          "box": "1",
+          "lines": [],
+          "deducted": 0,
+          "filed": 54000,
+          "count": 4,
+          "payees": [
+            {
+              "name": "Cascade Install Crew LLC",
+              "amount": 22000
+            },
+            {
+              "name": "J. Ortiz (sole proprietor)",
+              "amount": 15500
+            },
+            {
+              "name": "Northshore Finish Co.",
+              "amount": 10500
+            },
+            {
+              "name": "Dale M. Corrigan",
+              "tin_token": "TK710101",
+              "amount": 6000
+            }
+          ],
+          "label": "1099-NEC box 1 (nonemployee compensation)",
+          "not_covered": 0,
+          "result": "FILED_NO_MATCHING_LINE"
         }
       ],
-      "filed": []
+      "source": "payer master file (PMFOL)"
     },
     "health_coverage": {
       "status": "DONE",
