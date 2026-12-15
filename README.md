@@ -26,6 +26,18 @@ idr_hints[]         requests the IDR builder can draft from this result
 citations[]
 ```
 
+Severity means the same thing in every skill:
+
+| Severity | Meaning |
+|---|---|
+| `HIGH` | A material exception (it meets the skill's materiality test; for the Cash T, information returns and deposits: an excess of at least $10,000 and 10% of the base), or a schedule or reconciliation that does not tie. Develop it at the next contact. |
+| `MEDIUM` | An exception below the materiality test, or an item to raise with the taxpayer. |
+| `INFO` | No exception; context for the examiner. |
+
+The IRM sets no dollar threshold for materiality: IRM 4.10.4.2.3.1(2) weighs the size of the imbalance, results over several
+years, ratios and industry figures, and the imbalance relative to the tax liability. The bench rule stands in for that judgment
+until an SME sets it.
+
 Code does the arithmetic; the examiner decides. Nothing is issued or posted by a skill.
 
 ### Claude account version
@@ -66,9 +78,9 @@ Create `cases/<case_id>/packet.json` (see [`schema/case_packet.md`](schema/case_
 
 ## SME to confirm
 
-- The BLS living-expense method (household-size spending less personal insurance and pensions, scaled by region; all-income averages) and the BLS years loaded (2022, 2023).
+- The BLS living-expense method (household-size spending less personal insurance and pensions, scaled by region; all-income averages), the BLS years loaded (2022, 2023), and the grouping of BLS rows into the Form 4822 categories (`category_map`).
 - Whether the optional Collection Financial Standards comparison is useful to examiners, and adding the counties and standards years needed.
-- The Cash T materiality rule: applications exceed sources by at least $10,000 and 10% of sources.
+- The materiality rule behind `HIGH`: an excess of at least $10,000 and 10% of the base (Cash T, information returns, deposits).
 - Deposit classification patterns and the BDCE line 8 treatment.
 - Schedule M-3 line references and the nondeductible-expense keyword list.
 - The IRM step table in `skills/initial-idr-builder/reference/irm_steps.json`, which paraphrases IRM 4.10.2, 4.46.3, 4.46.4 and LB&I interim guidance; check each cited provision.

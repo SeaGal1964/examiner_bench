@@ -10,13 +10,16 @@
     "prepared_by": "SYSTEM_WITH_TAXPAYER_FACTS",
     "review_status": "PENDING_EXAMINER_REVIEW",
     "data_as_of": "2026-10-28",
+    "run_date": "2026-11-24",
     "case_assigned": "2026-11-02",
     "sources": [
       "Return transcript",
       "Information returns (IRP)",
       "Related-return search"
     ],
-    "data_age_days_at_assignment": 5
+    "data_age_days": 27,
+    "refresh_due": "2026-11-27",
+    "events_since_refresh": []
   },
   "summary": "Cash T (reassessed): applications exceed sources",
   "findings": [
@@ -26,7 +29,7 @@
       "title": "Cash T (reassessed): applications exceed sources",
       "detail": "Sources 72,540; applications 127,765; difference 55,225 (76% of sources).",
       "amount": 55225,
-      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+      "citation": "IRM 4.10.4.2.3.1(4), (6) (T-account updated through the interview and the examination)"
     },
     {
       "code": "IRP_WITHIN_RECEIPTS",
@@ -34,7 +37,7 @@
       "title": "Information returns are within reported gross receipts",
       "detail": "Forms 1099-K/NEC/MISC total 70,900 against Schedule C line 1 of 72,400; 1,500 of receipts has no information return (cash, checks or unreported payers).",
       "amount": 1500,
-      "citation": "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
+      "citation": "IRM 4.10.4.2.3.1(6) (add information-return income not on the return); IRM 4.10.2.3.2"
     }
   ],
   "workpaper": {
@@ -101,7 +104,18 @@
       "estimate": 91765,
       "source": "BLS Report, Consumer expenditures in 2023: Table 4 (Region of residence) and Table 11 (Size of consumer unit). https://www.bls.gov/opub/reports/consumer-expenditures/2023",
       "method": "PLE estimate = (average annual expenditures - personal insurance and pensions) for the household size, times the regional ratio (region's expenditures less personal insurance and pensions, divided by the same for all consumer units). Personal insurance and pensions are excluded because they are mostly Social Security and retirement contributions, which the Cash T shows separately. SME to confirm the method.",
-      "category_shares": null
+      "category_shares": {
+        "Food": 0.1541,
+        "Housing": 0.3691,
+        "Apparel and services": 0.0271,
+        "Transportation": 0.2139,
+        "Healthcare": 0.088,
+        "Entertainment": 0.048,
+        "Personal care": 0.0136,
+        "Education": 0.0272,
+        "Cash contributions": 0.0269,
+        "Other": 0.0322
+      }
     },
     "ple_used": {
       "method": "BLS_ESTIMATE",
@@ -112,7 +126,7 @@
   "items_to_confirm": [
     "Form 1098 shows mortgage interest of 11,200. The BLS estimate already includes housing; where an actual amount is on the return (Schedule A), replace the BLS share with it (IRM 4.10.4.2.3.1(3)).",
     "Living expenses (all or in part) are a BLS estimate (all-income averages for the household size and region), not an allowance and not proof of spending. Statistical data cannot be used to increase income to the national average (IRM 4.10.4.5.1.3). SME to confirm the method in reference/bls_ces_ple.json.",
-    "Materiality rule: applications exceed sources by at least $10,000 and 10% of sources (SME to confirm)."
+    "Materiality (bench rule, SME to confirm): an excess of at least $10,000 and 10% of the base. The IRM sets no dollar threshold: IRM 4.10.4.2.3.1(2) weighs the size of the imbalance, results over several years, ratios and industry figures, and the imbalance relative to the tax liability."
   ],
   "idr_hints": [
     {
@@ -135,6 +149,7 @@
   "citations": [
     "IRM 4.10.2.3 (in-depth pre-contact analysis)",
     "IRM 4.10.2.3.2 (pre-contact minimum income probes)",
+    "IRM 4.10.4.2.3.1 (financial status analysis: the T-account, built before contact and updated during the examination)",
     "IRM 4.10.4.2.3.1(3) (estimate PLE with BLS or comparable statistics); IRM 4.10.4.5.1.3 (limits on statistical data)"
   ]
 }

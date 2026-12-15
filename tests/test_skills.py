@@ -36,13 +36,37 @@ class CashT(unittest.TestCase):
                          self.run(CASES / "EB-1040-01", "PRE_CONTACT")["workpaper"])
 
     def test_pre_contact_package(self):
-        r = self.run(CASES / "EB-1040-01", "PRE_CONTACT")
+        r = self.run(CASES / "EB-1040-01", "PRE_CONTACT", None, None, "2026-11-24")
         pk = r["package"]
-        self.assertEqual((pk["prepared_by"], pk["review_status"], pk["data_age_days_at_assignment"]),
-                         ("SYSTEM", "PENDING_EXAMINER_REVIEW", 5))
+        self.assertEqual((pk["prepared_by"], pk["review_status"], pk["data_age_days"], pk["refresh_due"]),
+                         ("SYSTEM", "PENDING_EXAMINER_REVIEW", 27, "2026-11-27"))
         self.assertTrue(r["items_to_confirm"][0].startswith("System-prepared at case assignment"))
-        stale = self.run(tmp_case("EB-1040-01", lambda p: p["augmentation"].update({"data_as_of": "2026-06-01"})), "PRE_CONTACT")
-        self.assertTrue(any("refresh information returns" in c for c in stale["items_to_confirm"]))
+        self.assertFalse(any("Refresh before" in c for c in r["items_to_confirm"]))
+
+    def test_refresh_every_30_days_or_on_account_event(self):
+        late = self.run(CASES / "EB-1040-01", "PRE_CONTACT", None, None, "2026-12-01")      # 34 days after the pull
+        self.assertTrue(any("34 days old" in c for c in late["items_to_confirm"]))
+        ev = tmp_case("EB-1040-01", lambda p: p["augmentation"].update(
+            {"account_events": [{"date": "2026-10-20", "type": "1099-NEC posted"}, {"date": "2026-11-10", "type": "Amended return posted"}]}))
+        r = self.run(ev, "PRE_CONTACT", None, None, "2026-11-24")
+        self.assertEqual([e["type"] for e in r["package"]["events_since_refresh"]], ["Amended return posted"])
+        self.assertTrue(any("1 account event(s)" in c for c in r["items_to_confirm"]))
+
+    def test_irp_income_not_on_return_is_a_source(self):
+        d = tmp_case("EB-1040-01", lambda p: p["information_returns"].append(
+            {"form": "1099-NEC", "payer": "Second dealer", "box": "1", "amount": 15000}))
+        r = self.run(d, "PRE_CONTACT")
+        irp = [x for x in r["workpaper"]["sources"] if x["basis"] == "IRP"]
+        self.assertEqual([x["amount"] for x in irp], [85900 - 72400])
+        f = {x["code"]: x for x in r["findings"]}["IRP_EXCEEDS_RECEIPTS"]
+        self.assertEqual((f["severity"], f["amount"]), ("HIGH", 13500))     # 13,500 is over $10,000 and 10% of 72,400
+        self.assertIn("IRM 4.10.4.2.3.1(6)", f["citation"])
+
+    def test_citations_follow_the_stage(self):
+        pre = self.run(CASES / "EB-1040-01", "PRE_CONTACT")["findings"][0]["citation"]
+        post = self.run(CASES / "EB-1040-01", "REASSESSED")["findings"][0]["citation"]
+        self.assertTrue(pre.startswith("IRM 4.10.2.3.2"))
+        self.assertTrue(post.startswith("IRM 4.10.4.2.3.1(4), (6)"))
 
     def test_1040_reassessed_adds_interview_lines(self):
         r = self.run(CASES / "EB-1040-01")
@@ -73,28 +97,24 @@ class CashTLivingExpenses(unittest.TestCase):
         self.assertFalse(any("1098" in c for c in r["items_to_confirm"]))  # housing is stated, so no BLS housing note
         self.assertNotIn("FORM_4822", [x["basis"] for x in self.run(self.case(True, self.STATED), "PRE_CONTACT")["workpaper"]["applications"]])
 
-    def test_partial_4822_without_shares_is_a_memo(self):
-        r = self.run(self.case(False, self.STATED[:2]), "REASSESSED")
+    def test_bls_category_shares(self):
+        sh = self.run(CASES / "EB-1040-01", "PRE_CONTACT")["workpaper"]["ple_estimate"]["category_shares"]
+        self.assertAlmostEqual(sum(sh.values()), 1, places=3)
+        # BLS 2023 Table 11, three people: housing 29,198 and food 12,188 of 79,112 spent (personal insurance and pensions left out)
+        self.assertEqual((sh["Housing"], sh["Food"]), (round(29198 / 79112, 4), round(12188 / 79112, 4)))
+
+    def test_partial_4822_keeps_bls_for_the_rest(self):
+        w = self.run(self.case(False, self.STATED[:2]), "REASSESSED")["workpaper"]
+        self.assertEqual(w["ple_used"]["method"], "STATED_PLUS_BLS_REMAINDER")
+        covered = round(29198 / 79112, 4) + round(12188 / 79112, 4)
+        self.assertEqual(w["ple_used"]["in_t"], 22800 + 9600 + round(91765 * (1 - covered)))
+
+    def test_partial_4822_with_unknown_category_is_a_memo(self):
+        r = self.run(self.case(False, [{"category": "Boat", "amount": 5000}]), "REASSESSED")
         w = r["workpaper"]
         self.assertEqual(w["ple_used"]["method"], "BLS_ESTIMATE_STATED_MEMO")
         self.assertEqual(w["total_applications"], 127765)                # full BLS stays; nothing counted twice
         self.assertTrue(any("memo only" in c for c in r["items_to_confirm"]))
-
-    def test_partial_4822_with_shares_keeps_bls_for_the_rest(self):
-        real = self.mod._ref
-
-        def with_shares(name):      # test-only shares; the real ones come from the BLS tables
-            d = json.loads(json.dumps(real(name)))
-            if name == "bls_ces_ple.json":
-                d["years"]["2023"]["category_shares"] = {"Housing": 0.40, "Food": 0.15}
-            return d
-        self.mod._ref = with_shares
-        try:
-            w = self.run(self.case(False, self.STATED[:2]), "REASSESSED")["workpaper"]
-        finally:
-            self.mod._ref = real
-        self.assertEqual(w["ple_used"]["method"], "STATED_PLUS_BLS_REMAINDER")
-        self.assertEqual(w["ple_used"]["in_t"], 22800 + 9600 + round(91765 * 0.45))
 
 
 class CashTRecords(unittest.TestCase):
@@ -117,6 +137,8 @@ class CashTRecords(unittest.TestCase):
         self.assertEqual(w["difference"], 62565)
         self.assertEqual(w["reasonable_indication_support"]["indicators"], ["CASH_T_MATERIAL_IMBALANCE", "DEPOSITS_EXCEED_REPORTED"])
         self.assertIn("IRC 7602(e)", r["citations"][-1])
+        self.assertIn("IRM 4.10.4.2.3.7", f["DEPOSITS_EXCEED_REPORTED"]["citation"])
+        self.assertEqual(f["DEPOSITS_EXCEED_REPORTED"]["severity"], "HIGH")   # 22,800 is over $10,000 and 10% of 72,400
 
     def test_entered_balances_take_precedence(self):
         d = tmp_case("EB-1040-01", lambda p: p.update({"records": {"bank_accounts": [
@@ -246,7 +268,7 @@ class ClaudeSkillCopy(unittest.TestCase):
             for stage in ("PRE_CONTACT", "REASSESSED", "RECORDS"):
                 for cmp_ in (False, True):
                     bdx = bd if case == "EB-1040-01" else None
-                    a, b = mod.run(CASES / case, stage, cmp_, bdx), bench_run(CASES / case, stage, cmp_, bdx)
+                    a, b = mod.run(CASES / case, stage, cmp_, bdx, "2026-11-24"), bench_run(CASES / case, stage, cmp_, bdx, "2026-11-24")
                     self.assertEqual(a["findings"], b["findings"], (case, stage))
                     self.assertEqual(a["workpaper"], b["workpaper"], (case, stage, cmp_))
                     self.assertEqual(a["items_to_confirm"], b["items_to_confirm"], (case, stage))

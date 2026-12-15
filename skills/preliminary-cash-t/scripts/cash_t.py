@@ -18,7 +18,7 @@ interview facts and Form 4822 living expenses), RECORDS (adds bank balances and 
 bank-deposits-analysis result, or from records entered in the packet).
 
 Usage:  python cash_t.py <case_dir> [--stage PRE_CONTACT|REASSESSED|RECORDS | --preliminary | --all-stages]
-                         [--bank-deposits <bank-deposits-analysis.json>] [--compare-cfs] [--out <file.json>]
+                         [--bank-deposits <bank-deposits-analysis.json>] [--as-of YYYY-MM-DD] [--compare-cfs] [--out <file.json>]
 Stdlib only.
 """
 import json, sys
@@ -34,12 +34,27 @@ CITE_PROBES = "IRM 4.10.2.3.2 (pre-contact minimum income probes)"
 CITE_PRECONTACT = "IRM 4.10.2.3 (in-depth pre-contact analysis)"
 CITE_PLE = "IRM 4.10.4.2.3.1(3) (estimate PLE with BLS or comparable statistics); IRM 4.10.4.5.1.3 (limits on statistical data)"
 CITE_CFS = "IRM 5.15.1 (Collection Financial Standards); shown for comparison only"
-CITE_7602E = "IRC 7602(e) (financial status or economic reality techniques need a reasonable indication of unreported income)"
+CITE_FSA = "IRM 4.10.4.2.3.1 (financial status analysis: the T-account, built before contact and updated during the examination)"
+CITE_IRP = "IRM 4.10.4.2.3.1(6) (add information-return income not on the return); IRM 4.10.2.3.2"
+CITE_BANK = "IRM 4.10.4.2.3.7(4), (5), (8) (bank account analysis: deposits against reported gross income)"
+CITE_7602E = ("IRM 4.10.4.2.3.1(7), (11) (the T-account does not trigger IRC 7602(e); an imbalance can justify a formal indirect method); "
+              "IRM 4.10.4.5.1 (authority to use formal indirect methods)")
+
+
+def cite_t(stage):
+    """The T-account's citation by stage: built from return and case data before contact, then updated (IRM 4.10.4.2.3.1(4), (6))."""
+    if stage == "PRE_CONTACT":
+        return "IRM 4.10.2.3.2 (pre-contact minimum income probes); IRM 4.10.4.2.3.1(5), (6)"
+    return "IRM 4.10.4.2.3.1(4), (6) (T-account updated through the interview and the examination)"
+
+
+# Severity, used by every skill in the bench (see README): HIGH = a material exception, or a schedule or reconciliation that does
+# not tie; MEDIUM = an exception below the materiality test, or an item to raise with the taxpayer; INFO = no exception.
 # Stages: PRE_CONTACT is packaged at case assignment from return + augmentation data; REASSESSED adds taxpayer facts
 # from the interview and Form 4822; RECORDS adds bank balances and the deposits summary from the bank deposits skill.
 STAGES = ("PRE_CONTACT", "REASSESSED", "RECORDS")
 STAGE_TITLE = {"PRE_CONTACT": "Pre-contact Cash T", "REASSESSED": "Cash T (reassessed)", "RECORDS": "Cash T (with records)"}
-REFRESH_DAYS = 90   # augmentation older than this at assignment gets a refresh flag (SME to confirm)
+REFRESH_DAYS = 30   # augmentation data is refreshed every 30 days, on demand, or when an account event posts (event-driven)
 # BLS CE major expenditure categories; Form 4822 / interview amounts must use these keys to replace the BLS share.
 PLE_CATEGORIES = ("Food", "Housing", "Apparel and services", "Transportation", "Healthcare", "Entertainment",
                   "Personal care", "Education", "Cash contributions", "Other")
@@ -77,9 +92,18 @@ def ple_bls(year, region, hh):
     amount = round(base * ratio)
     detail = {"bls_year": use, "household_size_column": min(max(hh, 1), 5), "size_spending_less_insurance_pensions": base,
               "region": region, "regional_ratio": round(ratio, 4), "estimate": amount, "source": t["source"], "method": data["method"],
-              # Share of the PLE base by PLE_CATEGORIES, from the same BLS tables (load per year; SME to confirm).
-              "category_shares": t.get("category_shares")}
+              "category_shares": category_shares(data, t, min(max(hh, 1), 5))}
     return amount, detail, notes
+
+
+def category_shares(data, t, col):
+    """Each living-expense category's share of the BLS estimate for the household size: its BLS rows (category_map) over the sum
+    of all categories (personal insurance and pensions are already left out). None if the year has no category data."""
+    cats = (t.get("categories_by_size") or {}).get(str(col))
+    if not cats:
+        return None
+    tot = sum(cats.values())
+    return {k: round(sum(cats[r] for r in rows) / tot, 4) for k, rows in data["category_map"].items()}
 
 
 def ple_apply(A, stated, ple_amt, ple_detail, hh, region, confirm):
@@ -114,7 +138,7 @@ def ple_apply(A, stated, ple_amt, ple_detail, hh, region, confirm):
             # Cannot split the BLS estimate by category: keep it whole and show the stated amounts as a memo, not in the T.
             A("Personal living expenses (estimate)", bls_desc, ple_amt, "BLS_ESTIMATE", CITE_PLE)
             why = (f"categories not in the BLS list: {', '.join(unknown)}" if unknown
-                   else f"BLS category shares for {ple_detail['bls_year']} are not loaded in reference/bls_ces_ple.json")
+                   else f"BLS category data for {ple_detail['bls_year']} is not loaded in reference/bls_ces_ple.json")
             confirm.append(f"Taxpayer-stated living expenses ({stated_total:,} for {len(cats)} categories, {ref}) are shown as a memo only and "
                            f"the full BLS estimate stays in the T: {why}. Get a complete Form 4822 or load the shares.")
             out.update(method="BLS_ESTIMATE_STATED_MEMO", in_t=ple_amt, memo=cats)
@@ -176,6 +200,11 @@ def material(sources, applications):
     return gap >= MATERIAL_DOLLARS and sources > 0 and gap >= MATERIAL_PCT * sources
 
 
+def severity(base, excess):
+    """HIGH if the excess passes the materiality test against the base, MEDIUM if there is any excess, INFO if none."""
+    return "HIGH" if material(base, base + excess) else ("MEDIUM" if excess > 0 else "INFO")
+
+
 def cash_t_1040(p, compare_cfs=False, stage="PRE_CONTACT"):
     lines, tp, ret = p["return"]["lines"], p["taxpayer"], p["return"]
     year = int(ret["tax_period"][:4])
@@ -211,14 +240,27 @@ def cash_t_1040(p, compare_cfs=False, stage="PRE_CONTACT"):
     biz_irp = sum(r["amount"] for r in irp if r["form"] in ("1099-K", "1099-NEC", "1099-MISC"))
     gross = amt(lines, "SCH_C", "1")
     if biz_irp > gross:
-        findings.append({"code": "IRP_EXCEEDS_RECEIPTS", "severity": "HIGH", "title": "Information returns exceed Schedule C gross receipts",
-                         "detail": f"Forms 1099-K/NEC/MISC total {biz_irp:,}; Schedule C line 1 reports {gross:,}.",
-                         "amount": biz_irp - gross, "citation": CITE_PROBES})
+        S("Information-return income not on the return", "Forms 1099-K/NEC/MISC in excess of Schedule C line 1", biz_irp - gross,
+          "IRP", "1099-K/NEC/MISC less SCH_C 1")
+        findings.append({"code": "IRP_EXCEEDS_RECEIPTS", "severity": severity(gross, biz_irp - gross),
+                         "title": "Information returns exceed Schedule C gross receipts",
+                         "detail": f"Forms 1099-K/NEC/MISC total {biz_irp:,}; Schedule C line 1 reports {gross:,}. The excess is added to sources. "
+                                   "Confirm 1099-K gross amounts (refunds, chargebacks, sales tax) before relying on it.",
+                         "amount": biz_irp - gross, "citation": CITE_IRP})
     elif biz_irp:
         findings.append({"code": "IRP_WITHIN_RECEIPTS", "severity": "INFO", "title": "Information returns are within reported gross receipts",
                          "detail": f"Forms 1099-K/NEC/MISC total {biz_irp:,} against Schedule C line 1 of {gross:,}; "
                                    f"{gross - biz_irp:,} of receipts has no information return (cash, checks or unreported payers).",
-                         "amount": gross - biz_irp, "citation": CITE_PROBES})
+                         "amount": gross - biz_irp, "citation": CITE_IRP})
+    inv_irp = sum(r["amount"] for r in irp if (r["form"], r.get("box")) in (("1099-INT", "1"), ("1099-DIV", "1a")))
+    inv_ret = amt(lines, "1040", "2a") + amt(lines, "1040", "2b") + amt(lines, "1040", "3b")
+    if inv_irp > inv_ret:
+        S("Information-return income not on the return", "Forms 1099-INT/DIV in excess of Form 1040 lines 2a, 2b, 3b", inv_irp - inv_ret,
+          "IRP", "1099-INT/DIV less 1040 2a, 2b, 3b")
+        findings.append({"code": "IRP_EXCEEDS_INVESTMENT_INCOME", "severity": severity(max(inv_ret, 1), inv_irp - inv_ret),
+                         "title": "Interest and dividend information returns exceed the amounts reported",
+                         "detail": f"Forms 1099-INT/DIV total {inv_irp:,}; Form 1040 lines 2a, 2b and 3b report {inv_ret:,}. The excess is added to sources.",
+                         "amount": inv_irp - inv_ret, "citation": CITE_IRP})
     mort = sum(r["amount"] for r in irp if r["form"] == "1098")
     housing_stated = ple_used["method"] != "BLS_ESTIMATE_STATED_MEMO" and any(
         c["category"] == "Housing" for c in (iv.get("ple_stated") or {}).get("categories", []))
@@ -276,18 +318,18 @@ def cash_t_1040(p, compare_cfs=False, stage="PRE_CONTACT"):
             confirm.append("No deposits summary in the records; run the bank deposits analysis skill or enter records.deposits.")
         if net is not None:
             findings.append({"code": "DEPOSITS_EXCEED_REPORTED" if gap > 0 else "DEPOSITS_WITHIN_REPORTED",
-                             "severity": ("HIGH" if gap >= MATERIAL_DOLLARS else "MEDIUM") if gap > 0 else "INFO",
+                             "severity": severity(reported, gap),
                              "title": "Net deposits exceed reported receipts" if gap > 0 else "Net deposits are within reported receipts",
                              "detail": f"Net deposits {net:,} against {reported:,} reported; difference {gap:,}. Source: {src_note}.",
-                             "amount": gap, "citation": CITE_PROBES})
+                             "amount": gap, "citation": CITE_BANK})
 
     s, a = sum(x["amount"] for x in src), sum(x["amount"] for x in app)
     is_mat = material(s, a)
     findings.insert(0, {"code": "CASH_T_MATERIAL_IMBALANCE" if is_mat else ("CASH_T_IMBALANCE_BELOW_THRESHOLD" if a > s else "CASH_T_BALANCES"),
-                        "severity": "HIGH" if is_mat else "INFO",
+                        "severity": "HIGH" if is_mat else ("MEDIUM" if a > s else "INFO"),
                         "title": STAGE_TITLE[stage] + (": applications exceed sources" if a > s else " balances"),
                         "detail": f"Sources {s:,}; applications {a:,}; difference {a - s:,} ({(a - s) / s:.0%} of sources)." if s else "No sources found.",
-                        "amount": a - s, "citation": CITE_PROBES})
+                        "amount": a - s, "citation": cite_t(stage)})
     if is_mat:
         hints += [{"code": "CASH_T_MATERIAL_IMBALANCE", "item": "BANK_STATEMENTS_ALL_ACCOUNTS"},
                   {"code": "CASH_T_MATERIAL_IMBALANCE", "item": "LOAN_AND_ASSET_RECORDS"}]
@@ -297,7 +339,9 @@ def cash_t_1040(p, compare_cfs=False, stage="PRE_CONTACT"):
         confirm.append("Living expenses (all or in part) are a BLS estimate (all-income averages for the household size and region), not an "
                        "allowance and not proof of spending. Statistical data cannot be used to increase income to the national average "
                        "(IRM 4.10.4.5.1.3). SME to confirm the method in reference/bls_ces_ple.json.")
-    confirm.append(f"Materiality rule: applications exceed sources by at least ${MATERIAL_DOLLARS:,} and {MATERIAL_PCT:.0%} of sources (SME to confirm).")
+    confirm.append(f"Materiality (bench rule, SME to confirm): an excess of at least ${MATERIAL_DOLLARS:,} and {MATERIAL_PCT:.0%} of the base. "
+                   "The IRM sets no dollar threshold: IRM 4.10.4.2.3.1(2) weighs the size of the imbalance, results over several years, "
+                   "ratios and industry figures, and the imbalance relative to the tax liability.")
     wp = {"view": "T_ACCOUNT", "stage": stage, "sources": src, "applications": app, "total_sources": s, "total_applications": a,
           "difference": a - s, "material": is_mat, "household_size": hh, "region": region, "ple_estimate": ple_detail,
           "ple_used": ple_used}
@@ -308,7 +352,8 @@ def cash_t_1040(p, compare_cfs=False, stage="PRE_CONTACT"):
             "gate_7602e_recorded": p.get("gate_7602e"), "citation": CITE_7602E,
             "note": "Listed for the examiner's determination. The skill does not decide whether a reasonable indication exists."}
         if p.get("gate_7602e") is None:
-            confirm.append("IRC 7602(e) determination not recorded. Document it before any formal indirect method.")
+            confirm.append("The T-account is a screening tool and does not itself trigger IRC 7602(e) (IRM 4.10.4.2.3.1(7)). Before any "
+                           "formal indirect method (IRM 4.10.4.5), document the reasonable indication of unreported income; none is recorded.")
     if compare_cfs:
         cmp_ = cfs_comparison(p, hh, year)
         cmp_["bls_estimate_annual"] = ple_amt
@@ -438,31 +483,41 @@ def resolve_stage(p, stage=None):
     return stage
 
 
-def package_info(p, stage, confirm):
-    """Who prepared this version and how current the augmentation data is."""
-    from datetime import date
+def package_info(p, stage, confirm, as_of=None):
+    """Who prepared this version and how current the augmentation data is. Data is refreshed every REFRESH_DAYS, on demand,
+    or when an account event posts (the case subscribes to account events); a later event means a refresh is pending."""
+    from datetime import date, timedelta
     aug = p.get("augmentation") or {}
-    as_of = aug.get("data_as_of")
+    pulled = aug.get("data_as_of")
+    run_date = date.fromisoformat(as_of) if as_of else date.today()
     assigned = (p.get("case") or {}).get("assigned_date") or (p.get("case") or {}).get("opened_date")
     info = {"prepared_by": "SYSTEM" if stage == "PRE_CONTACT" else "SYSTEM_WITH_TAXPAYER_FACTS",
             "review_status": aug.get("review_status", "PENDING_EXAMINER_REVIEW"),
-            "data_as_of": as_of, "case_assigned": assigned, "sources": aug.get("sources", [])}
-    if not as_of:
+            "data_as_of": pulled, "run_date": run_date.isoformat(), "case_assigned": assigned, "sources": aug.get("sources", [])}
+    if not pulled:
         confirm.insert(0, "Augmentation date (data_as_of) is not in the packet; confirm the information returns are current.")
-    elif assigned:
-        age = (date.fromisoformat(assigned) - date.fromisoformat(as_of)).days
-        info["data_age_days_at_assignment"] = age
+    else:
+        age = (run_date - date.fromisoformat(pulled)).days
+        info.update(data_age_days=age, refresh_due=(date.fromisoformat(pulled) + timedelta(days=REFRESH_DAYS)).isoformat())
+        pending = [e for e in aug.get("account_events", []) if e.get("date", "") > pulled]
+        info["events_since_refresh"] = pending
+        if pending:
+            confirm.insert(0, f"{len(pending)} account event(s) posted after the data was pulled on {pulled} "
+                              f"({'; '.join(e.get('type', 'event') + ' ' + e['date'] for e in pending)}); refresh before relying on it.")
         if age > REFRESH_DAYS:
-            confirm.insert(0, f"Augmentation data is {age} days old at assignment (over {REFRESH_DAYS}); refresh information returns before relying on it.")
+            confirm.insert(0, f"Augmentation data is {age} days old (pulled {pulled}); it is refreshed every {REFRESH_DAYS} days or on demand. "
+                              "Refresh before relying on it.")
     if stage == "PRE_CONTACT":
-        confirm.insert(0, "System-prepared at case assignment. The examiner reviews, adopts or revises, and documents the probe.")
+        confirm.insert(0, "System-prepared at case assignment. The examiner reviews, adopts or revises, and keeps the original and any "
+                          "modified version in the workpapers (IRM 4.10.4.2.3.1(10)).")
     return info
 
 
-def run(case_dir, stage=None, compare_cfs=None, bank_deposits=None):
+def run(case_dir, stage=None, compare_cfs=None, bank_deposits=None, as_of=None):
     """stage: None = the furthest stage the inputs support; or PRE_CONTACT, REASSESSED, RECORDS (PRELIMINARY = PRE_CONTACT).
     compare_cfs: True/False shows or hides the Collection Financial Standards comparison; None = packet case.show_cfs_comparison.
-    bank_deposits: the bank-deposits-analysis result (dict or path to its JSON) for the RECORDS stage."""
+    bank_deposits: the bank-deposits-analysis result (dict or path to its JSON) for the RECORDS stage.
+    as_of: run date (YYYY-MM-DD) for the data-freshness check; default today."""
     p = json.loads((Path(case_dir) / "packet.json").read_text())
     if bank_deposits is not None:
         bd = bank_deposits if isinstance(bank_deposits, dict) else json.loads(Path(bank_deposits).read_text())
@@ -477,13 +532,13 @@ def run(case_dir, stage=None, compare_cfs=None, bank_deposits=None):
         wp, findings, confirm, hints = cash_t_1120(p)
     else:
         raise ValueError(f"Form {form} not supported yet")
-    package = package_info(p, stage, confirm)
+    package = package_info(p, stage, confirm, as_of)
     return {"skill": "preliminary-cash-t", "case_id": p["case_id"], "org": p.get("case", {}).get("org"), "form": form,
             "tax_period": p["return"]["tax_period"], "status": "COMPLETE", "stage": stage, "package": package,
             "summary": findings[0]["title"] if findings else "No findings",
             "findings": findings, "workpaper": wp, "items_to_confirm": confirm, "idr_hints": hints,
-            "citations": [CITE_PRECONTACT, CITE_PROBES] + ([CITE_PLE] if form == "1040" else [])
-                         + ([CITE_7602E] if stage == "RECORDS" else [])}
+            "citations": [CITE_PRECONTACT, CITE_PROBES] + ([CITE_FSA, CITE_PLE] if form == "1040" else [])
+                         + ([CITE_BANK, CITE_7602E] if stage == "RECORDS" and form == "1040" else [])}
 
 
 def stages_available(case_dir, bank_deposits=None):
@@ -497,14 +552,15 @@ if __name__ == "__main__":
     args = sys.argv[1:]
     case_dir, cfs = args[0], (True if "--compare-cfs" in args else None)
     bd = args[args.index("--bank-deposits") + 1] if "--bank-deposits" in args else None
+    asof = args[args.index("--as-of") + 1] if "--as-of" in args else None
     if "--all-stages" in args:   # one file per stage the inputs support, e.g. at assignment and after each pass
         for st in stages_available(case_dir, bd):
             f = Path(case_dir) / f"cash_t_{st}.json"
-            f.write_text(json.dumps(run(case_dir, st, cfs, bd), indent=2))
+            f.write_text(json.dumps(run(case_dir, st, cfs, bd, asof), indent=2))
             print(f)
     else:
         st = "PRE_CONTACT" if "--preliminary" in args else (args[args.index("--stage") + 1] if "--stage" in args else None)
-        out = run(case_dir, st, cfs, bd)
+        out = run(case_dir, st, cfs, bd, asof)
         if "--out" in args:
             Path(args[args.index("--out") + 1]).write_text(json.dumps(out, indent=2))
         else:

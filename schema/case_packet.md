@@ -11,7 +11,8 @@ The one input every skill reads. Fields a skill does not need may be left out.
 | `case.assigned_date` | Date the case was assigned (YYYY-MM-DD); the Cash T compares it with `augmentation.data_as_of`. Falls back to `case.opened_date` |
 | `case.show_cfs_comparison` | `true` to show the Collection Financial Standards next to the BLS living-expense estimate in the Cash T (comparison only); default `false` |
 | `case.classification_issues[]` | `{form, line, label}`: the classification check sheet issues (LUQ starting point) |
-| `augmentation` | `{data_as_of, review_status, sources[]}`: when the pre-contact data was pulled, its review status (`PENDING_EXAMINER_REVIEW` until the examiner adopts it), and what was pulled |
+| `augmentation` | `{data_as_of, review_status, sources[], account_events[]}`: when the pre-contact data was last pulled, its review status (`PENDING_EXAMINER_REVIEW` until the examiner adopts it), and what was pulled. Data is refreshed every 30 days, on demand, or when an account event posts |
+| `augmentation.account_events[]` | `{date, type}`: events on the taxpayer's account that the case subscribes to (an information return or amended return posting, for example). An event dated after `data_as_of` means a refresh is pending |
 | `taxpayer` | `name, tin_token, entity_type (INDIVIDUAL / C_CORP / S_CORP / PARTNERSHIP), filing_status, household_size, city, county, state, business, representative`; for the optional standards comparison: `vehicles`, `vehicle_loans`, `persons_65_and_over` |
 | `return.form`, `return.tax_period` | `1040` or `1120`; YYYYMM |
 | `return.lines[]` | `{form, line, sub_id, desc, amount}` in canonical e-file form/line terms (`1040`, `SCH_1`, `SCH_B`, `SCH_C`, `SCH_SE`, `1120`, `SCH_L` with sub_id `BOY`/`EOY`, `SCH_M-1`, `SCH_M-2`, `SCH_M-3` with an `m3` object holding `book, temporary, permanent, tax`) |

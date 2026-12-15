@@ -9,15 +9,15 @@ Use when an examiner (or a workflow) needs the minimum income probes for a case:
 
 ## What it produces
 
-**Form 1040** (IRM 4.10.2.3.2, individual business and nonbusiness returns)
+**Form 1040** (IRM 4.10.2.3.2 before contact; IRM 4.10.4.2.3.1, financial status analysis, throughout)
 - Preliminary T-account: sources of funds (wages, interest and dividends, Schedule C gross receipts, Schedule E rents, gross retirement and Social Security amounts, Form 8949 proceeds) against applications (Schedule C and E expenses paid excluding depreciation, estimated tax, withholding, and an estimate of personal living expenses).
 - Personal living expenses are **estimated** from BLS Consumer Expenditure Survey data for the household size and Census region (IRM 4.10.4.2.3.1(3)). They are an estimate, never an allowance.
 - Optional, only when the examiner asks: the IRS Collection Financial Standards for the same household (national standards, out-of-pocket health care, county housing and utilities, vehicle costs), annualized and shown next to the BLS estimate for comparison. They are not used in the Cash T totals.
 - Information-return comparison: Forms 1099-K/NEC/MISC against Schedule C line 1.
 - Three stages, each kept as its own version:
-  - **PRE_CONTACT**: return and augmentation data only (information returns, related-return search). Packaged at case assignment, marked system-prepared and pending examiner review, with a refresh flag if the augmentation data is more than 90 days old.
-  - **REASSESSED**: interview facts (nontaxable sources, asset purchases, cash on hand) as lines with basis INTERVIEW. Living expenses the taxpayer states (Form 4822 or interview) replace the BLS estimate: in full if every category is accounted for, otherwise category by category with BLS kept for the rest (needs the BLS category shares; until they are loaded, stated amounts are shown as a memo and the full BLS estimate stays).
-  - **RECORDS**: increases or decreases in bank balances (stated statement balances only) and the net deposits comparison, from the bank deposits analysis result or from `records` entered in the packet. Lists the findings that could support a reasonable indication under IRC 7602(e); the examiner decides.
+  - **PRE_CONTACT**: return and augmentation data only (information returns, related-return search). Packaged at case assignment, marked system-prepared and pending examiner review. Information-return income not on the return is added to sources (IRM 4.10.4.2.3.1(6)). Data is refreshed every 30 days, on demand, or when an account event posts; a flag is raised when it is more than 30 days old on the run date or an account event postdates it.
+  - **REASSESSED**: interview facts (nontaxable sources, asset purchases, cash on hand) as lines with basis INTERVIEW. Living expenses the taxpayer states (Form 4822 or interview) replace the BLS estimate: in full if every category is accounted for, otherwise category by category with BLS kept for the rest, using the BLS major-category means for the household size (a category not on the list is shown as a memo and the full BLS estimate stays).
+  - **RECORDS**: increases or decreases in bank balances (stated statement balances only) and the net deposits comparison, from the bank deposits analysis result or from `records` entered in the packet. The deposits comparison cites IRM 4.10.4.2.3.7. Lists the findings that could support a reasonable indication for a formal indirect method (IRM 4.10.4.2.3.1(7), (11); IRM 4.10.4.5.1); the examiner decides.
 
 **Form 1120** (IRM 4.10.2.3.2, corporations)
 - Balance sheet analysis: Schedule L must balance; sources and uses of funds (net income per books, book depreciation, changes in Schedule L lines, Schedule M-2 distributions) must reconcile to the change in cash; retained earnings must roll forward.
@@ -38,7 +38,8 @@ Use when an examiner (or a workflow) needs the minimum income probes for a case:
                "lines": [{"form": "SCH_C", "line": "1", "sub_id": "", "desc": "Gross receipts", "amount": 72400}]},
     "information_returns": [{"form": "1099-K", "payer": "...", "box": "1a", "amount": 61900}],
     "owners": [{"name": "...", "tin_token": "...", "pct": 100}],
-    "augmentation": {"data_as_of": "2026-10-28", "review_status": "PENDING_EXAMINER_REVIEW", "sources": ["..."]},
+    "augmentation": {"data_as_of": "2026-10-28", "review_status": "PENDING_EXAMINER_REVIEW", "sources": ["..."],
+                     "account_events": [{"date": "2026-11-10", "type": "Amended return posted"}]},
     "interview": {"date": "...", "cash_on_hand_begin": 300, "cash_on_hand_end": 300,
                   "asset_purchases": [{"description": "...", "amount": 6000}], "nontaxable_sources": [],
                   "ple_stated": {"source": "FORM_4822", "date": "...", "complete": true,
@@ -48,15 +49,15 @@ Use when an examiner (or a workflow) needs the minimum income probes for a case:
    ```
    Living-expense categories: Food, Housing, Apparel and services, Transportation, Healthcare, Entertainment, Personal care, Education, Cash contributions, Other. `case.assigned_date` (else `opened_date`) is compared with `augmentation.data_as_of`.
    Form codes: `1040`, `SCH_B`, `SCH_C`, `SCH_E`, `F8949`, `1120`, `SCH_L` (sub_id `BOY` or `EOY`), `SCH_M-1`, `SCH_M-2`, `SCH_M-3` (with an `m3` object of book, temporary, permanent, tax). Tax period is YYYYMM.
-4. Save the script below as `cash_t.py` and run it: `python cash_t.py <case_dir> --all-stages` writes `cash_t_<STAGE>.json` for each stage the inputs support; `--stage PRE_CONTACT|REASSESSED|RECORDS` runs one (`--preliminary` = PRE_CONTACT). Pass `--bank-deposits <file.json>` if a bank deposits analysis result is available. Add `--compare-cfs` only if the examiner asked for the comparison.
+4. Save the script below as `cash_t.py` and run it: `python cash_t.py <case_dir> --all-stages` writes `cash_t_<STAGE>.json` for each stage the inputs support; `--stage PRE_CONTACT|REASSESSED|RECORDS` runs one (`--preliminary` = PRE_CONTACT). Pass `--bank-deposits <file.json>` if a bank deposits analysis result is available, and `--as-of YYYY-MM-DD` to check data freshness as of another date (default today). Add `--compare-cfs` only if the examiner asked for the comparison.
 5. Report the result: the headline finding, each stage as a T-account (sources on the left, applications on the right, totals and the excess of applications over sources), each finding with its citation, and the items to confirm. Show tax periods as YYYYMM. Keep the stages separate. If the comparison was asked for, show it as a separate table labeled "for comparison only".
 
 ## Rules
 
-- A Cash T is a minimum income probe, not a formal indirect method. A material imbalance is an indication to develop at the interview, never proof of unreported income. A formal method needs a documented reasonable indication first (IRC 7602(e)).
+- A Cash T (the IRM's T-account) is a minimum income probe and a screening tool, not a formal indirect method, and does not itself trigger IRC 7602(e) (IRM 4.10.4.2.3.1(7)). A material imbalance is an indication to develop, never proof of unreported income. A formal method needs a documented reasonable indication first (IRM 4.10.4.5.1).
 - Personal living expenses are a BLS estimate (all-income averages for the household size and region) until the taxpayer states them. Stated amounts, and actual amounts disclosed on the return (for example Schedule A mortgage interest), replace the BLS share (IRM 4.10.4.2.3.1(3)). A stated amount well below BLS is a point to develop, not a reason to substitute the BLS figure. Statistical data cannot be used to increase income to the national average (IRM 4.10.4.5.1.3), and income reconstructed only from BLS data shifts the burden of proof (IRC 7491(b)).
 - The Collection Financial Standards measure ability to pay; collection allows them, exam does not. Show them only as a comparison, and say so.
-- Materiality (SME to confirm): applications exceed sources by at least $10,000 and 10% of sources.
+- Materiality (bench rule, SME to confirm): an excess of at least $10,000 and 10% of the base. HIGH = material or does not tie, MEDIUM = an exception below that, INFO = none. The IRM sets no dollar threshold; IRM 4.10.4.2.3.1(2) weighs size, several years, ratios and the imbalance relative to the tax liability.
 - The pre-contact version is a system-prepared draft: the examiner reviews, adopts or revises, and documents it.
 - Bank balance changes use only balances stated on the statement: a transaction extract may not hold every withdrawal.
 - The examiner decides what the result means, including whether there is a reasonable indication under IRC 7602(e); the skill only computes and flags.
