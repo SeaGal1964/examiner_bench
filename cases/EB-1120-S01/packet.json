@@ -403,6 +403,204 @@
       "name": "Dale M. Corrigan"
     }
   ],
+  "filing_history": {
+    "source": "IDRS/CFOL and return transcripts (synthetic)",
+    "as_of": "2026-10-12",
+    "returns": [
+      {
+        "form": "1120",
+        "tax_period": "202212",
+        "status": "FILED",
+        "filed": "2023-04-14",
+        "due": "2023-04-18",
+        "ased": "2026-04-18",
+        "lines": [
+          {
+            "form": "1120",
+            "line": "1a",
+            "sub_id": "",
+            "desc": "Gross receipts or sales",
+            "amount": 3410000
+          },
+          {
+            "form": "1120",
+            "line": "2",
+            "sub_id": "",
+            "desc": "Cost of goods sold",
+            "amount": 2080000
+          },
+          {
+            "form": "1120",
+            "line": "3",
+            "sub_id": "",
+            "desc": "Gross profit",
+            "amount": 1330000
+          },
+          {
+            "form": "1120",
+            "line": "12",
+            "sub_id": "",
+            "desc": "Compensation of officers",
+            "amount": 210000
+          },
+          {
+            "form": "1120",
+            "line": "13",
+            "sub_id": "",
+            "desc": "Salaries and wages",
+            "amount": 380000
+          },
+          {
+            "form": "1120",
+            "line": "16",
+            "sub_id": "",
+            "desc": "Rents",
+            "amount": 96000
+          },
+          {
+            "form": "1120",
+            "line": "17",
+            "sub_id": "",
+            "desc": "Taxes and licenses",
+            "amount": 52000
+          },
+          {
+            "form": "1120",
+            "line": "18",
+            "sub_id": "",
+            "desc": "Interest",
+            "amount": 29000
+          },
+          {
+            "form": "1120",
+            "line": "20",
+            "sub_id": "",
+            "desc": "Depreciation",
+            "amount": 81000
+          },
+          {
+            "form": "1120",
+            "line": "22",
+            "sub_id": "",
+            "desc": "Advertising",
+            "amount": 19000
+          },
+          {
+            "form": "1120",
+            "line": "26",
+            "sub_id": "",
+            "desc": "Other deductions",
+            "amount": 198000
+          },
+          {
+            "form": "1120",
+            "line": "27",
+            "sub_id": "",
+            "desc": "Total deductions",
+            "amount": 1065000
+          },
+          {
+            "form": "1120",
+            "line": "28",
+            "sub_id": "",
+            "desc": "Taxable income before NOL and special deductions",
+            "amount": 265000
+          },
+          {
+            "form": "1120",
+            "line": "30",
+            "sub_id": "",
+            "desc": "Taxable income",
+            "amount": 265000
+          },
+          {
+            "form": "1120",
+            "line": "31",
+            "sub_id": "",
+            "desc": "Total tax",
+            "amount": 55650
+          }
+        ]
+      },
+      {
+        "form": "1120",
+        "tax_period": "202412",
+        "status": "NOT_FILED",
+        "filed": null,
+        "due": "2025-10-15",
+        "ased": null
+      },
+      {
+        "form": "1040",
+        "tax_period": "202312",
+        "status": "FILED",
+        "filed": "2024-04-09",
+        "due": "2024-04-15",
+        "ased": "2027-04-15",
+        "tin_token": "TK710101",
+        "name": "Dale M. Corrigan"
+      },
+      {
+        "form": "941",
+        "tax_period": "202303",
+        "status": "FILED",
+        "filed": "2023-04-28",
+        "due": "2023-05-01",
+        "ased": null
+      },
+      {
+        "form": "941",
+        "tax_period": "202306",
+        "status": "FILED",
+        "filed": "2023-07-27",
+        "due": "2023-07-31",
+        "ased": null
+      },
+      {
+        "form": "941",
+        "tax_period": "202309",
+        "status": "NOT_FILED",
+        "filed": null,
+        "due": "2023-10-31",
+        "ased": null
+      },
+      {
+        "form": "941",
+        "tax_period": "202312",
+        "status": "FILED",
+        "filed": "2024-01-29",
+        "due": "2024-01-31",
+        "ased": null
+      },
+      {
+        "form": "940",
+        "tax_period": "202312",
+        "status": "FILED",
+        "filed": "2024-01-29",
+        "due": "2024-01-31",
+        "ased": null
+      }
+    ],
+    "filing_requirements": [
+      {
+        "form": "941",
+        "frequency": "QUARTERLY"
+      },
+      {
+        "form": "940",
+        "frequency": "ANNUAL"
+      }
+    ],
+    "payer_filings": [
+      {
+        "form": "W-2",
+        "tax_period": "202312",
+        "count": 14,
+        "amount": 630000
+      }
+    ],
+    "employee_count": 14
+  },
   "gate_7602e": null,
   "uploads": [
     {

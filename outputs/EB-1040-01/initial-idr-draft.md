@@ -10,7 +10,7 @@
 | S2 Initial screening: other IRS units, consecutive and repetitive audits | PARTLY_DONE | No prior audits on file. Check IDRS/CFOL for other IRS units working the taxpayer. | IRM 4.10.2.2.4; IRM 4.10.2.2.5; IRM 4.10.2.13 |
 | S3 In-depth pre-contact analysis: large, unusual or questionable items | DONE | Classification issues: Schedule C line 1 Gross receipts; Schedule C line 27a Other expenses | IRM 4.10.2.3; IRM 4.10.2.3.1 |
 | S4 Pre-contact minimum income probes | DONE | Pre-contact Cash T: applications exceed sources (preliminary-cash-t) | IRM 4.10.2.3.2 |
-| S5 Required filing checks and comparative analysis | TO_DO | Verify prior, subsequent and related returns on IDRS/CFOL; not in the packet. | IRM 4.10.2.3.3; IRM 4.10.5.3.1 |
+| S5 Required filing checks and comparative analysis | DONE | 3 prior or subsequent year(s) required: 202212 DONE, 202412 DONE, 202512 DONE (required-filing-checks) | IRM 4.10.2.3.3; IRM 4.10.5.3.1 |
 | S6 Evaluate audit potential, including collectibility | EXAMINER |  | IRM 4.10.2.4; IRM 4.10.2.4.1 |
 | S7 Pre-contact planning: scope and related returns | PARTLY_DONE | Related returns: none identified | IRM 4.10.2.7.1; IRM 4.10.2.7.1.2; IRM 4.10.2.7.1.5 |
 | S8 Initial contact by mail with an approved letter | TO_DO | Letter 2205 or 2205-A (field initial contact) by mail, with Publication 1 and Notice 609 to the taxpayer | IRM 4.10.2.8; IRM 4.10.2.8.1; IRM 4.10.2.8.1.1; IRM 4.10.2.8.1.2 |

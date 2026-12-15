@@ -95,6 +95,14 @@ def evaluate(done_by, ctx):
             if "finding_prefix" in done_by:
                 f = [x for x in r.get("findings", []) if x["code"].startswith(done_by["finding_prefix"])]
                 ok, ev = bool(f), ("; ".join(x["title"] for x in f) + f" ({done_by['skill']})") if f else "No information-return comparison in the result."
+            if "section" in done_by:
+                sec = wp.get(done_by["section"])
+                if sec is None:
+                    ok, ev = False, f"No {done_by['section']} section in the {done_by['skill']} result."
+                else:
+                    st_map = {"DONE": "DONE", "NOT_APPLICABLE": "NOT_APPLICABLE", "NEEDS_EXAMINER": "NEEDS_EXAMINER", "OPEN": "OPEN"}
+                    parts.append((st_map.get(sec["status"], "OPEN"), sec["summary"] + f" ({done_by['skill']})"))
+                    ok = None
             if "workpaper_key" in done_by:
                 ok = done_by["workpaper_key"] in wp
                 v = wp.get(done_by["workpaper_key"])
@@ -102,7 +110,8 @@ def evaluate(done_by, ctx):
                     ev = (", ".join(f"{o.get('name')} ({o.get('pct')}%)" for o in v) or "none over 20%") + f" ({done_by['skill']})"
                 elif ok and isinstance(v, dict):
                     ev = ", ".join(f"{k} {val}" for k, val in v.items()) + f" ({done_by['skill']})"
-            parts.append(("DONE" if ok else "OPEN", ev))
+            if ok is not None:
+                parts.append(("DONE" if ok else "OPEN", ev))
     if "idr_step" in done_by:
         s = idr.get(done_by["idr_step"])
         if s is None:

@@ -6,12 +6,12 @@
   "tax_period": "202312",
   "idr_hints": [],
   "status": "INCOMPLETE",
-  "summary": "0 of 10 pre-contact steps done; 6 for the examiner; 3 open; 1 needs approval (SB/SE pre-contact responsibilities)",
+  "summary": "0 of 10 pre-contact steps done; 7 for the examiner; 2 open; 1 needs approval (SB/SE pre-contact responsibilities)",
   "findings": [
     {
       "code": "PACKAGE_STATUS",
       "severity": "INFO",
-      "title": "0 of 10 pre-contact steps done; 6 for the examiner; 3 open; 1 needs approval (SB/SE pre-contact responsibilities)",
+      "title": "0 of 10 pre-contact steps done; 7 for the examiner; 2 open; 1 needs approval (SB/SE pre-contact responsibilities)",
       "detail": "Playbook playbook_SBSE.json version 2026-12-15.",
       "amount": null,
       "citation": "IRM 4.10.2 (08-28-2025); IRM 4.10.5 (08-28-2025)"
@@ -27,9 +27,9 @@
     {
       "code": "MANDATORY_STEPS_OPEN",
       "severity": "MEDIUM",
-      "title": "3 mandatory step(s) open",
-      "detail": "P4 Large, unusual or questionable items; P5 Pre-contact minimum income probes; P6 Required filing checks and comparative analysis. Open items: P4c, P5j, P6a, P6b, P6c, P6f.",
-      "amount": 3,
+      "title": "2 mandatory step(s) open",
+      "detail": "P4 Large, unusual or questionable items; P5 Pre-contact minimum income probes. Open items: P4c, P5j.",
+      "amount": 2,
       "citation": "IRM 4.10.2.3"
     }
   ],
@@ -50,8 +50,8 @@
     ],
     "counts": {
       "NEEDS_APPROVAL": 1,
-      "OPEN": 3,
-      "NEEDS_EXAMINER": 5,
+      "OPEN": 2,
+      "NEEDS_EXAMINER": 6,
       "PARTLY_DONE": 1
     },
     "checklist": [
@@ -232,56 +232,56 @@
             "item": "Prior, subsequent and known related returns are filed",
             "requirement": "MUST",
             "citation": "IRM 4.10.2.3.3(2); IRM 4.10.5.3(1)",
-            "status": "OPEN",
-            "evidence": "Verify prior, subsequent and related returns on IDRS/CFOL; not in the packet; Skill not built yet (required-filing-checks); do this step manually."
+            "status": "DONE",
+            "evidence": "2 prior or subsequent year(s) required: 202212 DONE, 202412 NOT_FILED (required-filing-checks)."
           },
           {
             "id": "P6b",
             "item": "Comparative analysis of prior and subsequent years, documented (a closed immediate prior year is still reviewed)",
             "requirement": "MUST",
             "citation": "IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1(1)",
-            "status": "OPEN",
-            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+            "status": "DONE",
+            "evidence": "Compared 202312 with 202212: 1 line(s) changed significantly (required-filing-checks)."
           },
           {
             "id": "P6c",
             "item": "All returns within the taxpayer's sphere of influence are filed",
             "requirement": "MUST",
             "citation": "IRM 4.10.5.2.1(1)",
-            "status": "OPEN",
-            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Prior and subsequent income tax returns DONE; Related income tax returns DONE; Employment tax returns DONE; Information returns NEEDS_EXAMINER; Gift, excise and pension returns NEEDS_EXAMINER (required-filing-checks)."
           },
           {
             "id": "P6d",
             "item": "Related and spin-off returns; related-party transactions reported correctly on every affected return",
             "requirement": "MUST",
             "citation": "IRM 4.10.5.4; IRM 4.10.5.4.1",
-            "status": "DONE",
-            "evidence": "Related returns: Dale M. Corrigan Form 1040 (100% shareholder, officer)."
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Dale M. Corrigan Form 1040 FILED; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)). Loans to shareholders of 125,000 (Schedule L line 7): check that Dale M. Corrigan's return reports the transactions consistently (interest, or a constructive dividend) - whipsaw (IRM 4.10.5.4.1(1)). (required-filing-checks); Related returns: Dale M. Corrigan Form 1040 (100% shareholder, officer)."
           },
           {
             "id": "P6e",
             "item": "Employment tax returns considered with the income tax examination",
             "requirement": "SHOULD",
             "citation": "IRM 4.10.5.5; Policy Statement 4-4 (IRM 1.2.1.5.2)",
-            "status": "OPEN",
-            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+            "status": "DONE",
+            "evidence": "Wages on the return 630,000; Forms W-2 630,000 (14 forms); 941 202303 FILED, 941 202306 FILED, 941 202309 NOT_FILED, 941 202312 FILED, 940 202312 FILED (required-filing-checks)."
           },
           {
             "id": "P6f",
             "item": "Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify)",
             "requirement": "MUST",
             "citation": "IRM 4.10.5.6.1(2)",
-            "status": "OPEN",
-            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Expenses that usually need Forms 1099: rents 96,000; Forms 1099 filed: none; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks)."
           },
           {
             "id": "P6g",
             "item": "Health coverage information returns filed where required",
             "requirement": "MUST",
             "citation": "IRM 4.10.5.13(2)",
-            "status": "NEEDS_EXAMINER",
-            "evidence": "Determine whether the employer must file health coverage information returns, and verify."
+            "status": "DONE",
+            "evidence": "14 Forms W-2: fewer than 50 employees even if every one were full time, so not an applicable large employer on its own; confirm it is not part of a larger aggregated group (required-filing-checks)."
           },
           {
             "id": "P6h",
@@ -300,7 +300,7 @@
             "evidence": "Document the filing checks in the case file."
           }
         ],
-        "status": "OPEN",
+        "status": "NEEDS_EXAMINER",
         "evidence": ""
       },
       {
@@ -345,7 +345,7 @@
         "citation": "IRM 4.10.2.8.1; IRM 4.10.2.10.1",
         "reviewed": "irm_steps.json (Nov 2026)",
         "status": "NEEDS_EXAMINER",
-        "evidence": "Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules (initial-idr-builder); Review, approve and send the initial contact letter and Form 4564 drafted by the IDR builder."
+        "evidence": "Drafted 1 IDR(s) with 8 request item(s) for SB/SE rules (initial-idr-builder); Review, approve and send the initial contact letter and Form 4564 drafted by the IDR builder."
       }
     ],
     "later": [
@@ -390,7 +390,7 @@
         "skill": "initial-idr-builder",
         "stage": null,
         "status": "DRAFT",
-        "summary": "Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules",
+        "summary": "Drafted 1 IDR(s) with 8 request item(s) for SB/SE rules",
         "data_as_of": null
       },
       {
@@ -399,6 +399,13 @@
         "status": "COMPLETE",
         "summary": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
         "data_as_of": "2026-10-12"
+      },
+      {
+        "skill": "required-filing-checks",
+        "stage": null,
+        "status": "COMPLETE",
+        "summary": "Required filing checks: 4 exception(s); 0 section(s) open",
+        "data_as_of": null
       }
     ]
   },
@@ -409,12 +416,14 @@
     "P4a Classification issues and review of the whole return: Classification issues: Form 1120 line 26 Other deductions; Schedule L line 7 Loans to shareholders; Review the whole return beyond the classification issues.",
     "P4b Internal sources (IDRS, CFOL, CDE, MeF and others): Research internal sources.",
     "P5i IRP review: Review IRP for the corporation; no information returns are compared by the Cash T for Form 1120.",
-    "P6g Health coverage information returns filed where required: Determine whether the employer must file health coverage information returns, and verify.",
+    "P6c All returns within the taxpayer's sphere of influence are filed: Prior and subsequent income tax returns DONE; Related income tax returns DONE; Employment tax returns DONE; Information returns NEEDS_EXAMINER; Gift, excise and pension returns NEEDS_EXAMINER (required-filing-checks).",
+    "P6d Related and spin-off returns; related-party transactions reported correctly on every affected return: Dale M. Corrigan Form 1040 FILED; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)). Loans to shareholders of 125,000 (Schedule L line 7): check that Dale M. Corrigan's return reports the transactions consistently (interest, or a constructive dividend) - whipsaw (IRM 4.10.5.4.1(1)). (required-filing-checks); Related returns: Dale M. Corrigan Form 1040 (100% shareholder, officer).",
+    "P6f Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify): Expenses that usually need Forms 1099: rents 96,000; Forms 1099 filed: none; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks).",
     "P6i Checks, sources, analysis and conclusions documented: Document the filing checks in the case file.",
     "P7 Evaluate audit potential, including collectibility: Weigh LUQ items, probe results and filing checks against resources; document on Lead Sheet 100-02.",
     "P8 Decide whether to survey the return: Record the decision to examine or survey.",
     "P9 Scope, depth and related returns: Related returns: Dale M. Corrigan Form 1040 (100% shareholder, officer); Set scope and depth.",
-    "P10 Initial contact letter and initial Form 4564: Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules (initial-idr-builder); Review, approve and send the initial contact letter and Form 4564 drafted by the IDR builder."
+    "P10 Initial contact letter and initial Form 4564: Drafted 1 IDR(s) with 8 request item(s) for SB/SE rules (initial-idr-builder); Review, approve and send the initial contact letter and Form 4564 drafted by the IDR builder."
   ],
   "citations": [
     "IRM 4.10.2 (08-28-2025)",

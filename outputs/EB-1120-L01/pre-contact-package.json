@@ -50,6 +50,13 @@
         "status": "COMPLETE",
         "summary": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
         "data_as_of": "2026-09-08"
+      },
+      {
+        "skill": "required-filing-checks",
+        "stage": null,
+        "status": "NEEDS_INPUT",
+        "summary": "No filing history in the packet",
+        "data_as_of": null
       }
     ]
   },

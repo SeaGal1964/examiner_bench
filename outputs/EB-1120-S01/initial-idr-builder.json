@@ -5,7 +5,7 @@
   "form": "1120",
   "tax_period": "202312",
   "status": "DRAFT",
-  "summary": "Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules",
+  "summary": "Drafted 1 IDR(s) with 8 request item(s) for SB/SE rules",
   "findings": [
     {
       "code": "STATUTE_UNDER_12_MONTHS",
@@ -18,7 +18,7 @@
     {
       "code": "IDR_DRAFTED",
       "severity": "INFO",
-      "title": "Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules",
+      "title": "Drafted 1 IDR(s) with 8 request item(s) for SB/SE rules",
       "detail": "Examiner reviews, edits and approves before anything is issued.",
       "amount": null,
       "citation": "IRM 4.10.2.10.1"
@@ -80,8 +80,8 @@
         "id": "S5",
         "step": "Required filing checks and comparative analysis",
         "rule": "Verify prior, subsequent and known related returns are filed; complete and document a comparative analysis.",
-        "status": "TO_DO",
-        "evidence": "Verify prior, subsequent and related returns on IDRS/CFOL; not in the packet.",
+        "status": "DONE",
+        "evidence": "2 prior or subsequent year(s) required: 202212 DONE, 202412 NOT_FILED (required-filing-checks)",
         "citation": "IRM 4.10.2.3.3; IRM 4.10.5.3.1"
       },
       {
@@ -199,6 +199,42 @@
                 "book-to-tax-reconciliation:NONDEDUCTIBLE_NOT_ADDED_BACK"
               ],
               "citation": "IRC 264(a)(1); IRM 4.10.3 (M-1 analysis)"
+            }
+          },
+          {
+            "no": 6,
+            "text": "Each return our records show as not filed (Form 1120 for 202412): a signed copy, or a written explanation of why it was not required.",
+            "internal": {
+              "item_id": "DELINQUENT_RETURNS",
+              "reason": "Required filing checks: a prior or subsequent return is not on the filing history.",
+              "sources": [
+                "required-filing-checks:RETURN_NOT_FILED"
+              ],
+              "citation": "IRM 4.10.5.2.6; IRM 4.10.5.3(1)"
+            }
+          },
+          {
+            "no": 7,
+            "text": "Copies of these employment tax returns (Form 941 for 202309), and the payroll records showing wages paid and taxes deposited for tax year 2023 (202312).",
+            "internal": {
+              "item_id": "EMPLOYMENT_TAX_FILINGS",
+              "reason": "Required filing checks: an employment tax return for the year is not on the filing history.",
+              "sources": [
+                "required-filing-checks:EMPLOYMENT_RETURN_NOT_FILED"
+              ],
+              "citation": "IRM 4.10.5.5; IRM 4.10.5.5.1"
+            }
+          },
+          {
+            "no": 8,
+            "text": "For payments shown on the return (rents of 96,000 on Form 1120 line 16): copies of the Forms 1099 and Form 1096 filed for tax year 2023 (202312); for any payee paid $600 or more without a Form 1099, the payee's name, address and TIN and why no form was filed; and a short description of how the business decides which payments are reported.",
+            "internal": {
+              "item_id": "INFORMATION_RETURN_FILINGS",
+              "reason": "Required filing checks: expenses that usually need Forms 1099, and none on the payer master file.",
+              "sources": [
+                "required-filing-checks:INFORMATION_RETURNS_MAY_BE_REQUIRED"
+              ],
+              "citation": "IRM 4.10.5.6.1(2)"
             }
           }
         ],

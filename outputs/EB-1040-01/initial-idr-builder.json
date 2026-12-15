@@ -80,8 +80,8 @@
         "id": "S5",
         "step": "Required filing checks and comparative analysis",
         "rule": "Verify prior, subsequent and known related returns are filed; complete and document a comparative analysis.",
-        "status": "TO_DO",
-        "evidence": "Verify prior, subsequent and related returns on IDRS/CFOL; not in the packet.",
+        "status": "DONE",
+        "evidence": "3 prior or subsequent year(s) required: 202212 DONE, 202412 DONE, 202512 DONE (required-filing-checks)",
         "citation": "IRM 4.10.2.3.3; IRM 4.10.5.3.1"
       },
       {

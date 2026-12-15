@@ -20,6 +20,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {"preliminary-cash-t": ("scripts/cash_t.py", "run"),
+          "required-filing-checks": ("scripts/filing_checks.py", "run"),
           "bank-deposits-analysis": ("scripts/bdce.py", "run"),
           "book-to-tax-reconciliation": ("scripts/book_to_tax.py", "run"),
           "initial-idr-builder": ("scripts/build_idr.py", "build"),
@@ -72,6 +73,8 @@ def run_case(case, skills, as_of=None, compare_cfs=None):
             res = fn(cdir, odir, as_of)
             p = json.loads((cdir / "packet.json").read_text())
             (odir / "initial-idr-draft.md").write_text(mod.to_markdown(res, p["taxpayer"]["name"], p["taxpayer"]["tin_token"]))
+        elif s == "required-filing-checks":
+            res = fn(cdir, as_of)
         else:
             res = fn(cdir)
         (odir / f"{s}.json").write_text(json.dumps(res, indent=2))

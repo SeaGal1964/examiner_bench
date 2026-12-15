@@ -1,0 +1,320 @@
+{
+  "skill": "required-filing-checks",
+  "case_id": "EB-1040-01",
+  "org": "SBSE",
+  "form": "1040",
+  "tax_period": "202312",
+  "idr_hints": [],
+  "status": "COMPLETE",
+  "summary": "Required filing checks: 1 exception(s); 0 section(s) open",
+  "findings": [
+    {
+      "code": "FILING_CHECKS_SUMMARY",
+      "severity": "INFO",
+      "title": "Required filing checks: 1 exception(s); 0 section(s) open",
+      "detail": "Filing history from IDRS/CFOL and return transcripts (synthetic), as of 2026-10-28; run date 2026-11-24.",
+      "amount": null,
+      "citation": "IRM 4.10.2.3.3; IRM 4.10.5"
+    },
+    {
+      "code": "SIGNIFICANT_CHANGES_BETWEEN_YEARS",
+      "severity": "MEDIUM",
+      "title": "Line items changed significantly between years",
+      "detail": "Schedule C line 22 Supplies: 202212 7,100, 202412 7,600 vs 202312 14,600; Schedule C line 28 Total expenses: 202212 21,100, 202412 22,900 vs 202312 32,000; Schedule C line 31 Net profit: 202412 53,900 vs 202312 40,400.",
+      "amount": 3,
+      "citation": "IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1"
+    }
+  ],
+  "workpaper": {
+    "filing_history_source": "IDRS/CFOL and return transcripts (synthetic)",
+    "filing_history_as_of": "2026-10-28",
+    "run_date": "2026-11-24",
+    "years": {
+      "status": "DONE",
+      "summary": "3 prior or subsequent year(s) required: 202212 DONE, 202412 DONE, 202512 DONE",
+      "years": [
+        {
+          "tax_period": "202112",
+          "relation": "PRIOR",
+          "required": false,
+          "reason": "Immediate prior year, statute closed (ASED 2025-04-18): reviewed in the comparative analysis",
+          "filed": "2022-04-12",
+          "due": "2022-04-18",
+          "ased": "2025-04-18",
+          "has_lines": true,
+          "status": "DONE",
+          "evidence": "Filed 2022-04-12"
+        },
+        {
+          "tax_period": "202212",
+          "relation": "PRIOR",
+          "required": true,
+          "reason": "Immediate prior year, statute closed (ASED 2026-04-18): reviewed in the comparative analysis",
+          "filed": "2023-04-11",
+          "due": "2023-04-18",
+          "ased": "2026-04-18",
+          "has_lines": true,
+          "status": "DONE",
+          "evidence": "Filed 2023-04-11"
+        },
+        {
+          "tax_period": "202412",
+          "relation": "SUBSEQUENT",
+          "required": true,
+          "reason": "Filed",
+          "filed": "2025-04-14",
+          "due": "2025-04-15",
+          "ased": "2028-04-15",
+          "has_lines": true,
+          "status": "DONE",
+          "evidence": "Filed 2025-04-14"
+        },
+        {
+          "tax_period": "202512",
+          "relation": "SUBSEQUENT",
+          "required": true,
+          "reason": "Filed",
+          "filed": "2026-04-10",
+          "due": "2026-04-15",
+          "ased": "2029-04-15",
+          "has_lines": false,
+          "status": "DONE",
+          "evidence": "Filed 2026-04-10"
+        }
+      ],
+      "citation": "IRM 4.10.2.3.3(2); IRM 4.10.5.3(1)"
+    },
+    "comparative_analysis": {
+      "status": "NEEDS_EXAMINER",
+      "citation": "IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1",
+      "summary": "Compared 202312 with 202212, 202412: 3 line(s) changed significantly; no return lines for 202512",
+      "years_compared": [
+        "202212",
+        "202312",
+        "202412"
+      ],
+      "significant_changes": [
+        {
+          "line": "22",
+          "desc": "Supplies",
+          "compared_with": "202212",
+          "other_year": 7100,
+          "current_year": 14600,
+          "change": 7500,
+          "pct": 105.6
+        },
+        {
+          "line": "28",
+          "desc": "Total expenses",
+          "compared_with": "202212",
+          "other_year": 21100,
+          "current_year": 32000,
+          "change": 10900,
+          "pct": 51.7
+        },
+        {
+          "line": "22",
+          "desc": "Supplies",
+          "compared_with": "202412",
+          "other_year": 7600,
+          "current_year": 14600,
+          "change": 7000,
+          "pct": 92.1
+        },
+        {
+          "line": "28",
+          "desc": "Total expenses",
+          "compared_with": "202412",
+          "other_year": 22900,
+          "current_year": 32000,
+          "change": 9100,
+          "pct": 39.7
+        },
+        {
+          "line": "31",
+          "desc": "Net profit",
+          "compared_with": "202412",
+          "other_year": 53900,
+          "current_year": 40400,
+          "change": -13500,
+          "pct": -25.0
+        }
+      ],
+      "lines_in_one_year_only": [],
+      "rule": "Significant: a change of at least $5,000 and 25% (SME to confirm)."
+    },
+    "ratios": {
+      "status": "DONE",
+      "citation": "IRM 4.10.2.3.2 (business ratios: horizontal and vertical analyses); IRM 4.10.5.3.1(3)",
+      "summary": "Vertical analysis (share of gross receipts) for 6 line(s) across 202212, 202312, 202412; horizontal analysis in the comparative analysis",
+      "gross_receipts": {
+        "202212": 64900,
+        "202312": 72400,
+        "202412": 76800
+      },
+      "rows": [
+        {
+          "line": "9",
+          "desc": "Car and truck expenses",
+          "202212": {
+            "amount": 6400,
+            "pct_of_gross": 9.9
+          },
+          "202312": {
+            "amount": 6800,
+            "pct_of_gross": 9.4
+          },
+          "202412": {
+            "amount": 7000,
+            "pct_of_gross": 9.1
+          }
+        },
+        {
+          "line": "13",
+          "desc": "Depreciation",
+          "202212": {
+            "amount": 2800,
+            "pct_of_gross": 4.3
+          },
+          "202312": {
+            "amount": 3200,
+            "pct_of_gross": 4.4
+          },
+          "202412": {
+            "amount": 3000,
+            "pct_of_gross": 3.9
+          }
+        },
+        {
+          "line": "15",
+          "desc": "Insurance",
+          "202212": {
+            "amount": 2000,
+            "pct_of_gross": 3.1
+          },
+          "202312": {
+            "amount": 2100,
+            "pct_of_gross": 2.9
+          },
+          "202412": {
+            "amount": 2200,
+            "pct_of_gross": 2.9
+          }
+        },
+        {
+          "line": "22",
+          "desc": "Supplies",
+          "202212": {
+            "amount": 7100,
+            "pct_of_gross": 10.9
+          },
+          "202312": {
+            "amount": 14600,
+            "pct_of_gross": 20.2
+          },
+          "202412": {
+            "amount": 7600,
+            "pct_of_gross": 9.9
+          }
+        },
+        {
+          "line": "25",
+          "desc": "Utilities",
+          "202212": {
+            "amount": 1700,
+            "pct_of_gross": 2.6
+          },
+          "202312": {
+            "amount": 1800,
+            "pct_of_gross": 2.5
+          },
+          "202412": {
+            "amount": 1900,
+            "pct_of_gross": 2.5
+          }
+        },
+        {
+          "line": "27a",
+          "desc": "Other expenses",
+          "202212": {
+            "amount": 1100,
+            "pct_of_gross": 1.7
+          },
+          "202312": {
+            "amount": 3500,
+            "pct_of_gross": 4.8
+          },
+          "202412": {
+            "amount": 1200,
+            "pct_of_gross": 1.6
+          }
+        }
+      ]
+    },
+    "employment_tax": {
+      "status": "DONE",
+      "summary": "No wages on the return and no employment tax filing requirement on the filing history",
+      "returns": [],
+      "citation": "IRM 4.10.5.5; IRM 4.10.5.5.1"
+    },
+    "information_returns": {
+      "status": "NEEDS_EXAMINER",
+      "citation": "IRM 4.10.5.6.1",
+      "summary": "No expenses on the return that usually need Forms 1099; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2))",
+      "expected": [],
+      "filed": []
+    },
+    "health_coverage": {
+      "status": "NOT_APPLICABLE",
+      "summary": "No employees",
+      "citation": "IRM 4.10.5.13"
+    },
+    "related_returns": {
+      "status": "NEEDS_EXAMINER",
+      "citation": "IRM 4.10.5.4; IRM 4.10.5.4.1",
+      "returns": [],
+      "checks": [
+        "ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1))."
+      ],
+      "summary": "No related returns identified; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1))."
+    },
+    "sphere_of_influence": {
+      "status": "NEEDS_EXAMINER",
+      "categories": [
+        {
+          "category": "Prior and subsequent income tax returns",
+          "status": "DONE"
+        },
+        {
+          "category": "Related income tax returns",
+          "status": "NOT_APPLICABLE"
+        },
+        {
+          "category": "Employment tax returns",
+          "status": "DONE"
+        },
+        {
+          "category": "Information returns",
+          "status": "DONE"
+        },
+        {
+          "category": "Gift, excise and pension returns",
+          "status": "NEEDS_EXAMINER",
+          "note": "Not in the filing history; research INOLE and the master file."
+        }
+      ],
+      "citation": "IRM 4.10.5.2.1",
+      "summary": "Prior and subsequent income tax returns DONE; Related income tax returns NOT_APPLICABLE; Employment tax returns DONE; Information returns DONE; Gift, excise and pension returns NEEDS_EXAMINER"
+    }
+  },
+  "items_to_confirm": [
+    "Subsequent returns that come due before the examination closes must also be checked (IRM 4.10.5.3(1)).",
+    "Get return lines for 202512 (transcript or MeF); a CDE print alone may not be enough (IRM 4.10.5.3.1(2)).",
+    "Decide whether to examine 202412 with 202312 (IRM 4.10.5.3.2: check AMDISA, AIMS control on Form 5345-D, Letter 5968); if not, explain why in the narrative (IRM 4.10.5.2.4(2)).",
+    "Document the checks, sources and conclusions (IRM 4.10.5.2.4(1)); SB/SE field examiners use Lead Sheet 200."
+  ],
+  "citations": [
+    "IRM 4.10.2.3.3",
+    "IRM 4.10.5"
+  ]
+}

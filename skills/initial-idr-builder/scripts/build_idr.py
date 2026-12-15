@@ -76,9 +76,13 @@ def checklist(p, org, inputs, as_of):
             status = "DONE" if ct else "TO_DO"
             evidence = (ct["summary"] + " (preliminary-cash-t)") if ct else "Run the preliminary-cash-t skill."
         elif c == "FILING_CHECKS":
-            fc = p.get("filing_checks")
-            status = "DONE" if fc else "TO_DO"
-            evidence = json.dumps(fc) if fc else "Verify prior, subsequent and related returns on IDRS/CFOL; not in the packet."
+            fc = inputs.get("required-filing-checks")
+            yrs = (fc or {}).get("workpaper", {}).get("years")
+            if yrs:
+                status = "DONE" if yrs["status"] == "DONE" else "PARTLY_DONE"
+                evidence = yrs["summary"] + " (required-filing-checks)"
+            else:
+                status, evidence = "TO_DO", "Verify prior, subsequent and related returns on IDRS/CFOL; run required-filing-checks."
         elif c == "RELATED_RETURNS":
             rr = p.get("related_returns", [])
             owners = [o for o in p.get("owners", []) if (o.get("pct") or 0) > 20 and o.get("tin_token")]
@@ -209,7 +213,8 @@ def build(case_dir, inputs_dir=None, as_of=None):
             text = fill(it["text"], period_desc=pdesc, detail="".join(f"\n   - {d}" for d in det))
         elif m["item_id"] == "M3_LINE_SUPPORT":
             text = fill(it["text"], period_desc=pdesc, detail=" and ".join(det))
-        elif m["item_id"] in ("LIFE_INSURANCE_POLICIES", "SHAREHOLDER_LOAN_DOCUMENTS"):
+        elif m["item_id"] in ("LIFE_INSURANCE_POLICIES", "SHAREHOLDER_LOAN_DOCUMENTS", "DELINQUENT_RETURNS", "EMPLOYMENT_TAX_FILINGS",
+                              "INFORMATION_RETURN_FILINGS"):
             text = fill(it["text"], period_desc=pdesc, detail=(" (" + "; ".join(det) + ")") if det else "")
         elif m["item_id"] == "BOOKS_AND_RECORDS_CORP":
             text = fill(it["text"], period_desc=pdesc, detail="; the trial balance already provided need not be sent again" if "TRIAL_BALANCE" in uploaded else "")
@@ -224,7 +229,8 @@ def build(case_dir, inputs_dir=None, as_of=None):
     idrs = []
     if org == "SBSE":
         order = ["BOOKS_AND_RECORDS_SCH_C", "BOOKS_AND_RECORDS_CORP", "RECEIPTS_RECORDS", "BANK_STATEMENTS_ALL_ACCOUNTS", "SOURCE_OF_DEPOSITS",
-                 "LOAN_AND_ASSET_RECORDS", "LUQ_LINE", "SHAREHOLDER_LOAN_DOCUMENTS", "LIFE_INSURANCE_POLICIES", "BOOK_INCOME_RECONCILIATION", "M3_LINE_SUPPORT"]
+                 "LOAN_AND_ASSET_RECORDS", "LUQ_LINE", "SHAREHOLDER_LOAN_DOCUMENTS", "LIFE_INSURANCE_POLICIES", "BOOK_INCOME_RECONCILIATION", "M3_LINE_SUPPORT",
+                 "DELINQUENT_RETURNS", "EMPLOYMENT_TAX_FILINGS", "INFORMATION_RETURN_FILINGS"]
         rendered.sort(key=lambda r: order.index(r["internal"]["item_id"]) if r["internal"]["item_id"] in order else 99)
         idrs.append({"idr_no": 1, "kind": "INITIAL_FOCUSED", "subject": f"Examination of {FORM_NAME.get(form, form)}, {pdesc}",
                      "statement_of_issue": None, "items": [{"no": i + 1, **{k: r[k] for k in ("text", "internal")}} for i, r in enumerate(rendered)],
@@ -248,7 +254,7 @@ def build(case_dir, inputs_dir=None, as_of=None):
                          "title": f"Drafted {len(idrs)} IDR(s) with {sum(len(i['items']) for i in idrs)} request item(s) for {org.replace('LBI', 'LB&I').replace('SBSE', 'SB/SE')} rules",
                          "detail": "Examiner reviews, edits and approves before anything is issued.", "amount": None,
                          "citation": "IRM 4.10.2.10.1" if org == "SBSE" else "IRM 4.46.4.2(2); Exhibit 4.46.4-1"}]
-    missing_inputs = [s for s in ("preliminary-cash-t", "bank-deposits-analysis", "book-to-tax-reconciliation") if s not in inputs]
+    missing_inputs = [s for s in ("preliminary-cash-t", "required-filing-checks", "bank-deposits-analysis", "book-to-tax-reconciliation") if s not in inputs]
     confirm = ["Every request is a draft: remove anything not needed to resolve the issues (IRM 4.10.2.10.1(2))."]
     if missing_inputs:
         confirm.append("Not used because no result was found: " + ", ".join(missing_inputs) + ". Run them first for a fuller draft.")

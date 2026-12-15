@@ -1,6 +1,6 @@
 # Pre-contact package - EB-1040-01 (SBSE, Form 1040, 202312)
 
-**Status:** INCOMPLETE  |  **Summary:** 0 of 10 pre-contact steps done; 6 for the examiner; 3 open; 1 needs approval (SB/SE pre-contact responsibilities)  |  **Run date:** 2026-11-24
+**Status:** INCOMPLETE  |  **Summary:** 0 of 10 pre-contact steps done; 7 for the examiner; 2 open; 1 needs approval (SB/SE pre-contact responsibilities)  |  **Run date:** 2026-11-24
 
 Playbook: SB/SE pre-contact responsibilities (playbook_SBSE.json, version 2026-12-15); authority IRM 4.10.2 (08-28-2025), IRM 4.10.5 (08-28-2025).
 
@@ -8,9 +8,9 @@ Playbook: SB/SE pre-contact responsibilities (playbook_SBSE.json, version 2026-1
 
 | Severity | Finding | Detail | Citation |
 |---|---|---|---|
-| INFO | 0 of 10 pre-contact steps done; 6 for the examiner; 3 open; 1 needs approval (SB/SE pre-contact responsibilities) | Playbook playbook_SBSE.json version 2026-12-15. | IRM 4.10.2 (08-28-2025); IRM 4.10.5 (08-28-2025) |
+| INFO | 0 of 10 pre-contact steps done; 7 for the examiner; 2 open; 1 needs approval (SB/SE pre-contact responsibilities) | Playbook playbook_SBSE.json version 2026-12-15. | IRM 4.10.2 (08-28-2025); IRM 4.10.5 (08-28-2025) |
 | HIGH | Less than 12 months on the statute | ASED 2027-04-15: 4 full months remaining as of 2026-11-24. Managerial approval is required before the examination starts. | IRM 4.10.2.2.1 |
-| MEDIUM | 3 mandatory step(s) open | P4 Large, unusual or questionable items; P5 Pre-contact minimum income probes; P6 Required filing checks and comparative analysis. Open items: P4c, P5d, P5e, P6a, P6b, P6c, P6f. | IRM 4.10.2.3 |
+| MEDIUM | 2 mandatory step(s) open | P4 Large, unusual or questionable items; P5 Pre-contact minimum income probes. Open items: P4c, P5d, P5e. | IRM 4.10.2.3 |
 
 ## Pre-contact checklist
 
@@ -26,7 +26,7 @@ Playbook: SB/SE pre-contact responsibilities (playbook_SBSE.json, version 2026-1
 | **P5 Pre-contact minimum income probes** | MUST | OPEN |  | IRM 4.10.2.3.2(1) |
 | &nbsp;&nbsp;P5a Preliminary T-account | MUST | DONE | Pre-contact Cash T: applications exceed sources (preliminary-cash-t). | IRM 4.10.2.3.2(1) |
 | &nbsp;&nbsp;P5b IRP analysis | MUST | DONE | Information returns are within reported gross receipts (preliminary-cash-t). | IRM 4.10.2.3.2(1) |
-| &nbsp;&nbsp;P5c Business ratios | MUST | NEEDS_EXAMINER | Compute and compare Schedule C ratios; the Cash T does not compute them for Form 1040. | IRM 4.10.2.3.2(1) |
+| &nbsp;&nbsp;P5c Business ratios | MUST | DONE | Vertical analysis (share of gross receipts) for 6 line(s) across 202212, 202312, 202412; horizontal analysis in the comparative analysis (required-filing-checks). | IRM 4.10.2.3.2(1) |
 | &nbsp;&nbsp;P5d Case building materials, including Accurint | MUST | OPEN | Skill not built yet (pre-contact-research); do this step manually. | IRM 4.10.2.3.2(1) |
 | &nbsp;&nbsp;P5e Internet search for the taxpayer and business names | MUST | OPEN | Skill not built yet (pre-contact-research); do this step manually. | IRM 4.10.2.3.2(1) |
 | &nbsp;&nbsp;P5f Balance sheet analysis | MUST | NOT_APPLICABLE | Not for this type of return. | IRM 4.10.2.3.2(1) |
@@ -34,13 +34,13 @@ Playbook: SB/SE pre-contact responsibilities (playbook_SBSE.json, version 2026-1
 | &nbsp;&nbsp;P5h Ratio analysis | MUST | NOT_APPLICABLE | Not for this type of return. | IRM 4.10.2.3.2(1) |
 | &nbsp;&nbsp;P5i IRP review | MUST | NOT_APPLICABLE | Not for this type of return. | IRM 4.10.2.3.2(1) |
 | &nbsp;&nbsp;P5j Internet search for e-commerce activity | MUST | NOT_APPLICABLE | Not for this type of return. | IRM 4.10.2.3.2(1) |
-| **P6 Required filing checks and comparative analysis** | MUST | OPEN |  | IRM 4.10.2.3.3(2)-(4); IRM 4.10.5 |
-| &nbsp;&nbsp;P6a Prior, subsequent and known related returns are filed | MUST | OPEN | Verify prior, subsequent and related returns on IDRS/CFOL; not in the packet; Skill not built yet (required-filing-checks); do this step manually. | IRM 4.10.2.3.3(2); IRM 4.10.5.3(1) |
-| &nbsp;&nbsp;P6b Comparative analysis of prior and subsequent years, documented (a closed immediate prior year is still reviewed) | MUST | OPEN | Skill not built yet (required-filing-checks); do this step manually. | IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1(1) |
-| &nbsp;&nbsp;P6c All returns within the taxpayer's sphere of influence are filed | MUST | OPEN | Skill not built yet (required-filing-checks); do this step manually. | IRM 4.10.5.2.1(1) |
-| &nbsp;&nbsp;P6d Related and spin-off returns; related-party transactions reported correctly on every affected return | MUST | PARTLY_DONE | Related returns: none identified. | IRM 4.10.5.4; IRM 4.10.5.4.1 |
-| &nbsp;&nbsp;P6e Employment tax returns considered with the income tax examination | SHOULD | OPEN | Skill not built yet (required-filing-checks); do this step manually. | IRM 4.10.5.5; Policy Statement 4-4 (IRM 1.2.1.5.2) |
-| &nbsp;&nbsp;P6f Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify) | MUST | OPEN | Skill not built yet (required-filing-checks); do this step manually. | IRM 4.10.5.6.1(2) |
+| **P6 Required filing checks and comparative analysis** | MUST | NEEDS_EXAMINER |  | IRM 4.10.2.3.3(2)-(4); IRM 4.10.5 |
+| &nbsp;&nbsp;P6a Prior, subsequent and known related returns are filed | MUST | DONE | 3 prior or subsequent year(s) required: 202212 DONE, 202412 DONE, 202512 DONE (required-filing-checks). | IRM 4.10.2.3.3(2); IRM 4.10.5.3(1) |
+| &nbsp;&nbsp;P6b Comparative analysis of prior and subsequent years, documented (a closed immediate prior year is still reviewed) | MUST | NEEDS_EXAMINER | Compared 202312 with 202212, 202412: 3 line(s) changed significantly; no return lines for 202512 (required-filing-checks). | IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1(1) |
+| &nbsp;&nbsp;P6c All returns within the taxpayer's sphere of influence are filed | MUST | NEEDS_EXAMINER | Prior and subsequent income tax returns DONE; Related income tax returns NOT_APPLICABLE; Employment tax returns DONE; Information returns DONE; Gift, excise and pension returns NEEDS_EXAMINER (required-filing-checks). | IRM 4.10.5.2.1(1) |
+| &nbsp;&nbsp;P6d Related and spin-off returns; related-party transactions reported correctly on every affected return | MUST | NEEDS_EXAMINER | No related returns identified; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)). (required-filing-checks); Related returns: none identified. | IRM 4.10.5.4; IRM 4.10.5.4.1 |
+| &nbsp;&nbsp;P6e Employment tax returns considered with the income tax examination | SHOULD | DONE | No wages on the return and no employment tax filing requirement on the filing history (required-filing-checks). | IRM 4.10.5.5; Policy Statement 4-4 (IRM 1.2.1.5.2) |
+| &nbsp;&nbsp;P6f Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify) | MUST | NEEDS_EXAMINER | No expenses on the return that usually need Forms 1099; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks). | IRM 4.10.5.6.1(2) |
 | &nbsp;&nbsp;P6g Health coverage information returns filed where required | MUST | NOT_APPLICABLE | Not for this type of return. | IRM 4.10.5.13(2) |
 | &nbsp;&nbsp;P6h Limit: no Title 31 inquiries (CTRs, FBARs) in a Title 26 examination, except the Schedule B foreign account questions | INFO | INFO | Applies to every skill and IDR in the package. | IRM 4.10.5.9 |
 | &nbsp;&nbsp;P6i Checks, sources, analysis and conclusions documented | MUST | NEEDS_EXAMINER | Document the filing checks in the case file. | IRM 4.10.5.2.4(1) |
@@ -67,6 +67,7 @@ Playbook: SB/SE pre-contact responsibilities (playbook_SBSE.json, version 2026-1
 | preliminary-cash-t | PRE_CONTACT | COMPLETE | Pre-contact Cash T: applications exceed sources | 2026-10-28 |
 | preliminary-cash-t | REASSESSED | COMPLETE | Cash T (reassessed): applications exceed sources | 2026-10-28 |
 | preliminary-cash-t | RECORDS | COMPLETE | Cash T (with records): applications exceed sources | 2026-10-28 |
+| required-filing-checks |  | COMPLETE | Required filing checks: 1 exception(s); 0 section(s) open |  |
 
 ## For the examiner
 
@@ -75,7 +76,10 @@ Playbook: SB/SE pre-contact responsibilities (playbook_SBSE.json, version 2026-1
 - P3 Conduct and document the in-depth pre-contact analysis: Review and adopt this package as the pre-contact documentation.
 - P4a Classification issues and review of the whole return: Classification issues: Schedule C line 1 Gross receipts; Schedule C line 27a Other expenses; Review the whole return beyond the classification issues.
 - P4b Internal sources (IDRS, CFOL, CDE, MeF and others): Research internal sources.
-- P5c Business ratios: Compute and compare Schedule C ratios; the Cash T does not compute them for Form 1040.
+- P6b Comparative analysis of prior and subsequent years, documented (a closed immediate prior year is still reviewed): Compared 202312 with 202212, 202412: 3 line(s) changed significantly; no return lines for 202512 (required-filing-checks).
+- P6c All returns within the taxpayer's sphere of influence are filed: Prior and subsequent income tax returns DONE; Related income tax returns NOT_APPLICABLE; Employment tax returns DONE; Information returns DONE; Gift, excise and pension returns NEEDS_EXAMINER (required-filing-checks).
+- P6d Related and spin-off returns; related-party transactions reported correctly on every affected return: No related returns identified; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)). (required-filing-checks); Related returns: none identified.
+- P6f Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify): No expenses on the return that usually need Forms 1099; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks).
 - P6i Checks, sources, analysis and conclusions documented: Document the filing checks in the case file.
 - P7 Evaluate audit potential, including collectibility: Weigh LUQ items, probe results and filing checks against resources; document on Lead Sheet 100-02.
 - P8 Decide whether to survey the return: Record the decision to examine or survey.
