@@ -8,6 +8,7 @@ The one input every skill reads. Fields a skill does not need may be left out.
 | `case.org` | `SBSE` or `LBI`: selects the IRM rules in the IDR builder |
 | `case.exam_type` | `OFFICE`, `FIELD` (SB/SE) or `LBI` |
 | `case.tax_periods` | Tax periods as YYYYMM |
+| `case.source` | Optional case source that selects a more specific playbook in the pre-contact package (for example `CAMPAIGN`) |
 | `case.assigned_date` | Date the case was assigned (YYYY-MM-DD); the Cash T compares it with `augmentation.data_as_of`. Falls back to `case.opened_date` |
 | `case.show_cfs_comparison` | `true` to show the Collection Financial Standards next to the BLS living-expense estimate in the Cash T (comparison only); default `false` |
 | `case.classification_issues[]` | `{form, line, label}`: the classification check sheet issues (LUQ starting point) |
@@ -25,5 +26,6 @@ The one input every skill reads. Fields a skill does not need may be left out.
 | `interview` | Facts from the initial interview: `date, cash_on_hand_begin, cash_on_hand_end, business_expenses_paid_in_cash, personal_expenses_paid_in_cash, asset_purchases[], nontaxable_sources[], deposit_confirmations[], statements[]`, and `ple_stated` |
 | `interview.ple_stated` | Living expenses the taxpayer states: `{source: FORM_4822 / INTERVIEW, date, complete, categories[{category, amount}]}`. Categories: Food, Housing, Apparel and services, Transportation, Healthcare, Entertainment, Personal care, Education, Cash contributions, Other. `complete: true` means every category is accounted for |
 | `records` | For the Cash T records stage when there is no bank deposits analysis result, or to supply balances a statement lacks: `{bank_accounts[{account, begin, end, source}], deposits{total, nonincome, source}}`. Entered balances take precedence over the statements |
+| `attestations` | Examiner attestations for pre-contact package steps, by step or item id: `{"P8": {by, date, note}}`, or a waiver `{by, date, waived: true, reason}` (not allowed for `MUST` steps) |
 | `gate_7602e` | The documented reasonable indication: `{documented_date, method, narrative, manager_concurrence_date}`; null until documented |
 | `uploads[]` | `{kind: BANK_STATEMENT / TRIAL_BALANCE / GENERAL_LEDGER, path, account}` |

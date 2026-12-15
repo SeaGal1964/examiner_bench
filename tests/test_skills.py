@@ -248,6 +248,77 @@ class IDR(unittest.TestCase):
         self.assertTrue(all(s["id"].startswith(("L", "C")) for s in r["workpaper"]["mandatory_steps"]))
 
 
+class PreContactPackage(unittest.TestCase):
+    """The IRM-mapped pre-contact checklist, built from the organization's playbook and the other skills' results."""
+
+    def setUp(self):
+        self.mod, self.build = bench.load("pre-contact-package")
+
+    def pkg(self, case_dir, case="EB-1040-01"):
+        return self.build(case_dir, ROOT / "outputs" / case, "2026-11-24")
+
+    @staticmethod
+    def step(res, sid):
+        for c in res["workpaper"]["checklist"]:
+            for e in [c] + c.get("items", []):
+                if e["id"] == sid:
+                    return e
+
+    def test_sbse_1040_checklist(self):
+        r = self.pkg(CASES / "EB-1040-01")
+        self.assertEqual((r["status"], r["workpaper"]["playbook"]["file"]), ("INCOMPLETE", "playbook_SBSE.json"))
+        self.assertEqual(self.step(r, "P1")["status"], "NEEDS_APPROVAL")            # 4 months left on the statute
+        self.assertEqual(r["findings"][1]["code"], "STATUTE_UNDER_12_MONTHS")
+        self.assertEqual([self.step(r, i)["status"] for i in ("P5a", "P5b", "P5c", "P5f")],
+                         ["DONE", "DONE", "NEEDS_EXAMINER", "NOT_APPLICABLE"])  # T-account and IRP done; corporate probes not applicable
+        self.assertEqual(self.step(r, "P6a")["status"], "OPEN")                    # filing checks skill not built yet
+        self.assertEqual(self.step(r, "P10")["status"], "NEEDS_EXAMINER")          # the IDR is a draft until the examiner sends it
+        self.assertEqual({e["id"]: e["status"] for e in r["workpaper"]["later"]}, {"E1": "DONE", "E2": "DONE", "E3": "NOT_APPLICABLE"})
+
+    def test_sbse_1120_uses_corporate_probes(self):
+        r = self.pkg(CASES / "EB-1120-S01", "EB-1120-S01")
+        self.assertEqual([self.step(r, i)["status"] for i in ("P5a", "P5f", "P5g", "P5h", "P6d", "P6g")],
+                         ["NOT_APPLICABLE", "DONE", "DONE", "DONE", "DONE", "NEEDS_EXAMINER"])
+        self.assertIn("Dale M. Corrigan (100%)", self.step(r, "P5g")["evidence"])
+
+    def test_lbi_has_no_playbook_yet(self):
+        r = self.pkg(CASES / "EB-1120-L01", "EB-1120-L01")
+        self.assertEqual(r["status"], "NO_PLAYBOOK")
+        self.assertTrue(r["workpaper"]["manifest"])                                # the skill results are still listed
+
+    def test_attestation_and_waivers(self):
+        d = tmp_case("EB-1040-01", lambda p: p.update({"attestations": {
+            "P8": {"by": "RA (synthetic)", "date": "2026-11-20", "note": "Examine; do not survey"},
+            "P6e": {"by": "RA (synthetic)", "date": "2026-11-20", "waived": True, "reason": "No employees per return and IRP"},
+            "P5c": {"by": "RA (synthetic)", "date": "2026-11-20", "waived": True, "reason": "Not useful"}}}))
+        r = self.pkg(d)
+        self.assertEqual(self.step(r, "P8")["status"], "ATTESTED")
+        self.assertEqual(self.step(r, "P6e")["status"], "WAIVED")                  # a SHOULD item can be waived with a reason
+        self.assertEqual(self.step(r, "P5c")["status"], "NEEDS_EXAMINER")          # a MUST item cannot
+        self.assertIn("WAIVER_NOT_ALLOWED", [f["code"] for f in r["findings"]])
+
+    def test_repetitive_audit_flag(self):
+        d = tmp_case("EB-1040-01", lambda p: p.update({"prior_audits": [
+            {"tax_period": "202112", "result": "AGREED", "issues": ["Gross receipts"]},
+            {"tax_period": "201912", "result": "NO_CHANGE", "issues": ["Gross receipts"]}]}))
+        r = self.pkg(d)
+        self.assertEqual(self.step(r, "P2")["status"], "NEEDS_EXAMINER")
+        f = {x["code"]: x for x in r["findings"]}["POSSIBLE_REPETITIVE_AUDIT"]
+        self.assertIn("202112", f["detail"])
+        self.assertNotIn("201912", f["detail"])                                  # outside the two preceding years
+
+    def test_missing_skill_results_are_open(self):
+        r = self.build(CASES / "EB-1040-01", None, "2026-11-24")
+        self.assertEqual(self.step(r, "P5a")["status"], "OPEN")
+        self.assertIn("run it", self.step(r, "P5a")["evidence"])
+
+    def test_markdown_tables_keep_their_columns(self):
+        md = self.mod.to_markdown(self.pkg(CASES / "EB-1040-01"))
+        rows = [l for l in md.splitlines() if l.startswith("| **P") or l.startswith("| &nbsp;")]
+        self.assertTrue(rows)
+        self.assertEqual({l.count("|") for l in rows}, {6})
+
+
 if __name__ == "__main__":
     unittest.main()
 
