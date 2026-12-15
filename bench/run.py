@@ -12,7 +12,8 @@ The Cash T is staged. outputs/<case>/preliminary-cash-t.json is the PRE_CONTACT 
 augmentation data only (what is packaged at case assignment). If the packet has interview facts, the REASSESSED
 version is written to outputs/<case>/reassessed/. For Form 1040, once the bank deposits analysis has run, the RECORDS
 version (bank balances and the deposits comparison) is written to outputs/<case>/records/. The initial IDR builder
-reads the other skills' results from outputs/<case>/.
+reads the other skills' results from outputs/<case>/. The pre-contact package runs last: it reads every result and
+writes the IRM-mapped checklist for the case's organization to outputs/<case>/pre-contact-package.md.
 """
 import importlib.util, json, sys
 from pathlib import Path
@@ -21,7 +22,8 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = {"preliminary-cash-t": ("scripts/cash_t.py", "run"),
           "bank-deposits-analysis": ("scripts/bdce.py", "run"),
           "book-to-tax-reconciliation": ("scripts/book_to_tax.py", "run"),
-          "initial-idr-builder": ("scripts/build_idr.py", "build")}
+          "initial-idr-builder": ("scripts/build_idr.py", "build"),
+          "pre-contact-package": ("scripts/package.py", "build")}
 ORDER = list(SKILLS)
 
 
@@ -59,6 +61,13 @@ def run_case(case, skills, as_of=None, compare_cfs=None):
             packet = json.loads((cdir / "packet.json").read_text())
             if packet.get("interview"):
                 write_stage(odir, "reassessed", s, fn(cdir, "REASSESSED", compare_cfs, None, as_of))
+        elif s == "pre-contact-package":
+            res = fn(cdir, odir, as_of)
+            (odir / f"{s}.json").write_text(json.dumps(res, indent=2))
+            (odir / f"{s}.md").write_text(mod.to_markdown(res))
+            results[s] = res
+            print(f"{case:12} {s:28} {res['status']:12} {res['summary']}")
+            continue
         elif s == "initial-idr-builder":
             res = fn(cdir, odir, as_of)
             p = json.loads((cdir / "packet.json").read_text())

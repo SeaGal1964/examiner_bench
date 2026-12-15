@@ -14,6 +14,11 @@ any skill against any case.
 | [`bank-deposits-analysis`](skills/bank-deposits-analysis/SKILL.md) | Bench | Reads uploaded bank statements (CSV or PDF), classifies deposits, runs the bank account analysis probe and drafts the bank deposits and cash expenditures computation, held until the 7602(e) indication is documented. |
 | [`book-to-tax-reconciliation`](skills/book-to-tax-reconciliation/SKILL.md) | Bench | Reconciles an uploaded trial balance to Form 1120 Schedule M-1 or M-3 (or a Schedule C ledger). |
 | [`initial-idr-builder`](skills/initial-idr-builder/SKILL.md) | Bench | Drafts the initial Form 4564 request(s) following the IRM steps for the case's organization: SB/SE (IRM 4.10.2) or LB&I (IRM 4.46.3, 4.46.4). |
+| [`pre-contact-package`](skills/pre-contact-package/SKILL.md) | Case assignment, runs last | One IRM-mapped checklist of the mandatory pre-contact steps for the case's organization, from a playbook (SB/SE: IRM 4.10.2, 4.10.5): which steps a skill did, which the examiner must do or attest, which are open. LB&I playbook to follow. |
+
+One bench serves every organization: the skills do the same arithmetic for every case, and the rules that differ
+(which steps are required, citations, thresholds, letters) live in per-organization reference files that the skills
+read from `case.org`.
 
 Every skill returns the same shape:
 
@@ -60,7 +65,8 @@ python tools/build_claude_skill.py     # regenerate the single-file Claude skill
 python -m unittest discover -s tests -v
 ```
 
-Results: `outputs/<case>/<skill>.json` and a readable `.md`; the IDR draft is `outputs/<case>/initial-idr-draft.md`. The Cash T
+Results: `outputs/<case>/<skill>.json` and a readable `.md`; the IDR draft is `outputs/<case>/initial-idr-draft.md`; the
+pre-contact checklist is `outputs/<case>/pre-contact-package.md`. The Cash T
 stages are `outputs/<case>/preliminary-cash-t.json` (pre-contact), `reassessed/` and `records/`.
 
 ## The cases
@@ -83,4 +89,5 @@ Create `cases/<case_id>/packet.json` (see [`schema/case_packet.md`](schema/case_
 - The materiality rule behind `HIGH`: an excess of at least $10,000 and 10% of the base (Cash T, information returns, deposits).
 - Deposit classification patterns and the BDCE line 8 treatment.
 - Schedule M-3 line references and the nondeductible-expense keyword list.
+- The SB/SE pre-contact playbook (`skills/pre-contact-package/reference/playbook_SBSE.json`): the steps, their must/should status and the after-contact steps.
 - The IRM step table in `skills/initial-idr-builder/reference/irm_steps.json`, which paraphrases IRM 4.10.2, 4.46.3, 4.46.4 and LB&I interim guidance; check each cited provision.

@@ -1,0 +1,423 @@
+{
+  "skill": "pre-contact-package",
+  "case_id": "EB-1120-S01",
+  "org": "SBSE",
+  "form": "1120",
+  "tax_period": "202312",
+  "idr_hints": [],
+  "status": "INCOMPLETE",
+  "summary": "0 of 10 pre-contact steps done; 6 for the examiner; 3 open; 1 needs approval (SB/SE pre-contact responsibilities)",
+  "findings": [
+    {
+      "code": "PACKAGE_STATUS",
+      "severity": "INFO",
+      "title": "0 of 10 pre-contact steps done; 6 for the examiner; 3 open; 1 needs approval (SB/SE pre-contact responsibilities)",
+      "detail": "Playbook playbook_SBSE.json version 2026-12-15.",
+      "amount": null,
+      "citation": "IRM 4.10.2 (08-28-2025); IRM 4.10.5 (08-28-2025)"
+    },
+    {
+      "code": "STATUTE_UNDER_12_MONTHS",
+      "severity": "HIGH",
+      "title": "Less than 12 months on the statute",
+      "detail": "ASED 2027-03-15: 3 full months remaining as of 2026-11-24. Managerial approval is required before the examination starts.",
+      "amount": 3,
+      "citation": "IRM 4.10.2.2.1"
+    },
+    {
+      "code": "MANDATORY_STEPS_OPEN",
+      "severity": "MEDIUM",
+      "title": "3 mandatory step(s) open",
+      "detail": "P4 Large, unusual or questionable items; P5 Pre-contact minimum income probes; P6 Required filing checks and comparative analysis. Open items: P4c, P5j, P6a, P6b, P6c, P6f.",
+      "amount": 3,
+      "citation": "IRM 4.10.2.3"
+    }
+  ],
+  "workpaper": {
+    "playbook": {
+      "file": "playbook_SBSE.json",
+      "org": "SBSE",
+      "name": "SB/SE pre-contact responsibilities",
+      "version": "2026-12-15",
+      "authority": [
+        "IRM 4.10.2 (08-28-2025)",
+        "IRM 4.10.5 (08-28-2025)"
+      ]
+    },
+    "run_date": "2026-11-24",
+    "case_tags": [
+      "1120"
+    ],
+    "counts": {
+      "NEEDS_APPROVAL": 1,
+      "OPEN": 3,
+      "NEEDS_EXAMINER": 5,
+      "PARTLY_DONE": 1
+    },
+    "checklist": [
+      {
+        "id": "P1",
+        "group": "Initial screening",
+        "step": "Statute of limitations",
+        "requirement": "MUST",
+        "rule": "Less than 12 months remaining on the statute requires managerial approval before the examination starts.",
+        "citation": "IRM 4.10.2.2.1",
+        "reviewed": "irm_steps.json (Nov 2026)",
+        "status": "NEEDS_APPROVAL",
+        "evidence": "ASED 2027-03-15: 3 full months remaining as of 2026-11-24."
+      },
+      {
+        "id": "P2",
+        "group": "Initial screening",
+        "step": "Other IRS units, consecutive and repetitive audits",
+        "requirement": "MUST",
+        "rule": "Check IDRS/CFOL for other units working the taxpayer; apply the repetitive audit rules (the same issues audited in either of the two preceding years).",
+        "citation": "IRM 4.10.2.2.4; IRM 4.10.2.2.5; IRM 4.10.2.13; IRM 4.10.2.1.5 (repetitive audit defined)",
+        "reviewed": "irm_steps.json (Nov 2026); IRM 4.10.2.1.5 read 2026-12-15",
+        "status": "PARTLY_DONE",
+        "evidence": "No prior audits on file. Check IDRS/CFOL for other IRS units working the taxpayer; No prior audit of the same issues in the two preceding years in the packet."
+      },
+      {
+        "id": "P3",
+        "group": "In-depth pre-contact analysis",
+        "step": "Conduct and document the in-depth pre-contact analysis",
+        "requirement": "MUST",
+        "rule": "The examiner must conduct an in-depth pre-contact analysis to decide whether the return warrants examination, and document it in the case file. This package is the draft of that documentation.",
+        "citation": "IRM 4.10.2.3(1), (2)",
+        "reviewed": "IRM 4.10.2 read 2026-12-15",
+        "status": "NEEDS_EXAMINER",
+        "evidence": "Review and adopt this package as the pre-contact documentation."
+      },
+      {
+        "id": "P4",
+        "group": "In-depth pre-contact analysis",
+        "step": "Large, unusual or questionable items",
+        "requirement": "MUST",
+        "rule": "Thorough review of the case file for LUQ items, starting from the classification issues and using internal and external sources.",
+        "citation": "IRM 4.10.2.3.1(1)",
+        "reviewed": "IRM 4.10.2 read 2026-12-15",
+        "items": [
+          {
+            "id": "P4a",
+            "item": "Classification issues and review of the whole return",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.1(1)",
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Classification issues: Form 1120 line 26 Other deductions; Schedule L line 7 Loans to shareholders; Review the whole return beyond the classification issues."
+          },
+          {
+            "id": "P4b",
+            "item": "Internal sources (IDRS, CFOL, CDE, MeF and others)",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.5.2.2",
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Research internal sources."
+          },
+          {
+            "id": "P4c",
+            "item": "External sources: asset and people locators (for example Accurint) and internet research",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.1(1)",
+            "status": "OPEN",
+            "evidence": "Skill not built yet (pre-contact-research); do this step manually."
+          }
+        ],
+        "status": "OPEN",
+        "evidence": ""
+      },
+      {
+        "id": "P5",
+        "group": "In-depth pre-contact analysis",
+        "step": "Pre-contact minimum income probes",
+        "requirement": "MUST",
+        "rule": "Complete the required pre-contact minimum income probes in the IRM table for the type of return.",
+        "citation": "IRM 4.10.2.3.2(1)",
+        "reviewed": "IRM 4.10.2 read 2026-12-15",
+        "items": [
+          {
+            "id": "P5a",
+            "item": "Preliminary T-account",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "NOT_APPLICABLE",
+            "evidence": "Not for this type of return."
+          },
+          {
+            "id": "P5b",
+            "item": "IRP analysis",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "NOT_APPLICABLE",
+            "evidence": "Not for this type of return."
+          },
+          {
+            "id": "P5c",
+            "item": "Business ratios",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "NOT_APPLICABLE",
+            "evidence": "Not for this type of return."
+          },
+          {
+            "id": "P5d",
+            "item": "Case building materials, including Accurint",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "NOT_APPLICABLE",
+            "evidence": "Not for this type of return."
+          },
+          {
+            "id": "P5e",
+            "item": "Internet search for the taxpayer and business names",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "NOT_APPLICABLE",
+            "evidence": "Not for this type of return."
+          },
+          {
+            "id": "P5f",
+            "item": "Balance sheet analysis",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "DONE",
+            "evidence": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash (preliminary-cash-t)."
+          },
+          {
+            "id": "P5g",
+            "item": "Shareholders with more than 20% ownership",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "DONE",
+            "evidence": "Dale M. Corrigan (100%) (preliminary-cash-t)."
+          },
+          {
+            "id": "P5h",
+            "item": "Ratio analysis",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "DONE",
+            "evidence": "gross_profit_pct 40.0, officer_comp_pct_of_receipts 5.7, other_deductions_pct_of_receipts 9.1, taxable_income_pct_of_receipts 6.8 (preliminary-cash-t)."
+          },
+          {
+            "id": "P5i",
+            "item": "IRP review",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Review IRP for the corporation; no information returns are compared by the Cash T for Form 1120."
+          },
+          {
+            "id": "P5j",
+            "item": "Internet search for e-commerce activity",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.2(1)",
+            "status": "OPEN",
+            "evidence": "Skill not built yet (pre-contact-research); do this step manually."
+          }
+        ],
+        "status": "OPEN",
+        "evidence": ""
+      },
+      {
+        "id": "P6",
+        "group": "Required filing checks",
+        "step": "Required filing checks and comparative analysis",
+        "requirement": "MUST",
+        "rule": "Determine whether prior, subsequent and known related returns are filed; complete and document a comparative analysis; complete the other required filing checks.",
+        "citation": "IRM 4.10.2.3.3(2)-(4); IRM 4.10.5",
+        "reviewed": "IRM 4.10.2 and IRM 4.10.5 read 2026-12-15",
+        "items": [
+          {
+            "id": "P6a",
+            "item": "Prior, subsequent and known related returns are filed",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.3(2); IRM 4.10.5.3(1)",
+            "status": "OPEN",
+            "evidence": "Verify prior, subsequent and related returns on IDRS/CFOL; not in the packet; Skill not built yet (required-filing-checks); do this step manually."
+          },
+          {
+            "id": "P6b",
+            "item": "Comparative analysis of prior and subsequent years, documented (a closed immediate prior year is still reviewed)",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1(1)",
+            "status": "OPEN",
+            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+          },
+          {
+            "id": "P6c",
+            "item": "All returns within the taxpayer's sphere of influence are filed",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.5.2.1(1)",
+            "status": "OPEN",
+            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+          },
+          {
+            "id": "P6d",
+            "item": "Related and spin-off returns; related-party transactions reported correctly on every affected return",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.5.4; IRM 4.10.5.4.1",
+            "status": "DONE",
+            "evidence": "Related returns: Dale M. Corrigan Form 1040 (100% shareholder, officer)."
+          },
+          {
+            "id": "P6e",
+            "item": "Employment tax returns considered with the income tax examination",
+            "requirement": "SHOULD",
+            "citation": "IRM 4.10.5.5; Policy Statement 4-4 (IRM 1.2.1.5.2)",
+            "status": "OPEN",
+            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+          },
+          {
+            "id": "P6f",
+            "item": "Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify)",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.5.6.1(2)",
+            "status": "OPEN",
+            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+          },
+          {
+            "id": "P6g",
+            "item": "Health coverage information returns filed where required",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.5.13(2)",
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Determine whether the employer must file health coverage information returns, and verify."
+          },
+          {
+            "id": "P6h",
+            "item": "Limit: no Title 31 inquiries (CTRs, FBARs) in a Title 26 examination, except the Schedule B foreign account questions",
+            "requirement": "INFO",
+            "citation": "IRM 4.10.5.9",
+            "status": "INFO",
+            "evidence": "Applies to every skill and IDR in the package."
+          },
+          {
+            "id": "P6i",
+            "item": "Checks, sources, analysis and conclusions documented",
+            "requirement": "MUST",
+            "citation": "IRM 4.10.5.2.4(1)",
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Document the filing checks in the case file."
+          }
+        ],
+        "status": "OPEN",
+        "evidence": ""
+      },
+      {
+        "id": "P7",
+        "group": "Audit potential",
+        "step": "Evaluate audit potential, including collectibility",
+        "requirement": "MUST",
+        "rule": "Weigh the LUQ items, probe results and filing checks against resources; document the evaluation.",
+        "citation": "IRM 4.10.2.4; IRM 4.10.2.4.1",
+        "reviewed": "irm_steps.json (Nov 2026)",
+        "status": "NEEDS_EXAMINER",
+        "evidence": "Weigh LUQ items, probe results and filing checks against resources; document on Lead Sheet 100-02."
+      },
+      {
+        "id": "P8",
+        "group": "Audit potential",
+        "step": "Decide whether to survey the return",
+        "requirement": "MUST",
+        "rule": "If an examination would not be productive, survey the return after documenting the pre-contact analysis.",
+        "citation": "IRM 4.10.2.5",
+        "reviewed": "IRM 4.10.2 contents read 2026-12-15; text not reviewed",
+        "status": "NEEDS_EXAMINER",
+        "evidence": "Record the decision to examine or survey."
+      },
+      {
+        "id": "P9",
+        "group": "Pre-contact planning",
+        "step": "Scope, depth and related returns",
+        "requirement": "MUST",
+        "rule": "Risk analysis; scope for current, prior and subsequent years; expand to related returns where warranted.",
+        "citation": "IRM 4.10.2.7.1; IRM 4.10.2.7.3",
+        "reviewed": "irm_steps.json (Nov 2026)",
+        "status": "NEEDS_EXAMINER",
+        "evidence": "Related returns: Dale M. Corrigan Form 1040 (100% shareholder, officer); Set scope and depth."
+      },
+      {
+        "id": "P10",
+        "group": "Initial contact and IDR",
+        "step": "Initial contact letter and initial Form 4564",
+        "requirement": "MUST",
+        "rule": "Initial contact by mail with an approved letter; the Form 4564 is timed and tailored to the case.",
+        "citation": "IRM 4.10.2.8.1; IRM 4.10.2.10.1",
+        "reviewed": "irm_steps.json (Nov 2026)",
+        "status": "NEEDS_EXAMINER",
+        "evidence": "Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules (initial-idr-builder); Review, approve and send the initial contact letter and Form 4564 drafted by the IDR builder."
+      }
+    ],
+    "later": [
+      {
+        "id": "E1",
+        "step": "Bank account analysis",
+        "citation": "IRM 4.10.4.2.3.7",
+        "status": "NOT_APPLICABLE",
+        "evidence": "Not for this type of return."
+      },
+      {
+        "id": "E2",
+        "step": "T-account updated through the interview and the examination",
+        "citation": "IRM 4.10.4.2.3.1(4), (6)",
+        "status": "NOT_APPLICABLE",
+        "evidence": "Not for this type of return."
+      },
+      {
+        "id": "E3",
+        "step": "Analysis of Schedules M-1, M-2 and M-3",
+        "citation": "IRM 4.10.3.8",
+        "status": "DONE",
+        "evidence": "Officer or key-person life insurance premiums: 7,500 deducted with no M-1 add-back (book-to-tax-reconciliation)."
+      }
+    ],
+    "manifest": [
+      {
+        "skill": "bank-deposits-analysis",
+        "stage": null,
+        "status": "NEEDS_INPUT",
+        "summary": "No bank statements uploaded",
+        "data_as_of": null
+      },
+      {
+        "skill": "book-to-tax-reconciliation",
+        "stage": null,
+        "status": "COMPLETE",
+        "summary": "Officer or key-person life insurance premiums: 7,500 deducted with no M-1 add-back",
+        "data_as_of": null
+      },
+      {
+        "skill": "initial-idr-builder",
+        "stage": null,
+        "status": "DRAFT",
+        "summary": "Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules",
+        "data_as_of": null
+      },
+      {
+        "skill": "preliminary-cash-t",
+        "stage": "PRE_CONTACT",
+        "status": "COMPLETE",
+        "summary": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
+        "data_as_of": "2026-10-12"
+      }
+    ]
+  },
+  "items_to_confirm": [
+    "System-prepared package. The examiner reviews each step, adopts or revises it, and keeps it as the documentation of the pre-contact analysis (IRM 4.10.2.3(2)).",
+    "The playbook (playbook_SBSE.json) paraphrases the IRM and is for SME review; 'reviewed' on each step says where the provision was checked.",
+    "P3 Conduct and document the in-depth pre-contact analysis: Review and adopt this package as the pre-contact documentation.",
+    "P4a Classification issues and review of the whole return: Classification issues: Form 1120 line 26 Other deductions; Schedule L line 7 Loans to shareholders; Review the whole return beyond the classification issues.",
+    "P4b Internal sources (IDRS, CFOL, CDE, MeF and others): Research internal sources.",
+    "P5i IRP review: Review IRP for the corporation; no information returns are compared by the Cash T for Form 1120.",
+    "P6g Health coverage information returns filed where required: Determine whether the employer must file health coverage information returns, and verify.",
+    "P6i Checks, sources, analysis and conclusions documented: Document the filing checks in the case file.",
+    "P7 Evaluate audit potential, including collectibility: Weigh LUQ items, probe results and filing checks against resources; document on Lead Sheet 100-02.",
+    "P8 Decide whether to survey the return: Record the decision to examine or survey.",
+    "P9 Scope, depth and related returns: Related returns: Dale M. Corrigan Form 1040 (100% shareholder, officer); Set scope and depth.",
+    "P10 Initial contact letter and initial Form 4564: Drafted 1 IDR(s) with 5 request item(s) for SB/SE rules (initial-idr-builder); Review, approve and send the initial contact letter and Form 4564 drafted by the IDR builder."
+  ],
+  "citations": [
+    "IRM 4.10.2 (08-28-2025)",
+    "IRM 4.10.5 (08-28-2025)"
+  ]
+}

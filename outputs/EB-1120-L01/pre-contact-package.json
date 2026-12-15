@@ -1,0 +1,58 @@
+{
+  "skill": "pre-contact-package",
+  "case_id": "EB-1120-L01",
+  "org": "LBI",
+  "form": "1120",
+  "tax_period": "202312",
+  "idr_hints": [],
+  "status": "NO_PLAYBOOK",
+  "summary": "No pre-contact playbook for LBI yet",
+  "findings": [
+    {
+      "code": "NO_PLAYBOOK",
+      "severity": "INFO",
+      "title": "No playbook for LBI",
+      "detail": "Add reference/playbook_LBI.json. The other skills' results are listed in the manifest.",
+      "amount": null,
+      "citation": ""
+    }
+  ],
+  "workpaper": {
+    "playbook": null,
+    "run_date": "2026-11-24",
+    "checklist": [],
+    "later": [],
+    "manifest": [
+      {
+        "skill": "bank-deposits-analysis",
+        "stage": null,
+        "status": "NEEDS_INPUT",
+        "summary": "No bank statements uploaded",
+        "data_as_of": null
+      },
+      {
+        "skill": "book-to-tax-reconciliation",
+        "stage": null,
+        "status": "COMPLETE",
+        "summary": "Trial-balance net income does not equal Schedule M-3 Part I line 11",
+        "data_as_of": null
+      },
+      {
+        "skill": "initial-idr-builder",
+        "stage": null,
+        "status": "DRAFT",
+        "summary": "Drafted 5 IDR(s) with 5 request item(s) for LB&I rules",
+        "data_as_of": null
+      },
+      {
+        "skill": "preliminary-cash-t",
+        "stage": "PRE_CONTACT",
+        "status": "COMPLETE",
+        "summary": "Balance sheet analysis: sources and uses of funds reconcile to the change in cash",
+        "data_as_of": "2026-09-08"
+      }
+    ]
+  },
+  "items_to_confirm": [],
+  "citations": []
+}
