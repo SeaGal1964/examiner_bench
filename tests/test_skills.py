@@ -285,6 +285,25 @@ class RequiredFilingChecks(unittest.TestCase):
         self.assertEqual(r["workpaper"]["health_coverage"]["status"], "DONE")  # 14 W-2s
         self.assertTrue(any("whipsaw" in c for c in r["workpaper"]["related_returns"]["checks"]))
 
+    def test_forms_1099_compared_with_payer_master_file(self):
+        r = self.run(CASES / "EB-1120-S01", "2026-11-24")
+        cmp_ = {x["form"]: x for x in r["workpaper"]["information_returns"]["comparison"]}
+        self.assertEqual((cmp_["1099-MISC"]["deducted"], cmp_["1099-MISC"]["filed"], cmp_["1099-MISC"]["result"]), (96000, 0, "NONE_FILED"))
+        self.assertEqual((cmp_["1099-NEC"]["filed"], cmp_["1099-NEC"]["result"]), (54000, "FILED_NO_MATCHING_LINE"))
+        f = {x["code"]: x for x in r["findings"]}
+        self.assertIn("IRC 3121(d)(1)", f["INFORMATION_RETURN_TO_RELATED_PARTY"]["detail"])   # 1099-NEC to the officer-shareholder
+        self.assertEqual(r["idr_hints"][-1]["detail"], ["rents of 96,000 on Form 1120 line 16"])
+
+    def test_fewer_forms_1099_than_deducted(self):
+        def add(p):
+            p["return"]["lines"].append({"form": "SCH_C", "line": "11", "sub_id": "KESSLER_DETAIL", "desc": "Contract labor", "amount": 20000})
+            p["filing_history"]["payer_filings"] = [{"form": "1099-NEC", "box": "1", "tax_period": "202312", "count": 1, "amount": 8000,
+                                                     "payees": [{"name": "Helper A", "amount": 8000}]}]
+        r = self.run(tmp_case("EB-1040-01", add), "2026-11-24")
+        row = r["workpaper"]["information_returns"]["comparison"][0]
+        self.assertEqual((row["result"], row["not_covered"]), ("FEWER_FILED_THAN_DEDUCTED", 12000))
+        self.assertEqual({x["code"]: x["amount"] for x in r["findings"]}["INFORMATION_RETURNS_MAY_BE_REQUIRED"], 12000)
+
     def test_subsequent_year_not_yet_due(self):
         d = tmp_case("EB-1040-01", lambda p: p["filing_history"]["returns"][-1].update({"status": "NOT_YET_DUE", "filed": None}))
         y2 = self.run(d, "2026-04-01")["workpaper"]["years"]

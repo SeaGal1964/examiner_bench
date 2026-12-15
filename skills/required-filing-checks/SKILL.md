@@ -14,7 +14,7 @@ transcripts show). Each section has its own status, summary and citation; the pr
 | `comparative_analysis` | The return against each required year: line items that changed significantly, lines or schedules in one year only, loss patterns (IRC 183 reminder), years to consider examining | 4.10.2.3.3(3), (4); 4.10.5.3.1 |
 | `ratios` | Horizontal and vertical analyses: each line as a share of gross receipts, year by year (the business-ratio probe) | 4.10.2.3.2; 4.10.5.3.1(3) |
 | `employment_tax` | Forms 941 and 940 for the year when the return shows wages or the account has the requirement; W-2 wages against the return | 4.10.5.5; 4.10.5.5.1 |
-| `information_returns` | Expenses that usually need Forms 1099 (contract labor, professional fees, rents) against the payer master file; the examiner still asks about reporting procedures | 4.10.5.6.1 |
+| `information_returns` | Expenses that usually need Forms 1099 (contract labor and professional fees: 1099-NEC box 1; rents: 1099-MISC box 1) against the Forms 1099 the taxpayer filed, from the payer master file: none filed, fewer filed than deducted, filed with no matching expense line (where were the payments deducted?), and forms to related parties. The examiner still asks about reporting procedures | 4.10.5.6.1 |
 | `health_coverage` | Whether the employer could be an applicable large employer on its W-2 count | 4.10.5.13 |
 | `related_returns` | Related and owner returns filed; related-party transactions to check on both sides (for example shareholder loans) | 4.10.5.4; 4.10.5.4.1 |
 | `sphere_of_influence` | Every category of return: income, related, employment, information, gift, excise and pension | 4.10.5.2.1 |

@@ -260,9 +260,9 @@
     "information_returns": {
       "status": "NEEDS_EXAMINER",
       "citation": "IRM 4.10.5.6.1",
-      "summary": "No expenses on the return that usually need Forms 1099; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2))",
-      "expected": [],
-      "filed": []
+      "summary": "No expenses that usually need Forms 1099, and no Forms 1099 filed; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2))",
+      "comparison": [],
+      "source": "payer master file (PMFOL)"
     },
     "health_coverage": {
       "status": "NOT_APPLICABLE",

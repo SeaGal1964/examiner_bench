@@ -274,7 +274,7 @@
             "requirement": "MUST",
             "citation": "IRM 4.10.5.6.1(2)",
             "status": "NEEDS_EXAMINER",
-            "evidence": "No expenses on the return that usually need Forms 1099; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks)."
+            "evidence": "No expenses that usually need Forms 1099, and no Forms 1099 filed; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks)."
           },
           {
             "id": "P6g",
@@ -433,7 +433,7 @@
     "P6b Comparative analysis of prior and subsequent years, documented (a closed immediate prior year is still reviewed): Compared 202312 with 202212, 202412: 3 line(s) changed significantly; no return lines for 202512 (required-filing-checks).",
     "P6c All returns within the taxpayer's sphere of influence are filed: Prior and subsequent income tax returns DONE; Related income tax returns NOT_APPLICABLE; Employment tax returns DONE; Information returns DONE; Gift, excise and pension returns NEEDS_EXAMINER (required-filing-checks).",
     "P6d Related and spin-off returns; related-party transactions reported correctly on every affected return: No related returns identified; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)). (required-filing-checks); Related returns: none identified.",
-    "P6f Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify): No expenses on the return that usually need Forms 1099; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks).",
+    "P6f Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify): No expenses that usually need Forms 1099, and no Forms 1099 filed; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks).",
     "P6i Checks, sources, analysis and conclusions documented: Document the filing checks in the case file.",
     "P7 Evaluate audit potential, including collectibility: Weigh LUQ items, probe results and filing checks against resources; document on Lead Sheet 100-02.",
     "P8 Decide whether to survey the return: Record the decision to examine or survey.",
