@@ -25,10 +25,10 @@ checked) and `done_by`, which can combine:
 
 | `done_by` | Meaning |
 |---|---|
-| `skill` | A bench skill's result (optionally a `stage`, a workpaper `view`, a `finding_prefix` or a `workpaper_key` that must be present) |
+| `skill` | A bench skill's result (optionally a `stage`, a workpaper `view`, a `finding_prefix`, a `workpaper_key` that must be present, or a `section` whose own status is used, as in required-filing-checks) |
 | `idr_step` | A step the initial IDR builder already evaluates (S1-S10), so the two never disagree |
 | `check` | A check done here (`REPETITIVE_AUDIT`: the same issues audited in either of the two preceding years, IRM 4.10.2.1.5) |
-| `skill_planned` | A skill not built yet (`pre-contact-research`, `required-filing-checks`): the step is OPEN until it is done by hand |
+| `skill_planned` | A skill not built yet (`pre-contact-research`): the step is OPEN until it is done by hand |
 | `examiner` | The examiner must do or decide it |
 | `info` | A limit that applies to the whole package (for example no Title 31 inquiries, IRM 4.10.5.9) |
 

@@ -248,6 +248,62 @@ class IDR(unittest.TestCase):
         self.assertTrue(all(s["id"].startswith(("L", "C")) for s in r["workpaper"]["mandatory_steps"]))
 
 
+class RequiredFilingChecks(unittest.TestCase):
+    """Required filing checks (IRM 4.10.2.3.3; IRM 4.10.5) from the synthetic filing history."""
+
+    def setUp(self):
+        _, self.run = bench.load("required-filing-checks")
+
+    def sec(self, case, name, as_of="2026-11-24"):
+        r = self.run(CASES / case, as_of)
+        return r, r["workpaper"][name]
+
+    def test_years_required(self):
+        r, y = self.sec("EB-1040-01", "years")
+        req = {x["tax_period"]: x["reason"] for x in y["years"] if x["required"]}
+        self.assertEqual(sorted(req), ["202212", "202412", "202512"])           # 202112 is closed and not the immediate prior year
+        self.assertIn("Immediate prior year, statute closed", req["202212"])  # still reviewed (IRM 4.10.5.3(1))
+
+    def test_comparative_analysis_and_ratios(self):
+        r, c = self.sec("EB-1040-01", "comparative_analysis")
+        sup = [x for x in c["significant_changes"] if x["line"] == "22"]
+        self.assertEqual({(x["compared_with"], x["other_year"]) for x in sup}, {("202212", 7100), ("202412", 7600)})
+        self.assertEqual(c["status"], "NEEDS_EXAMINER")                       # 202512 is filed but has no return lines yet
+        ratios = r["workpaper"]["ratios"]
+        row = next(x for x in ratios["rows"] if x["line"] == "22")
+        self.assertEqual((row["202312"]["pct_of_gross"], row["202212"]["pct_of_gross"]), (20.2, 10.9))
+
+    def test_corporate_exceptions(self):
+        r = self.run(CASES / "EB-1120-S01", "2026-11-24")
+        codes = {f["code"]: f for f in r["findings"]}
+        self.assertTrue({"RETURN_NOT_FILED", "EMPLOYMENT_RETURN_NOT_FILED", "INFORMATION_RETURNS_MAY_BE_REQUIRED",
+                         "SIGNIFICANT_CHANGES_BETWEEN_YEARS"} <= set(codes))
+        self.assertNotIn("W2_WAGES_DIFFER", codes)                             # W-2s tie to lines 12 and 13
+        self.assertIn("(classification issue)", codes["SIGNIFICANT_CHANGES_BETWEEN_YEARS"]["detail"])
+        self.assertEqual(sorted(h["item"] for h in r["idr_hints"]),
+                         ["DELINQUENT_RETURNS", "EMPLOYMENT_TAX_FILINGS", "INFORMATION_RETURN_FILINGS"])
+        self.assertEqual(r["workpaper"]["health_coverage"]["status"], "DONE")  # 14 W-2s
+        self.assertTrue(any("whipsaw" in c for c in r["workpaper"]["related_returns"]["checks"]))
+
+    def test_subsequent_year_not_yet_due(self):
+        d = tmp_case("EB-1040-01", lambda p: p["filing_history"]["returns"][-1].update({"status": "NOT_YET_DUE", "filed": None}))
+        y2 = self.run(d, "2026-04-01")["workpaper"]["years"]
+        last = next(x for x in y2["years"] if x["tax_period"] == "202512")
+        self.assertFalse(last["required"])
+
+    def test_no_filing_history(self):
+        r = self.run(CASES / "EB-1120-L01", "2026-11-24")
+        self.assertEqual(r["status"], "NEEDS_INPUT")
+
+    def test_idr_builder_uses_the_requests(self):
+        _, build = bench.load("initial-idr-builder")
+        r = build(CASES / "EB-1120-S01", ROOT / "outputs" / "EB-1120-S01", "2026-11-24")
+        ids = [i["internal"]["item_id"] for i in r["workpaper"]["idrs"][0]["items"]]
+        self.assertTrue({"DELINQUENT_RETURNS", "EMPLOYMENT_TAX_FILINGS", "INFORMATION_RETURN_FILINGS"} <= set(ids))
+        s5 = next(s for s in r["workpaper"]["mandatory_steps"] if s["id"] == "S5")
+        self.assertEqual(s5["status"], "DONE")
+
+
 class PreContactPackage(unittest.TestCase):
     """The IRM-mapped pre-contact checklist, built from the organization's playbook and the other skills' results."""
 
@@ -270,15 +326,16 @@ class PreContactPackage(unittest.TestCase):
         self.assertEqual(self.step(r, "P1")["status"], "NEEDS_APPROVAL")            # 4 months left on the statute
         self.assertEqual(r["findings"][1]["code"], "STATUTE_UNDER_12_MONTHS")
         self.assertEqual([self.step(r, i)["status"] for i in ("P5a", "P5b", "P5c", "P5f")],
-                         ["DONE", "DONE", "NEEDS_EXAMINER", "NOT_APPLICABLE"])  # T-account and IRP done; corporate probes not applicable
-        self.assertEqual(self.step(r, "P6a")["status"], "OPEN")                    # filing checks skill not built yet
+                         ["DONE", "DONE", "DONE", "NOT_APPLICABLE"])            # ratios now from required-filing-checks
+        self.assertEqual(self.step(r, "P6a")["status"], "DONE")                    # prior and subsequent years checked
+        self.assertEqual(self.step(r, "P4c")["status"], "OPEN")                    # pre-research skill not built yet
         self.assertEqual(self.step(r, "P10")["status"], "NEEDS_EXAMINER")          # the IDR is a draft until the examiner sends it
         self.assertEqual({e["id"]: e["status"] for e in r["workpaper"]["later"]}, {"E1": "DONE", "E2": "DONE", "E3": "NOT_APPLICABLE"})
 
     def test_sbse_1120_uses_corporate_probes(self):
         r = self.pkg(CASES / "EB-1120-S01", "EB-1120-S01")
         self.assertEqual([self.step(r, i)["status"] for i in ("P5a", "P5f", "P5g", "P5h", "P6d", "P6g")],
-                         ["NOT_APPLICABLE", "DONE", "DONE", "DONE", "DONE", "NEEDS_EXAMINER"])
+                         ["NOT_APPLICABLE", "DONE", "DONE", "DONE", "NEEDS_EXAMINER", "DONE"])  # P6d: shareholder-loan whipsaw check
         self.assertIn("Dale M. Corrigan (100%)", self.step(r, "P5g")["evidence"])
 
     def test_lbi_has_no_playbook_yet(self):
@@ -290,11 +347,11 @@ class PreContactPackage(unittest.TestCase):
         d = tmp_case("EB-1040-01", lambda p: p.update({"attestations": {
             "P8": {"by": "RA (synthetic)", "date": "2026-11-20", "note": "Examine; do not survey"},
             "P6e": {"by": "RA (synthetic)", "date": "2026-11-20", "waived": True, "reason": "No employees per return and IRP"},
-            "P5c": {"by": "RA (synthetic)", "date": "2026-11-20", "waived": True, "reason": "Not useful"}}}))
+            "P4b": {"by": "RA (synthetic)", "date": "2026-11-20", "waived": True, "reason": "Not useful"}}}))
         r = self.pkg(d)
         self.assertEqual(self.step(r, "P8")["status"], "ATTESTED")
         self.assertEqual(self.step(r, "P6e")["status"], "WAIVED")                  # a SHOULD item can be waived with a reason
-        self.assertEqual(self.step(r, "P5c")["status"], "NEEDS_EXAMINER")          # a MUST item cannot
+        self.assertEqual(self.step(r, "P4b")["status"], "NEEDS_EXAMINER")          # a MUST item cannot
         self.assertIn("WAIVER_NOT_ALLOWED", [f["code"] for f in r["findings"]])
 
     def test_repetitive_audit_flag(self):

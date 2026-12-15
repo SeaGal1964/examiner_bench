@@ -34,6 +34,32 @@ def write_csv(path, header, rows):
 # ------------------------------------------------------------------------------------------------
 # EB-1040-01  Rowan T. Kessler, mobile auto detailing, HOH with two children, Tacoma WA, TY2023
 # ------------------------------------------------------------------------------------------------
+def hist(form, period, status, filed=None, due=None, ased=None, lines=None, sub=""):
+    """A return from the synthetic filing history (what IDRS/CFOL and the return transcripts would show)."""
+    h = {"form": form, "tax_period": period, "status": status, "filed": filed, "due": due, "ased": ased}
+    if lines:
+        h["lines"] = [line(f, ln, d, v, sub) for (f, ln, d, v) in lines]
+    return h
+
+
+def sch_c_lines(gross, car, dep, ins, sup, util, other):
+    exp = car + dep + ins + sup + util + other
+    return [("SCH_C", "1", "Gross receipts", gross), ("SCH_C", "9", "Car and truck expenses", car), ("SCH_C", "13", "Depreciation", dep),
+            ("SCH_C", "15", "Insurance", ins), ("SCH_C", "22", "Supplies", sup), ("SCH_C", "25", "Utilities", util),
+            ("SCH_C", "27a", "Other expenses", other), ("SCH_C", "28", "Total expenses", exp), ("SCH_C", "31", "Net profit", gross - exp)]
+
+
+def f1120_lines(gross, cogs, off, wages, rent, taxes, intr, dep, adv, other):
+    ded = off + wages + rent + taxes + intr + dep + adv + other
+    ti = gross - cogs - ded
+    return [("1120", "1a", "Gross receipts or sales", gross), ("1120", "2", "Cost of goods sold", cogs), ("1120", "3", "Gross profit", gross - cogs),
+            ("1120", "12", "Compensation of officers", off), ("1120", "13", "Salaries and wages", wages), ("1120", "16", "Rents", rent),
+            ("1120", "17", "Taxes and licenses", taxes), ("1120", "18", "Interest", intr), ("1120", "20", "Depreciation", dep),
+            ("1120", "22", "Advertising", adv), ("1120", "26", "Other deductions", other), ("1120", "27", "Total deductions", ded),
+            ("1120", "28", "Taxable income before NOL and special deductions", ti), ("1120", "30", "Taxable income", ti),
+            ("1120", "31", "Total tax", round(ti * 0.21))]
+
+
 def case_1040():
     sch_c = {"1": ("Gross receipts", 72400), "9": ("Car and truck expenses", 6800), "13": ("Depreciation", 3200),
              "15": ("Insurance", 2100), "22": ("Supplies", 14600), "25": ("Utilities", 1800), "27a": ("Other expenses", 3500)}
@@ -81,6 +107,16 @@ def case_1040():
             "nontaxable_sources": [],
             "statements": ["Most customers pay by card through SwiftPay; some pay cash.",
                            "Deposits cash receipts to checking about weekly."]},
+        "filing_history": {
+            "source": "IDRS/CFOL and return transcripts (synthetic)", "as_of": "2026-10-28",
+            "returns": [
+                hist("1040", "202112", "FILED", "2022-04-12", "2022-04-18", "2025-04-18", sch_c_lines(58300, 6100, 2400, 1900, 6200, 1600, 900), "KESSLER_DETAIL"),
+                hist("1040", "202212", "FILED", "2023-04-11", "2023-04-18", "2026-04-18", sch_c_lines(64900, 6400, 2800, 2000, 7100, 1700, 1100), "KESSLER_DETAIL"),
+                hist("1040", "202412", "FILED", "2025-04-14", "2025-04-15", "2028-04-15", sch_c_lines(76800, 7000, 3000, 2200, 7600, 1900, 1200), "KESSLER_DETAIL"),
+                hist("1040", "202512", "FILED", "2026-04-10", "2026-04-15", "2029-04-15")],
+            "filing_requirements": [],
+            "payer_filings": [],
+            "employee_count": 0},
         "gate_7602e": None,
         "uploads": [{"kind": "BANK_STATEMENT", "path": "uploads/checking_4417_2023.csv", "account": "CHECKING-4417"},
                     {"kind": "BANK_STATEMENT", "path": "uploads/savings_8820_2023.pdf", "account": "SAVINGS-8820"}],
@@ -207,6 +243,19 @@ def case_1120_sbse():
         "prior_audits": [],
         "related_returns": [{"tin_token": "TK710101", "form": "1040", "relationship": "100% shareholder, officer",
                              "name": "Dale M. Corrigan"}],
+        "filing_history": {
+            "source": "IDRS/CFOL and return transcripts (synthetic)", "as_of": "2026-10-12",
+            "returns": [
+                hist("1120", "202212", "FILED", "2023-04-14", "2023-04-18", "2026-04-18",
+                     f1120_lines(3410000, 2080000, 210000, 380000, 96000, 52000, 29000, 81000, 19000, 198000)),
+                hist("1120", "202412", "NOT_FILED", None, "2025-10-15", None),
+                hist("1040", "202312", "FILED", "2024-04-09", "2024-04-15", "2027-04-15") | {"tin_token": "TK710101", "name": "Dale M. Corrigan"},
+                hist("941", "202303", "FILED", "2023-04-28", "2023-05-01"), hist("941", "202306", "FILED", "2023-07-27", "2023-07-31"),
+                hist("941", "202309", "NOT_FILED", None, "2023-10-31"), hist("941", "202312", "FILED", "2024-01-29", "2024-01-31"),
+                hist("940", "202312", "FILED", "2024-01-29", "2024-01-31")],
+            "filing_requirements": [{"form": "941", "frequency": "QUARTERLY"}, {"form": "940", "frequency": "ANNUAL"}],
+            "payer_filings": [{"form": "W-2", "tax_period": "202312", "count": 14, "amount": 630000}],
+            "employee_count": 14},
         "gate_7602e": None,
         "uploads": [{"kind": "TRIAL_BALANCE", "path": "uploads/trial_balance_2023.csv"}],
     }

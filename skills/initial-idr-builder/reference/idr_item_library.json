@@ -42,6 +42,15 @@
     "M3_LINE_SUPPORT": {"forms": ["1120"], "orgs": ["LBI", "SBSE"], "issue": "{issue}",
       "statement": "{issue}.",
       "text": "For {detail} for {period_desc}: the workpapers computing the book amount, the temporary and permanent differences, and the tax amount, with the method used and any elections or statements filed.",
-      "reason": "Among the largest book-tax differences on Schedule M-3.", "citation": "IRM 4.10.3 (Schedule M-3 analysis); Exhibit 4.46.4-1"}
+      "reason": "Among the largest book-tax differences on Schedule M-3.", "citation": "IRM 4.10.3 (Schedule M-3 analysis); Exhibit 4.46.4-1"},
+    "DELINQUENT_RETURNS": {"forms": ["1040", "1120"], "orgs": ["SBSE", "LBI"], "issue": "Returns not filed",
+      "text": "Each return our records show as not filed{detail}: a signed copy, or a written explanation of why it was not required.",
+      "reason": "Required filing checks: a prior or subsequent return is not on the filing history.", "citation": "IRM 4.10.5.2.6; IRM 4.10.5.3(1)"},
+    "EMPLOYMENT_TAX_FILINGS": {"forms": ["1040", "1120"], "orgs": ["SBSE", "LBI"], "issue": "Employment tax returns",
+      "text": "Copies of these employment tax returns{detail}, and the payroll records showing wages paid and taxes deposited for {period_desc}.",
+      "reason": "Required filing checks: an employment tax return for the year is not on the filing history.", "citation": "IRM 4.10.5.5; IRM 4.10.5.5.1"},
+    "INFORMATION_RETURN_FILINGS": {"forms": ["1040", "1120"], "orgs": ["SBSE", "LBI"], "issue": "Information returns",
+      "text": "For payments shown on the return{detail}: copies of the Forms 1099 and Form 1096 filed for {period_desc}; for any payee paid $600 or more without a Form 1099, the payee's name, address and TIN and why no form was filed; and a short description of how the business decides which payments are reported.",
+      "reason": "Required filing checks: expenses that usually need Forms 1099, and none on the payer master file.", "citation": "IRM 4.10.5.6.1(2)"}
   }
 }

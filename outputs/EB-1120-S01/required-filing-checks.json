@@ -1,0 +1,356 @@
+{
+  "skill": "required-filing-checks",
+  "case_id": "EB-1120-S01",
+  "org": "SBSE",
+  "form": "1120",
+  "tax_period": "202312",
+  "idr_hints": [
+    {
+      "code": "RETURN_NOT_FILED",
+      "item": "DELINQUENT_RETURNS",
+      "detail": [
+        "Form 1120 for 202412"
+      ]
+    },
+    {
+      "code": "EMPLOYMENT_RETURN_NOT_FILED",
+      "item": "EMPLOYMENT_TAX_FILINGS",
+      "detail": [
+        "Form 941 for 202309"
+      ]
+    },
+    {
+      "code": "INFORMATION_RETURNS_MAY_BE_REQUIRED",
+      "item": "INFORMATION_RETURN_FILINGS",
+      "detail": [
+        "rents of 96,000 on Form 1120 line 16"
+      ]
+    }
+  ],
+  "status": "COMPLETE",
+  "summary": "Required filing checks: 4 exception(s); 0 section(s) open",
+  "findings": [
+    {
+      "code": "FILING_CHECKS_SUMMARY",
+      "severity": "INFO",
+      "title": "Required filing checks: 4 exception(s); 0 section(s) open",
+      "detail": "Filing history from IDRS/CFOL and return transcripts (synthetic), as of 2026-10-12; run date 2026-11-24.",
+      "amount": null,
+      "citation": "IRM 4.10.2.3.3; IRM 4.10.5"
+    },
+    {
+      "code": "RETURN_NOT_FILED",
+      "severity": "MEDIUM",
+      "title": "Form 1120 for 202412 not filed",
+      "detail": "Due 2025-10-15; no return on the filing history (IDRS/CFOL and return transcripts (synthetic)). Secure the return or a reason it is not required.",
+      "amount": null,
+      "citation": "IRM 4.10.5.2.6"
+    },
+    {
+      "code": "SIGNIFICANT_CHANGES_BETWEEN_YEARS",
+      "severity": "MEDIUM",
+      "title": "Line items changed significantly between years",
+      "detail": "Form 1120 line 26 Other deductions (classification issue): 202212 198,000 vs 202312 352,000.",
+      "amount": 1,
+      "citation": "IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1"
+    },
+    {
+      "code": "EMPLOYMENT_RETURN_NOT_FILED",
+      "severity": "MEDIUM",
+      "title": "Form 941 for 202309 not filed",
+      "detail": "Wages are on the return (630,000) and Form 941 is a filing requirement, but no return is on file for 202309.",
+      "amount": null,
+      "citation": "IRM 4.10.5.5; IRM 4.10.5.5.1"
+    },
+    {
+      "code": "INFORMATION_RETURNS_MAY_BE_REQUIRED",
+      "severity": "MEDIUM",
+      "title": "Payments that usually need Forms 1099, and none filed",
+      "detail": "rents of 96,000 on Form 1120 line 16. No Forms 1099 on the payer master file for the year. Payee rules decide (corporate payees are generally exempt); confirm at the interview.",
+      "amount": 96000,
+      "citation": "IRM 4.10.5.6.1"
+    }
+  ],
+  "workpaper": {
+    "filing_history_source": "IDRS/CFOL and return transcripts (synthetic)",
+    "filing_history_as_of": "2026-10-12",
+    "run_date": "2026-11-24",
+    "years": {
+      "status": "DONE",
+      "summary": "2 prior or subsequent year(s) required: 202212 DONE, 202412 NOT_FILED",
+      "years": [
+        {
+          "tax_period": "202212",
+          "relation": "PRIOR",
+          "required": true,
+          "reason": "Immediate prior year, statute closed (ASED 2026-04-18): reviewed in the comparative analysis",
+          "filed": "2023-04-14",
+          "due": "2023-04-18",
+          "ased": "2026-04-18",
+          "has_lines": true,
+          "status": "DONE",
+          "evidence": "Filed 2023-04-14"
+        },
+        {
+          "tax_period": "202412",
+          "relation": "SUBSEQUENT",
+          "required": true,
+          "reason": "Due 2025-10-15",
+          "filed": null,
+          "due": "2025-10-15",
+          "ased": null,
+          "has_lines": false,
+          "status": "NOT_FILED",
+          "evidence": "Not filed; due 2025-10-15"
+        }
+      ],
+      "citation": "IRM 4.10.2.3.3(2); IRM 4.10.5.3(1)"
+    },
+    "comparative_analysis": {
+      "status": "DONE",
+      "citation": "IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1",
+      "summary": "Compared 202312 with 202212: 1 line(s) changed significantly",
+      "years_compared": [
+        "202212",
+        "202312"
+      ],
+      "significant_changes": [
+        {
+          "line": "26",
+          "desc": "Other deductions",
+          "compared_with": "202212",
+          "other_year": 198000,
+          "current_year": 352000,
+          "change": 154000,
+          "pct": 77.8
+        }
+      ],
+      "lines_in_one_year_only": [],
+      "rule": "Significant: a change of at least $5,000 and 25% (SME to confirm)."
+    },
+    "ratios": {
+      "status": "DONE",
+      "citation": "IRM 4.10.2.3.2 (business ratios: horizontal and vertical analyses); IRM 4.10.5.3.1(3)",
+      "summary": "Vertical analysis (share of gross receipts) for 9 line(s) across 202212, 202312; horizontal analysis in the comparative analysis",
+      "gross_receipts": {
+        "202212": 3410000,
+        "202312": 3850000
+      },
+      "rows": [
+        {
+          "line": "2",
+          "desc": "Cost of goods sold",
+          "202212": {
+            "amount": 2080000,
+            "pct_of_gross": 61.0
+          },
+          "202312": {
+            "amount": 2310000,
+            "pct_of_gross": 60.0
+          }
+        },
+        {
+          "line": "12",
+          "desc": "Compensation of officers",
+          "202212": {
+            "amount": 210000,
+            "pct_of_gross": 6.2
+          },
+          "202312": {
+            "amount": 220000,
+            "pct_of_gross": 5.7
+          }
+        },
+        {
+          "line": "13",
+          "desc": "Salaries and wages",
+          "202212": {
+            "amount": 380000,
+            "pct_of_gross": 11.1
+          },
+          "202312": {
+            "amount": 410000,
+            "pct_of_gross": 10.6
+          }
+        },
+        {
+          "line": "16",
+          "desc": "Rents",
+          "202212": {
+            "amount": 96000,
+            "pct_of_gross": 2.8
+          },
+          "202312": {
+            "amount": 96000,
+            "pct_of_gross": 2.5
+          }
+        },
+        {
+          "line": "17",
+          "desc": "Taxes and licenses",
+          "202212": {
+            "amount": 52000,
+            "pct_of_gross": 1.5
+          },
+          "202312": {
+            "amount": 58000,
+            "pct_of_gross": 1.5
+          }
+        },
+        {
+          "line": "18",
+          "desc": "Interest",
+          "202212": {
+            "amount": 29000,
+            "pct_of_gross": 0.9
+          },
+          "202312": {
+            "amount": 34000,
+            "pct_of_gross": 0.9
+          }
+        },
+        {
+          "line": "20",
+          "desc": "Depreciation",
+          "202212": {
+            "amount": 81000,
+            "pct_of_gross": 2.4
+          },
+          "202312": {
+            "amount": 88000,
+            "pct_of_gross": 2.3
+          }
+        },
+        {
+          "line": "22",
+          "desc": "Advertising",
+          "202212": {
+            "amount": 19000,
+            "pct_of_gross": 0.6
+          },
+          "202312": {
+            "amount": 21000,
+            "pct_of_gross": 0.5
+          }
+        },
+        {
+          "line": "26",
+          "desc": "Other deductions",
+          "202212": {
+            "amount": 198000,
+            "pct_of_gross": 5.8
+          },
+          "202312": {
+            "amount": 352000,
+            "pct_of_gross": 9.1
+          }
+        }
+      ]
+    },
+    "employment_tax": {
+      "status": "DONE",
+      "summary": "Wages on the return 630,000; Forms W-2 630,000 (14 forms); 941 202303 FILED, 941 202306 FILED, 941 202309 NOT_FILED, 941 202312 FILED, 940 202312 FILED",
+      "returns": [
+        {
+          "form": "941",
+          "tax_period": "202303",
+          "status": "FILED"
+        },
+        {
+          "form": "941",
+          "tax_period": "202306",
+          "status": "FILED"
+        },
+        {
+          "form": "941",
+          "tax_period": "202309",
+          "status": "NOT_FILED"
+        },
+        {
+          "form": "941",
+          "tax_period": "202312",
+          "status": "FILED"
+        },
+        {
+          "form": "940",
+          "tax_period": "202312",
+          "status": "FILED"
+        }
+      ],
+      "citation": "IRM 4.10.5.5; IRM 4.10.5.5.1"
+    },
+    "information_returns": {
+      "status": "NEEDS_EXAMINER",
+      "citation": "IRM 4.10.5.6.1",
+      "summary": "Expenses that usually need Forms 1099: rents 96,000; Forms 1099 filed: none; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2))",
+      "expected": [
+        {
+          "line": "16",
+          "desc": "rents",
+          "form": "1099-MISC",
+          "amount": 96000
+        }
+      ],
+      "filed": []
+    },
+    "health_coverage": {
+      "status": "DONE",
+      "summary": "14 Forms W-2: fewer than 50 employees even if every one were full time, so not an applicable large employer on its own; confirm it is not part of a larger aggregated group",
+      "citation": "IRM 4.10.5.13"
+    },
+    "related_returns": {
+      "status": "NEEDS_EXAMINER",
+      "citation": "IRM 4.10.5.4; IRM 4.10.5.4.1",
+      "returns": [
+        {
+          "name": "Dale M. Corrigan",
+          "form": "1040",
+          "relationship": "100% shareholder, officer",
+          "tax_period": "202312",
+          "status": "FILED"
+        }
+      ],
+      "checks": [
+        "ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)).",
+        "Loans to shareholders of 125,000 (Schedule L line 7): check that Dale M. Corrigan's return reports the transactions consistently (interest, or a constructive dividend) - whipsaw (IRM 4.10.5.4.1(1))."
+      ],
+      "summary": "Dale M. Corrigan Form 1040 FILED; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)). Loans to shareholders of 125,000 (Schedule L line 7): check that Dale M. Corrigan's return reports the transactions consistently (interest, or a constructive dividend) - whipsaw (IRM 4.10.5.4.1(1))."
+    },
+    "sphere_of_influence": {
+      "status": "NEEDS_EXAMINER",
+      "categories": [
+        {
+          "category": "Prior and subsequent income tax returns",
+          "status": "DONE"
+        },
+        {
+          "category": "Related income tax returns",
+          "status": "DONE"
+        },
+        {
+          "category": "Employment tax returns",
+          "status": "DONE"
+        },
+        {
+          "category": "Information returns",
+          "status": "NEEDS_EXAMINER"
+        },
+        {
+          "category": "Gift, excise and pension returns",
+          "status": "NEEDS_EXAMINER",
+          "note": "Not in the filing history; research INOLE and the master file."
+        }
+      ],
+      "citation": "IRM 4.10.5.2.1",
+      "summary": "Prior and subsequent income tax returns DONE; Related income tax returns DONE; Employment tax returns DONE; Information returns NEEDS_EXAMINER; Gift, excise and pension returns NEEDS_EXAMINER"
+    }
+  },
+  "items_to_confirm": [
+    "Subsequent returns that come due before the examination closes must also be checked (IRM 4.10.5.3(1)).",
+    "Document the checks, sources and conclusions (IRM 4.10.5.2.4(1)); SB/SE field examiners use Lead Sheet 200."
+  ],
+  "citations": [
+    "IRM 4.10.2.3.3",
+    "IRM 4.10.5"
+  ]
+}

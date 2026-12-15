@@ -11,6 +11,7 @@ any skill against any case.
 | Skill | Stage | What it does |
 |---|---|---|
 | [`preliminary-cash-t`](skills/preliminary-cash-t/SKILL.md) | Case assignment, then reassessed, then with records | Minimum income probes (IRM 4.10.2.3.2): staged Cash T for Form 1040 (pre-contact package; reassessed with interview facts and Form 4822 living expenses; with bank balances and the deposits comparison); balance sheet analysis for Form 1120. |
+| [`required-filing-checks`](skills/required-filing-checks/SKILL.md) | Case assignment | Required filing checks (IRM 4.10.2.3.3, 4.10.5): prior and subsequent years required and filed, comparative analysis with horizontal and vertical ratios, employment tax, information returns, health coverage returns, related returns and the sphere of influence. Unfiled returns and missing Forms 1099 become IDR requests. |
 | [`bank-deposits-analysis`](skills/bank-deposits-analysis/SKILL.md) | Bench | Reads uploaded bank statements (CSV or PDF), classifies deposits, runs the bank account analysis probe and drafts the bank deposits and cash expenditures computation, held until the 7602(e) indication is documented. |
 | [`book-to-tax-reconciliation`](skills/book-to-tax-reconciliation/SKILL.md) | Bench | Reconciles an uploaded trial balance to Form 1120 Schedule M-1 or M-3 (or a Schedule C ledger). |
 | [`initial-idr-builder`](skills/initial-idr-builder/SKILL.md) | Bench | Drafts the initial Form 4564 request(s) following the IRM steps for the case's organization: SB/SE (IRM 4.10.2) or LB&I (IRM 4.46.3, 4.46.4). |
@@ -89,5 +90,6 @@ Create `cases/<case_id>/packet.json` (see [`schema/case_packet.md`](schema/case_
 - The materiality rule behind `HIGH`: an excess of at least $10,000 and 10% of the base (Cash T, information returns, deposits).
 - Deposit classification patterns and the BDCE line 8 treatment.
 - Schedule M-3 line references and the nondeductible-expense keyword list.
+- The "significant change" rule in the comparative analysis (at least $5,000 and 25%) and the list of Schedule C and Form 1120 lines that usually need Forms 1099.
 - The SB/SE pre-contact playbook (`skills/pre-contact-package/reference/playbook_SBSE.json`): the steps, their must/should status and the after-contact steps.
 - The IRM step table in `skills/initial-idr-builder/reference/irm_steps.json`, which paraphrases IRM 4.10.2, 4.46.3, 4.46.4 and LB&I interim guidance; check each cited provision.

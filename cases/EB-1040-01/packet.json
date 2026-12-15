@@ -237,6 +237,242 @@
       "Deposits cash receipts to checking about weekly."
     ]
   },
+  "filing_history": {
+    "source": "IDRS/CFOL and return transcripts (synthetic)",
+    "as_of": "2026-10-28",
+    "returns": [
+      {
+        "form": "1040",
+        "tax_period": "202112",
+        "status": "FILED",
+        "filed": "2022-04-12",
+        "due": "2022-04-18",
+        "ased": "2025-04-18",
+        "lines": [
+          {
+            "form": "SCH_C",
+            "line": "1",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Gross receipts",
+            "amount": 58300
+          },
+          {
+            "form": "SCH_C",
+            "line": "9",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Car and truck expenses",
+            "amount": 6100
+          },
+          {
+            "form": "SCH_C",
+            "line": "13",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Depreciation",
+            "amount": 2400
+          },
+          {
+            "form": "SCH_C",
+            "line": "15",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Insurance",
+            "amount": 1900
+          },
+          {
+            "form": "SCH_C",
+            "line": "22",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Supplies",
+            "amount": 6200
+          },
+          {
+            "form": "SCH_C",
+            "line": "25",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Utilities",
+            "amount": 1600
+          },
+          {
+            "form": "SCH_C",
+            "line": "27a",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Other expenses",
+            "amount": 900
+          },
+          {
+            "form": "SCH_C",
+            "line": "28",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Total expenses",
+            "amount": 19100
+          },
+          {
+            "form": "SCH_C",
+            "line": "31",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Net profit",
+            "amount": 39200
+          }
+        ]
+      },
+      {
+        "form": "1040",
+        "tax_period": "202212",
+        "status": "FILED",
+        "filed": "2023-04-11",
+        "due": "2023-04-18",
+        "ased": "2026-04-18",
+        "lines": [
+          {
+            "form": "SCH_C",
+            "line": "1",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Gross receipts",
+            "amount": 64900
+          },
+          {
+            "form": "SCH_C",
+            "line": "9",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Car and truck expenses",
+            "amount": 6400
+          },
+          {
+            "form": "SCH_C",
+            "line": "13",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Depreciation",
+            "amount": 2800
+          },
+          {
+            "form": "SCH_C",
+            "line": "15",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Insurance",
+            "amount": 2000
+          },
+          {
+            "form": "SCH_C",
+            "line": "22",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Supplies",
+            "amount": 7100
+          },
+          {
+            "form": "SCH_C",
+            "line": "25",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Utilities",
+            "amount": 1700
+          },
+          {
+            "form": "SCH_C",
+            "line": "27a",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Other expenses",
+            "amount": 1100
+          },
+          {
+            "form": "SCH_C",
+            "line": "28",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Total expenses",
+            "amount": 21100
+          },
+          {
+            "form": "SCH_C",
+            "line": "31",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Net profit",
+            "amount": 43800
+          }
+        ]
+      },
+      {
+        "form": "1040",
+        "tax_period": "202412",
+        "status": "FILED",
+        "filed": "2025-04-14",
+        "due": "2025-04-15",
+        "ased": "2028-04-15",
+        "lines": [
+          {
+            "form": "SCH_C",
+            "line": "1",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Gross receipts",
+            "amount": 76800
+          },
+          {
+            "form": "SCH_C",
+            "line": "9",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Car and truck expenses",
+            "amount": 7000
+          },
+          {
+            "form": "SCH_C",
+            "line": "13",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Depreciation",
+            "amount": 3000
+          },
+          {
+            "form": "SCH_C",
+            "line": "15",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Insurance",
+            "amount": 2200
+          },
+          {
+            "form": "SCH_C",
+            "line": "22",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Supplies",
+            "amount": 7600
+          },
+          {
+            "form": "SCH_C",
+            "line": "25",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Utilities",
+            "amount": 1900
+          },
+          {
+            "form": "SCH_C",
+            "line": "27a",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Other expenses",
+            "amount": 1200
+          },
+          {
+            "form": "SCH_C",
+            "line": "28",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Total expenses",
+            "amount": 22900
+          },
+          {
+            "form": "SCH_C",
+            "line": "31",
+            "sub_id": "KESSLER_DETAIL",
+            "desc": "Net profit",
+            "amount": 53900
+          }
+        ]
+      },
+      {
+        "form": "1040",
+        "tax_period": "202512",
+        "status": "FILED",
+        "filed": "2026-04-10",
+        "due": "2026-04-15",
+        "ased": "2029-04-15"
+      }
+    ],
+    "filing_requirements": [],
+    "payer_filings": [],
+    "employee_count": 0
+  },
   "gate_7602e": null,
   "uploads": [
     {

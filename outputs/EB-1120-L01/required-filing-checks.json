@@ -1,0 +1,25 @@
+{
+  "skill": "required-filing-checks",
+  "case_id": "EB-1120-L01",
+  "org": "LBI",
+  "form": "1120",
+  "tax_period": "202312",
+  "idr_hints": [],
+  "status": "NEEDS_INPUT",
+  "summary": "No filing history in the packet",
+  "findings": [
+    {
+      "code": "NO_FILING_HISTORY",
+      "severity": "INFO",
+      "title": "No filing history in the packet",
+      "detail": "Research prior, subsequent, related, employment and information return filings on IDRS/CFOL and add filing_history.",
+      "amount": null,
+      "citation": "IRM 4.10.5.2.1"
+    }
+  ],
+  "workpaper": {},
+  "items_to_confirm": [],
+  "citations": [
+    "IRM 4.10.5.2.1"
+  ]
+}

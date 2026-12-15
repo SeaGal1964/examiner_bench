@@ -6,12 +6,12 @@
   "tax_period": "202312",
   "idr_hints": [],
   "status": "INCOMPLETE",
-  "summary": "0 of 10 pre-contact steps done; 6 for the examiner; 3 open; 1 needs approval (SB/SE pre-contact responsibilities)",
+  "summary": "0 of 10 pre-contact steps done; 7 for the examiner; 2 open; 1 needs approval (SB/SE pre-contact responsibilities)",
   "findings": [
     {
       "code": "PACKAGE_STATUS",
       "severity": "INFO",
-      "title": "0 of 10 pre-contact steps done; 6 for the examiner; 3 open; 1 needs approval (SB/SE pre-contact responsibilities)",
+      "title": "0 of 10 pre-contact steps done; 7 for the examiner; 2 open; 1 needs approval (SB/SE pre-contact responsibilities)",
       "detail": "Playbook playbook_SBSE.json version 2026-12-15.",
       "amount": null,
       "citation": "IRM 4.10.2 (08-28-2025); IRM 4.10.5 (08-28-2025)"
@@ -27,9 +27,9 @@
     {
       "code": "MANDATORY_STEPS_OPEN",
       "severity": "MEDIUM",
-      "title": "3 mandatory step(s) open",
-      "detail": "P4 Large, unusual or questionable items; P5 Pre-contact minimum income probes; P6 Required filing checks and comparative analysis. Open items: P4c, P5d, P5e, P6a, P6b, P6c, P6f.",
-      "amount": 3,
+      "title": "2 mandatory step(s) open",
+      "detail": "P4 Large, unusual or questionable items; P5 Pre-contact minimum income probes. Open items: P4c, P5d, P5e.",
+      "amount": 2,
       "citation": "IRM 4.10.2.3"
     }
   ],
@@ -51,8 +51,8 @@
     ],
     "counts": {
       "NEEDS_APPROVAL": 1,
-      "OPEN": 3,
-      "NEEDS_EXAMINER": 5,
+      "OPEN": 2,
+      "NEEDS_EXAMINER": 6,
       "PARTLY_DONE": 1
     },
     "checklist": [
@@ -156,8 +156,8 @@
             "item": "Business ratios",
             "requirement": "MUST",
             "citation": "IRM 4.10.2.3.2(1)",
-            "status": "NEEDS_EXAMINER",
-            "evidence": "Compute and compare Schedule C ratios; the Cash T does not compute them for Form 1040."
+            "status": "DONE",
+            "evidence": "Vertical analysis (share of gross receipts) for 6 line(s) across 202212, 202312, 202412; horizontal analysis in the comparative analysis (required-filing-checks)."
           },
           {
             "id": "P5d",
@@ -233,48 +233,48 @@
             "item": "Prior, subsequent and known related returns are filed",
             "requirement": "MUST",
             "citation": "IRM 4.10.2.3.3(2); IRM 4.10.5.3(1)",
-            "status": "OPEN",
-            "evidence": "Verify prior, subsequent and related returns on IDRS/CFOL; not in the packet; Skill not built yet (required-filing-checks); do this step manually."
+            "status": "DONE",
+            "evidence": "3 prior or subsequent year(s) required: 202212 DONE, 202412 DONE, 202512 DONE (required-filing-checks)."
           },
           {
             "id": "P6b",
             "item": "Comparative analysis of prior and subsequent years, documented (a closed immediate prior year is still reviewed)",
             "requirement": "MUST",
             "citation": "IRM 4.10.2.3.3(3), (4); IRM 4.10.5.3.1(1)",
-            "status": "OPEN",
-            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Compared 202312 with 202212, 202412: 3 line(s) changed significantly; no return lines for 202512 (required-filing-checks)."
           },
           {
             "id": "P6c",
             "item": "All returns within the taxpayer's sphere of influence are filed",
             "requirement": "MUST",
             "citation": "IRM 4.10.5.2.1(1)",
-            "status": "OPEN",
-            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+            "status": "NEEDS_EXAMINER",
+            "evidence": "Prior and subsequent income tax returns DONE; Related income tax returns NOT_APPLICABLE; Employment tax returns DONE; Information returns DONE; Gift, excise and pension returns NEEDS_EXAMINER (required-filing-checks)."
           },
           {
             "id": "P6d",
             "item": "Related and spin-off returns; related-party transactions reported correctly on every affected return",
             "requirement": "MUST",
             "citation": "IRM 4.10.5.4; IRM 4.10.5.4.1",
-            "status": "PARTLY_DONE",
-            "evidence": "Related returns: none identified."
+            "status": "NEEDS_EXAMINER",
+            "evidence": "No related returns identified; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)). (required-filing-checks); Related returns: none identified."
           },
           {
             "id": "P6e",
             "item": "Employment tax returns considered with the income tax examination",
             "requirement": "SHOULD",
             "citation": "IRM 4.10.5.5; Policy Statement 4-4 (IRM 1.2.1.5.2)",
-            "status": "OPEN",
-            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+            "status": "DONE",
+            "evidence": "No wages on the return and no employment tax filing requirement on the filing history (required-filing-checks)."
           },
           {
             "id": "P6f",
             "item": "Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify)",
             "requirement": "MUST",
             "citation": "IRM 4.10.5.6.1(2)",
-            "status": "OPEN",
-            "evidence": "Skill not built yet (required-filing-checks); do this step manually."
+            "status": "NEEDS_EXAMINER",
+            "evidence": "No expenses on the return that usually need Forms 1099; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks)."
           },
           {
             "id": "P6g",
@@ -301,7 +301,7 @@
             "evidence": "Document the filing checks in the case file."
           }
         ],
-        "status": "OPEN",
+        "status": "NEEDS_EXAMINER",
         "evidence": ""
       },
       {
@@ -414,6 +414,13 @@
         "status": "COMPLETE",
         "summary": "Cash T (with records): applications exceed sources",
         "data_as_of": "2026-10-28"
+      },
+      {
+        "skill": "required-filing-checks",
+        "stage": null,
+        "status": "COMPLETE",
+        "summary": "Required filing checks: 1 exception(s); 0 section(s) open",
+        "data_as_of": null
       }
     ]
   },
@@ -423,7 +430,10 @@
     "P3 Conduct and document the in-depth pre-contact analysis: Review and adopt this package as the pre-contact documentation.",
     "P4a Classification issues and review of the whole return: Classification issues: Schedule C line 1 Gross receipts; Schedule C line 27a Other expenses; Review the whole return beyond the classification issues.",
     "P4b Internal sources (IDRS, CFOL, CDE, MeF and others): Research internal sources.",
-    "P5c Business ratios: Compute and compare Schedule C ratios; the Cash T does not compute them for Form 1040.",
+    "P6b Comparative analysis of prior and subsequent years, documented (a closed immediate prior year is still reviewed): Compared 202312 with 202212, 202412: 3 line(s) changed significantly; no return lines for 202512 (required-filing-checks).",
+    "P6c All returns within the taxpayer's sphere of influence are filed: Prior and subsequent income tax returns DONE; Related income tax returns NOT_APPLICABLE; Employment tax returns DONE; Information returns DONE; Gift, excise and pension returns NEEDS_EXAMINER (required-filing-checks).",
+    "P6d Related and spin-off returns; related-party transactions reported correctly on every affected return: No related returns identified; ask about partnerships, LLCs, trusts and corporations the taxpayer has an interest in (IRM 4.10.5.4.1(1)). (required-filing-checks); Related returns: none identified.",
+    "P6f Information return filing requirements met (at a minimum: determine requirements, research PMFOL, ask about reporting procedures, verify): No expenses on the return that usually need Forms 1099; ask the taxpayer about reporting procedures and verify (IRM 4.10.5.6.1(2)) (required-filing-checks).",
     "P6i Checks, sources, analysis and conclusions documented: Document the filing checks in the case file.",
     "P7 Evaluate audit potential, including collectibility: Weigh LUQ items, probe results and filing checks against resources; document on Lead Sheet 100-02.",
     "P8 Decide whether to survey the return: Record the decision to examine or survey.",
